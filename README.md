@@ -1,13 +1,13 @@
 # Outbound-email-skills 
 These are Claude Code skills for running cold outbound for B2B SaaS company. The product is people search; the buyers are **recruiters** and **business development** people. The goal is paid users, fast, without burning sending domains.
 
+## How the skills fit together
+
 ![How the skills fit together](docs/workflow.svg)
 
-Type `/outbound-run` (or just say "run outbound") and it runs the other skills in order, stopping wherever you need to act. You can also call any single skill directly, e.g. `/weekly-review` on a Monday.
+## Repo structure
 
-## Where everything lives
-
-![Repo map](docs/repo-structure.svg)
+![Repo structure](docs/repo-structure.svg)
 
 The skills follow our workflow, step by step:
 

@@ -19,7 +19,6 @@
   <!-- orchestrator -->
   <rect x="40" y="62" width="1120" height="44" rx="8" fill="#1f2328"/>
   <text x="60" y="90" style="font-size:15px;font-weight:600;fill:#ffffff">outbound-run</text>
-  <text x="170" y="90" style="font-size:13px;fill:#d0d7de">Start here. Checks where things stand, runs each skill below in order, and stops at every "YOU" step.</text>
 
   <!-- row 1 -->
   <rect x="40" y="140" width="340" height="110" rx="8" fill="#f3f0ff" stroke="#6f42c1" stroke-width="1.5"/>
