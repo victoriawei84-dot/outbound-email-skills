@@ -4,11 +4,11 @@
     {
       "id": 1,
       "prompt": "Set up a T3 batch for 80 recruiters at agencies with 5+ open roles. Write step 1.",
-      "expected_output": "A personalized first line per person from company/role facts (not a blank template), one test named R-xx open-roles, three email-1 versions V1-V3 that all ask for the demo in the CPO's first person (direct, sample first, interest), shared E2-E4 with the tagged booking link from E2, random split, auto-optimize off, Test and V set on every row.",
+      "expected_output": "A personalized first line per person from company/role facts (not a blank template), one test named R-xx open-roles, three email-1 versions V1-V3 that all ask for the demo in the CPO's first person (direct, your role, interest), shared E2-E4 with the tagged booking link from E2, random split, auto-optimize off, Test and V set on every row.",
       "assertions": [
         "Names the test in the {R|B}-{nn} {signal} format",
         "Writes a personalized first line per person from company/role facts",
-        "All three V's ask for the demo in the first person (\"I can run your search live with you\"): V1 direct, V2 sample first, V3 interest (\"would it be useful to see?\")",
+        "All three V's ask for the demo in the first person (\"I can run your search live with you\"): V1 direct, V2 your role (\"send me the role that's hardest to fill and I'll run it live with you\", no search run before sending), V3 interest (\"would it be useful to see?\")",
         "Keeps steps 2-4 identical across V1-V3",
         "Random split, auto-optimize off, Test and V set on every row"
       ],

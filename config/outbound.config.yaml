@@ -62,7 +62,7 @@ constants:
   daily_credit_budget: 150                 # confirm against the plan's monthly credits (Growth = 30,000/mo)
   max_credits_per_search: 20
   list_prefix: "Outbound · "               # Constants list per signal, e.g. "Outbound · R-S1"
-  use_for: [daily_signal_search, find_contact, v2_sample_search]
+  use_for: [daily_signal_search, find_contact]   # no per-person searches before sending
 
 limits:
   cold_per_inbox_per_day: 25   # hard ceiling 30
@@ -77,7 +77,7 @@ limits:
 ab_test:
   baseline_positive_rate: 0.004   # positives per contacted; replace with ours after ~300 contacted
   size: 80                        # people per test (about 27 per V)
-  versions: [V1, V2, V3]          # V1 direct · V2 sample first · V3 interest (two real times only after a yes)
+  versions: [V1, V2, V3]          # V1 direct · V2 your role · V3 interest (two real times only after a yes)
   auto_optimize: false
   first_read_business_days: 10
   final_read_weeks: 4

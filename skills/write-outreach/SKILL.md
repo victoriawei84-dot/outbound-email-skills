@@ -17,7 +17,7 @@ Read first, every time:
 ## Principles
 1. **Write to one person about one problem they have now.** The signal that put them on the list is the reason to write; use it.
 2. **Make the demo about their search, not our product.** "See it on your {{open_role}} role" beats "see a demo of Constants".
-3. **Every claim is true and in config.** No invented numbers, customers or `{{n}}`.
+3. **Every claim is true and in config.** No invented numbers or customers. No search is run per person before sending, so email 1 never quotes a result count.
 4. **Short, plain, human.** 50–80 words, no links in E1, one ask, lowercase 2–4 word subject. Details in `references/copy-rules.md`.
 5. **Count demos booked, not replies.** A version that gets more "no thanks" isn't winning. See `references/ab-test.md`.
 6. **Test big things.** At our volume only big differences show up, so test the ask (V1–V3) and the source before wording.
@@ -26,7 +26,7 @@ Read first, every time:
 | Situation | Ask | V |
 |---|---|---|
 | Baseline | Direct: "Worth 20 minutes? I can run your {{open_role}} search live with you." | V1 |
-| Has a signal we can search | Sample first: "Want me to send it?", then the demo invite with the list | V2 |
+| Offer, one-line reply | Your role: "Send me the role that's hardest to fill right now, and I'll run it live with you." On a reply: two real times + the booking link | V2 |
 | Lowest friction (Gong: best for a first cold touch) | Interest: "Would it be useful to see this on your {{open_role}} search?" On a yes: two real times + the booking link | V3 |
 | Tier 1, posted the pain or asked for a tool | Human-written; answer first, then the demo | T1 manual |
 | Unsure who owns it | Routing: "who handles sourcing there?" | E3 |

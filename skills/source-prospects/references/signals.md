@@ -34,9 +34,5 @@ Tool askers (R-S1, B-S1) also bring in the people who reply "same question" or "
 - **Retire** a signal that has fed ~300 contacted people and booked no demos (from `weekly-review`).
 - **Add** a signal only with an ID, a query, a cadence and a source label. Scoring reads the label.
 
-## The search we offer to send (V2 "sample first")
-Before writing a V2 or T1 email, run the prospect's own search in Constants and keep the real count:
-- Recruiter: `{{open_role}} in {{city}} with {{key_skill}}` → `{{n}}` and the top 10–20.
-- BD: `{{buyer_title}} at {{icp_description}} in {{region}}` → same.
-
-Never send a count you didn't get from a real search.
+## No per-person searches
+We don't run a prospect's own search before writing to them. Their search is run live in the demo. Emails never quote a result count.

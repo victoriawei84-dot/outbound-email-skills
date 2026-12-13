@@ -42,8 +42,8 @@ Flag:
 
 `weekly-review` later shows which signals turn into demos; signals that feed ~300 contacted people with no demo get retired.
 
-## The sample in V2 is real
-The search we offer in a V2 email ("I ran your {{open_role}} search…") is run in Constants the same way. Never send a count we didn't get from a real search (`references/signals.md`, last section).
+## No per-person searches
+Credits go to the daily signal searches and `find_contact`. A prospect's own search is run live in the demo, not before the email (`references/signals.md`, last section).
 
 ## Don't
 - Don't pull personal data we don't need (home address, personal phone, family). `find_contact` returns work contacts only; keep it that way.
