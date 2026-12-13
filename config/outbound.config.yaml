@@ -1,0 +1,68 @@
+# Constance.io outbound: the one file every skill reads first.
+# Fill in every TODO before the first send. Skills refuse to write copy that
+# states a number or claim that is not in this file.
+
+product:
+  name: Constance
+  site: constance.io
+  one_liner: "Describe who you need in plain English and get matching people with contact info in about a minute."
+  offer_cta: TODO            # e.g. "free trial, 50 credits" or "self-serve plan from $X/mo"
+  trial_link: TODO           # sent only after a reply, never in email 1
+  proof_points:              # only claims we can stand behind; skills quote nothing else
+    - TODO                   # e.g. "recruiters at X cut sourcing time from 6h to 1h per role"
+  differentiators:
+    vs_recruiting_tools: TODO   # why switch from LinkedIn Recruiter / hireEZ / SeekOut / Juicebox
+    vs_sales_data_tools: TODO   # why switch from Apollo / ZoomInfo / Lusha
+
+personas:
+  Recruiter:
+    titles: ["Technical Recruiter", "Talent Sourcer", "Recruiter", "Talent Acquisition Manager", "Head of Talent", "Agency Recruiter", "Recruitment Agency Owner"]
+    company_size: [11, 1000]
+    pains: ["hours spent sourcing per role", "outdated or missing contact info", "LinkedIn Recruiter seat cost", "low InMail response", "Boolean search fatigue"]
+    triggers: ["5+ open roles", "new req posted in last 14 days", "recent funding", "posted about sourcing pain"]
+    competitors: ["LinkedIn Recruiter", "hireEZ", "SeekOut", "Juicebox", "Gem", "ContactOut"]
+  BD:
+    titles: ["Business Development Representative", "BDR", "SDR", "Business Development Manager", "Head of Partnerships", "Head of Business Development", "Founder (sales-led)"]
+    company_size: [11, 1000]
+    pains: ["building target lists by hand", "stale or bounced contact data", "data tool cost", "finding the actual decision-maker"]
+    triggers: ["started role in last 90 days", "company hiring SDRs/BDRs", "recent funding", "new market or product launch", "posted about list-building pain"]
+    competitors: ["Apollo", "ZoomInfo", "Lusha", "Seamless.ai", "RocketReach", "Clay"]
+
+geography:
+  send_to: ["United States"]   # add Canada only with CASL check; EU/UK held until a GDPR decision
+  hold: ["EU", "United Kingdom"]
+
+sender:
+  name: TODO                   # real person; CAN-SPAM requires truthful sender identity
+  title: TODO
+  physical_address: TODO       # required in every email footer
+  # Opt-out without asking for a reply (a "reply 'no'" line inflates reply rates; see experiment-design.md)
+  opt_out_line: "Not a fit? No worries, I won't keep emailing."
+  # Unsubscribe link/footer is still added by the sending tool (CAN-SPAM)
+
+limits:
+  cold_per_inbox_per_day: 25   # hard ceiling 30
+  inboxes_per_domain: 2
+  warmup_days_before_cold: 14
+  t1_manual_per_day: 15
+  linkedin_connects_per_day: 15
+  linkedin_connects_per_week: 80
+  bounce_pause_pct: 3
+  complaint_pause_pct: 0.1
+
+experiments:
+  baseline_positive_rate: 0.004   # positives per contacted; replace with ours after ~300 contacted
+  cohort_size: 80                 # leads per campaign cohort (20 per slot)
+  slots: [V1, V2, V3, V4]         # V3 only when product.proof_points has a true entry
+  auto_optimize: false
+  first_read_business_days: 10
+  final_read_weeks: 4
+  deadline_weeks: 6
+  keep_min_positives: 2
+  promote_slot_min_positives: 3
+  promote_slot_margin: 2
+  stop_loss: {bounce_pct: 2, complaints: 1, warmup_score_min: 90}
+
+notion:
+  people_data_source: "collection://43543742-d074-813e-87f6-000b0712304c"
+  # other workbook databases are listed in skills/tracker-sync/SKILL.md once created

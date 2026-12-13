@@ -1,0 +1,7 @@
+{
+  "name": "constance-outbound",
+  "version": "0.1.0",
+  "description": "Cold outbound workflow for Constance.io people search: source prospects (social posts, competitor engagers, trigger lookalikes, negative competitor reviews), dedupe and verify, score and tier (manual / assisted / mass), write rotated human-sounding copy, send within deliverability limits, handle replies and keep the Notion tracker current.",
+  "author": { "name": "Constance.io growth" },
+  "keywords": ["cold-email", "outbound", "linkedin", "recruiting", "business-development", "notion", "deliverability"]
+}

@@ -1,0 +1,7 @@
+# prospect data never goes in the repo
+data/
+*.csv
+!examples/*.csv
+.env
+.DS_Store
+__pycache__/

@@ -1,0 +1,11 @@
+{
+  "name": "constance-outbound",
+  "owner": { "name": "Constance.io growth" },
+  "plugins": [
+    {
+      "name": "constance-outbound",
+      "source": "./",
+      "description": "Constance.io cold outbound workflow skills (sourcing, segmentation, copy, guardrails, replies, Notion tracker)."
+    }
+  ]
+}

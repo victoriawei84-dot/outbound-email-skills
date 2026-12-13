@@ -1,0 +1,96 @@
+---
+name: segment-and-prioritize
+description: Score every prospect for intent and fit, assign Tier 1 (manual), Tier 2 (assisted) or Tier 3 (mass email), and route them to a channel. Use after dedupe-enrich, or whenever someone asks who to prioritize, who gets a hand-written message, or who can go into the mass sequence.
+---
+
+# Segment and prioritize
+
+This step decides where the effort goes. A small group with real buying intent gets a human, hand-written message. A larger group with a usable signal gets an AI-drafted first line that a person approves. Everyone else goes into rotated mass sequences. Spending manual time on low-intent people wastes the best hours of the day. Mass-mailing high-intent people throws away the best leads.
+
+Input: the enriched master CSV from `dedupe-enrich`, which includes `email_status`.
+Output: a scored CSV, and rows written to the Notion tracker with Status `Qualified`.
+
+## 1. Score: intent + fit (0–100)
+
+Run `python3 scripts/score.py enriched.csv scored.csv`. The script and this table must stay in step; if you change one, change the other.
+
+**Intent: did they show they have the problem?** (most important)
+
+| Signal | Points | Why |
+|---|---|---|
+| Posted about the pain *and* the post contains a pain phrase ("sourcing is killing me", "any tool for…", "bad data") | +40 | They stated the problem in their own words |
+| Negative competitor review in the last 180 days | +40 | They're actively unhappy with the alternative |
+| Posted on topic without a pain phrase | +15 | Interested, not yet hurting |
+| Older or undated competitor review | +15 | Was unhappy once; may have moved on |
+| Engaged with a competitor's post | +15 | Aware of the category; could be a peer rather than a buyer |
+| … and engaged with 2+ such posts | +10 | Repeated attention, the strongest engager signal |
+| Found in 2+ sources | +10 | Independent confirmation |
+
+**Fit: can and will they buy?**
+
+| Signal | Points |
+|---|---|
+| Buyer title (head, director, VP, founder, owner, lead, manager, partnerships…) | +10 |
+| Recruiter at a company with 5+ open roles | +15 |
+| Recruiter whose role has been open 60+ days or reposted ("failed hire") | +10 |
+| BD person who started the role in the last 90 days | +15 |
+| Company raised money in the last 180 days | +10 |
+| Company size inside the config range | +10 |
+| Verified email | +5 |
+
+**Disqualify or hold (overrides the score):**
+- Students, interns, "open to work" job seekers → `Disqualified`
+- Employees of a competitor → `Disqualified`
+- EU/UK contacts → `Hold` until there's a GDPR decision (see `sending-guardrails`)
+- Anyone on the do-not-contact list (already removed by `dedupe-enrich`)
+
+## 2. Tier
+
+| Tier | Score | Who does the work | Daily cap |
+|---|---|---|---|
+| **T1 Manual** | 60+ | You write every word. Claude only prepares a research brief. | `limits.t1_manual_per_day` (default 15) |
+| **T2 Assisted** | 30–59 | Claude drafts a signal-based first line plus an angle body; you approve each one in Notion | ~50 approvals a day is realistic |
+| **T3 Automated** | under 30 | Mass sequence with rotated angles and spintax; no per-person review | Inbox capacity (`sending-guardrails`) |
+
+**Calibration check:** in a healthy batch, T1 is about the top 10–20% and T3 is the largest group. The bottom slice (score under 10, no signal and no buyer title) isn't worth a send at all: mark it `Disqualified` with reason "low fit" instead of spending inbox capacity. If T1 is above 25%, the rubric is too generous for this source; tighten the pain phrases.
+
+**Response-time targets by tier:** T1 replies get an answer within 15–30 minutes during work hours; T2 the same day; T3 within 24 hours.
+
+**Override rule:** a person can be moved *up* a tier by hand, and the reason goes in Notes. Nobody is moved *down* from T1 without a reason.
+
+**Capacity rule:** if T1 has more people than this week's manual capacity, work them in score order. The extras stay T1 and wait; don't demote them to T3 to clear the queue.
+
+## 3. Route (which channel)
+
+| | Valid email | Catch-all email | No or invalid email |
+|---|---|---|---|
+| **T1** | Manual email + LinkedIn connect (day 1) | Manual email + LinkedIn; watch the bounce | LinkedIn only (connect, then message) |
+| **T2** | AI first line + 4-step sequence + LinkedIn connect | Same, in the catch-all batch | LinkedIn only |
+| **T3** | Mass sequence (angle rotation) | Small separate catch-all batch, one inbox | Park; don't spend LinkedIn invites on T3 |
+
+LinkedIn invites are scarce (about 80 a week per account), so they go to T1 first, then T2.
+
+## 4. Pick the angle per person
+
+Assign an `Angle` in the tracker now, so the copy step knows what to write:
+
+| Situation | Recruiter angle | BD angle |
+|---|---|---|
+| Posted about the pain | R2 Post reply | B2-style post reply (write as Custom T1) |
+| Complaint about a competitor | R3 Competitor pain | B3 Data-quality pain |
+| Hiring trigger (open roles) / new in role | R1 Show the work | B2 New role |
+| Fit only, no signal | R4 Billboard | B4 Billboard |
+| T1 with a strong signal | R1 Show the work or Custom (T1) | B1 Show the work or Custom (T1) |
+
+Then assign the **Campaign** and **Slot** (see `write-outreach/references/experiment-design.md`):
+- Campaign = one source × one persona, in cohorts of ~80: `CON-{R|B}-SRC-{nn} {signal}[-c{n}]`. Split mixed lists; never mix two signals in one campaign.
+- Slot = V1–V4 assigned **at random** (shuffle, then deal evenly), never by hand. T1 rows get Slot `T1`. Skip V3 when there's no true proof point in config.
+- Don't add leads to a cohort that is being read; start the next cohort instead.
+
+## 5. Write to the tracker
+
+For each row: Status `Qualified`, plus Tier, Fit score, Persona, Source, Signal, Signal link, Competitor, Location, Country, Timezone, Angle, Campaign and Slot (Variant). Put the `score_reasons` text in Notes, so a human can see *why* the person is in that tier. Use `tracker-sync` for the write.
+
+## Report back
+
+Give counts by tier and route, plus the top 10 T1 names with their reasons. Flag anything odd, e.g. more than 30% disqualified (the sourcing query is too loose), or fewer than 5% T1 (the signals are too weak, so go back to `source-prospects`).

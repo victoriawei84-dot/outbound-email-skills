@@ -1,0 +1,85 @@
+# Copy rules
+
+These rules came from reading 10+ published cold-email skill sets (see the README's credits) and keeping what most of them agree on. Where they disagree, the choice we made is noted. Every draft must pass the QA checklist at the end before it is sent or approved.
+
+## What moves replies, in order
+1. **List and signal (~40%)**: the right person, at a moment when the problem is live. That's the job of `segment-and-prioritize`.
+2. **Offer (~40%)**: what they get for replying. Our strongest offer is a *piece of the result* (a short list of real people Constance found for them). That beats any description of the product.
+3. **Copy (~20%)**: the rules below.
+
+## Structure of a first email
+1. **Line 1: their situation.** A trigger or signal tied to the problem we solve. It should read as true about *them* and nobody else. It doubles as the inbox preview text.
+2. **Lines 2–3: the bridge.** What we do about that problem, in plain words, plus one specific proof point taken from `product.proof_points`. Never invent numbers, customer names or results.
+3. **Last line: one low-effort question.** Answerable in 5 words or fewer.
+4. **Footer** (added by the sending tool): name, company, address, and the opt-out line.
+
+## Length
+- **E1:** 50–80 words for T2/T3, up to 100 for T1 when the personal detail earns it. Sources ranged from under 75 to 125; most landed at 50–90.
+- **Follow-ups:** each one shorter than the one before. E4 is 1–2 sentences.
+- **Reading level:** short words and short sentences, about grade 5–6. The email should read well on a phone without scrolling.
+
+## Voice
+- Write from a named person (`sender.name`) in the first person singular: "I", not "we at Constance".
+- Don't start the email with "I". Start with them.
+- "You/your" should outnumber "I/we".
+- Use hedged wording, which reads as human and honest: "looks like", "guessing", "might be off here".
+- A peer talking to a peer. No fake enthusiasm, no flattery, no "loved your post!".
+- Personalize only on signals that relate to the problem. Never on schools, hobbies, sports teams or location small talk.
+
+## CTAs (pick one per email)
+| Type | Example | When to use |
+|---|---|---|
+| Interest | "Worth a look?" / "Open to trying it on your next search?" | Default for T3 |
+| Conditional give | "If I sent you the 10 people it found for your {{open_role}} role, would that be useful?" | Show-the-work angles; we must be able to deliver within 24 hours |
+| Numbered menu | "Easiest to reply with a number: 1. send the list 2. send a login 3. not for us" | E3 or A/B tests; cheap for them to reply |
+| Routing | "Is this you, or someone else on the team?" | BD lookalikes where ownership is unclear; E3/E4 |
+| Proof + call | "Happy to show it on one live role in 15 minutes. Thursday work?" | One variant slot only. If no step ever asks for a call, few calls will happen. |
+
+**Never in E1:** a calendar link, any link at all, an attachment, or a request for a specific time slot.
+
+## Subject lines
+- 2–4 words, all lowercase, written like an internal email. A colleague could plausibly have sent it.
+- Must match what the body is about. No bait.
+- **Banned:** "quick question", "checking in", "following up", "touching base", a fake "re:" or "fwd:", the recipient's first name (fewer replies), numbers, `$ % !`, and any spam-tier word such as "free", "guarantee" or "offer".
+- Good: `{{open_role}} search`, `sourcing in austin`, `bounced lists`, `first 90 days`, `your post on sourcing`.
+
+## Banned words and phrases (auto-reject)
+- **Openers:** "I hope this finds you well", "I came across your profile", "I wanted to reach out", "My name is…", "I know you're busy", "Quick question".
+- **Follow-up openers:** "Just following up", "Bumping this", "Circling back", "Checking in", "Did you see my last email", "I never heard back", "As per my last email".
+- **Buzzwords:** leverage, synergy, seamless, robust, cutting-edge, revolutionary, game-changer, best-in-class, innovative, unlock, empower, supercharge, streamline, holistic, solutions.
+- **AI tells:** em or en dashes (use a period or a comma), "It's not X, it's Y", colon reveals ("The result: …"), a question the email then answers itself, three-item lists in sentences, "In today's fast-paced world".
+- **Sign-offs:** "Best regards", "Warm regards", "Cheers!". Use the sender's first name, or "Thanks," then the name.
+- **Spam-tier words** in a subject or E1: free, guarantee, risk-free, act now, limited time, urgent, winner, $, 100%, no cost, credit card.
+
+## Variation (so no two sends are identical)
+- **Angles:** at least 2 live per persona per week; each angle has variants A/B/C that differ in line 1 and the CTA.
+- **Spintax** only on the greeting, transitions and sign-off, with 3–5 options each: `{Hi|Hey|Hello} {{first_name}},`. Never spin the value line or the proof. Those words are the ones being tested.
+- **T2 AI first lines** make every send unique by construction.
+- **Every merge variable needs a fallback** that still reads naturally, e.g. `{{open_role|the roles you're hiring for}}`. If a required variable is missing and has no fallback, skip the row. Never send a blank.
+
+## Follow-ups
+- Each one **stands alone** (a new reader should understand it) and adds something new: a different angle, a proof point, a resource or a question.
+- Rotate the offer: save time → make money → save money. Never repeat the E1 argument.
+- E2 goes in the same thread with no subject. E3 is a **new thread** with a new subject. E4 is a short close: "Should I close the file on this?" or a routing ask.
+- If they answer E4 with "no", honor it with no further contact.
+
+## Tests before anything ships
+1. **Swap test:** put a different person's name and company in. If it still makes sense, the personalization isn't doing anything. Rewrite line 1.
+2. **Segment swap:** read the recruiter email as if a BD person received it. If it still fits, it's too generic.
+3. **Deletion test:** delete line 1. If nothing is lost, line 1 was filler.
+4. **Phone test:** it fits one phone screen, and the preview (first ~90 characters) makes sense on its own.
+5. **Claim test:** every number or claim traces to `config/outbound.config.yaml`.
+
+## QA checklist (score every template; 85+ ships, 70–84 gets one more pass, under 70 is a rewrite)
+| Check | Points |
+|---|---|
+| Line 1 is specific to them and tied to the problem | 20 |
+| One clear offer; value in their terms | 15 |
+| Proof is specific and real (from config) | 10 |
+| One CTA, answerable in 5 words or fewer | 15 |
+| Within the length limit; reads on a phone | 10 |
+| No banned words, no em dashes, no links in E1 | 10 |
+| Subject follows the rules and matches the body | 10 |
+| Passes the swap, deletion and claim tests | 10 |
+
+Finally, run it through the `humanize-writing` (or `humanizer`) skill and re-check the score. Humanizing must not add claims.

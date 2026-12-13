@@ -1,0 +1,47 @@
+---
+name: outbound-run
+description: Start here. Orchestrates the whole Constance outbound workflow end to end (source, dedupe and enrich, segment, write, send within guardrails, handle replies, update Notion, weekly review) and tells you which step to run next. Use when someone says "run outbound", "start a new batch", "what should I do today in outbound", or invokes /outbound-run.
+---
+
+# Outbound run (orchestrator)
+
+This skill doesn't do the work itself. It checks where things stand and runs the right step skill, in order, stopping for a human at the gates.
+
+## 0. Pre-checks (every run)
+1. Read `config/outbound.config.yaml`. If `product.offer_cta`, `product.proof_points`, `sender.name` or `sender.physical_address` is still `TODO`, **stop before any copy or sending step** and ask for it. Sourcing and scoring can still run.
+2. Read the Notion Sending inboxes database. If there are no `Active` inboxes, sending steps are off. Say how many days until the first inbox clears warmup.
+3. Read the latest Weekly review row and carry over any open decision.
+
+## 1. Pick the mode
+
+| The user says / the situation | Run |
+|---|---|
+| "new batch", or the T1+T2 queue has fewer than 3 days of work | full pipeline: steps 2–7 |
+| "what's today", or a weekday morning | the daily rhythm (below) |
+| a pasted reply, or "handle replies" | `reply-handling` → `tracker-sync` |
+| Monday, or "what's working" | `weekly-review` |
+| emails landing in spam, or bounces spiking | `sending-guardrails`, pause triggers first |
+
+## 2–7. Full pipeline (each step is its own skill; read it before running it)
+
+| # | Skill | Human gate after it |
+|---|---|---|
+| 2 | `source-prospects`: four labeled CSVs, probe first, log in Sourcing log | Look at the probe fit %; under 50% means fix the query |
+| 3 | `dedupe-enrich`: `dedupe.py`, then the email waterfall and verification | — |
+| 4 | `segment-and-prioritize`: `score.py`, then write rows to People as `Qualified` | Glance at the T1 list and its reasons |
+| 5 | `write-outreach`: T1 briefs, T2 drafts, T3 templates from Live angles | **The human approves** T2 drafts, and writes and sends T1 |
+| 6 | `sending-guardrails`: pre-flight checklist, `send_plan.py` budget, staged launch | **The human launches** the campaign in the sending tool |
+| 7 | `tracker-sync`: rows → `Queued` / `In sequence` | — |
+
+Never skip a gate, and never send on the user's behalf without an explicit go-ahead for that campaign.
+
+## Daily rhythm (about 90 minutes of human time)
+1. **Health (5 min):** inbox stats → apply the pause rules → `send_plan.py` for today's budget.
+2. **Replies (3× a day):** `reply-handling`. Positives first, answered within 30 minutes.
+3. **T1 queue:** open the Notion view "T1 manual queue" and write today's 10–15 from the briefs.
+4. **T2 approvals:** the "Ready to approve" view.
+5. **LinkedIn:** today's connects (15 at most), plus DMs to people who accepted 1–3 days ago.
+6. **End of day:** `tracker-sync` reconcile.
+
+## Output of every run
+A short status covering what ran, the counts, what's waiting on the human (approvals, T1 to write, replies to answer), anything paused, and the next step.
