@@ -25,7 +25,7 @@ source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach
 | `segment-and-prioritize` | Intent + fit score, then **T1 AI draft + your edits / T2 personalized / T3 templated**, both launch-approved, then the channel and angle per person | `scripts/score.py` |
 | `write-outreach` | T1 brief + draft, T2 full emails, T3 A/B tests with four versions of email 1, all asking for a demo with our CPO (V1 direct, V2 sample first, V3 two times, V4 menu) | `copy-rules.md`, `angles.md`, `ab-test.md`, `personalization.md` |
 | `sending-guardrails` | Domains, warmup, per-inbox daily caps, LinkedIn limits, pause triggers, compliance, pre-flight | `scripts/send_plan.py` |
-| `reply-handling` | Reply types, response rules, objection handling, suppression | — |
+| `reply-handling` | Turns positive replies into CPO demos: two times + booking link, demo prep, reminder, no-show rebook; objections, suppression | — |
 | `tracker-sync` | Notion workbook IDs, the status machine, bulk writes, the end-of-day reconcile | — |
 | `weekly-review` | Counts demos booked/held, positives, opens and clicks per test and per V into the Experiment database; keep / extend / kill; recalibrate tiers; plan inbox and demo capacity | uses `ab-test.md` |
 
