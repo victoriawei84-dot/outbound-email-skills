@@ -1,6 +1,5 @@
-# constance-outbound-skills
-
-These are Claude Code skills for running cold outbound for **Constance.io**. The product is people search; the buyers are **recruiters** and **business development** people. The goal is paid users, fast, without burning sending domains.
+# Outbound-email-skills 
+These are Claude Code skills for running cold outbound for B2B SaaS company. The product is people search; the buyers are **recruiters** and **business development** people. The goal is paid users, fast, without burning sending domains.
 
 The skills follow our workflow, step by step:
 
