@@ -24,7 +24,7 @@ These rules came from reading 10+ published cold-email skill sets (see the READM
 - "You/your" should outnumber "I/we".
 - Use hedged wording, which reads as human and honest: "looks like", "guessing", "might be off here".
 - A peer talking to a peer. No fake enthusiasm, no flattery, no "loved your post!".
-- Personalize only on signals that relate to the problem. Never on schools, hobbies, sports teams or location small talk.
+- Personalize only on signals that relate to the problem. Never on schools, hobbies, sports teams or location small talk. One exception, T1 only: a hobby they share on their own LinkedIn ([social-research.md](social-research.md)).
 
 ## CTAs (pick one per email; every one leads to the demo)
 | Type | Example | When to use |
