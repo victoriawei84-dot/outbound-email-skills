@@ -59,12 +59,6 @@ python3 scripts/send_plan.py examples/inboxes.csv --leads 500
 
 When the plugin is installed, the scripts live under the plugin root (`${CLAUDE_PLUGIN_ROOT}/scripts/`).
 
-## Before the first send
-
-1. Fill in every `TODO` in `config/outbound.config.yaml`: offer, proof points, differentiators, sender, address. The copy skills refuse to invent claims.
-2. Buy 5–10 lookalike domains and start warmup. Sending can't begin for 14+ days, so do this first.
-3. Confirm the Notion workbook IDs in `skills/tracker-sync/SKILL.md`.
-4. Prospect data (CSVs) never goes in this repo. `.gitignore` blocks `*.csv` outside `examples/`.
 
 ## Where the rules came from
 
