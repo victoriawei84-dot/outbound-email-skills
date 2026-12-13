@@ -59,6 +59,8 @@ There is one ladder for every person, in both repos. Email calls the levels Tier
 | **Fit** | Fits the ICP, no signal | **T3 Fit** | Not added (no invites on fit alone) |
 | **Skip** | Vendor or competitor, consultant or influencer posting content, outside the ICP, a tiny team with no budget, or too technical to buy | `Disqualified` | Not added |
 
+**Recruiters first.** Every row has a `Persona` (Recruiter or BD). Within the same tier, recruiters come before BD: in the T1 review queue, in batch launches, and whenever capacity runs out.
+
 Skips found by a Constants search are saved to the Constants list `Outbound · Skipped` (free) so they aren't reviewed again. The score below sets the tier; the rules above win when they disagree (for example, a tool ask by an engineer who builds his own is Skip, whatever the score).
 
 | Tier | Score | Who does the work | Daily cap |
@@ -73,7 +75,7 @@ Skips found by a Constants search are saved to the Constants list `Outbound · S
 
 **Override rule:** a person can be moved *up* a tier by hand, and the reason goes in Notes. Nobody is moved *down* from T1 without a reason.
 
-**Capacity rule:** if T1 has more people than this week's manual capacity, work them in score order. The extras stay T1 and wait; don't demote them to T3 to clear the queue.
+**Capacity rule:** if T1 has more people than this week's manual capacity, work recruiters first, then score order. The extras stay T1 and wait; don't demote them to T3 to clear the queue.
 
 ## 3. Route (which channel)
 

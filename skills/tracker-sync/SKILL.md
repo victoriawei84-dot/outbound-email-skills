@@ -28,7 +28,7 @@ Outbound
 
 Pages: Outbound `43543742d07481b78184c2fdec2a0409`; Email `43543742d074812c89f6f256b7d78ec3`; LinkedIn `43543742d074813c8441eb6028d47fc0`; Weekly Review `43543742d07481cf9525e35e2989de3b`; Experiment `43543742d07481b09d10e8add5e0824f`.
 
-Every person sits on one ladder (rules in `segment-and-prioritize`): Intent, Signal, Fit or Skip. On Email rows it is `Tier` (T1 Intent / T2 Signal / T3 Fit); on LinkedIn rows it is `Track` (A Intent / B Signal; Fit-only people aren't added). Views sort by Tier or Track so the hottest people are on top; Skips are never added.
+Every person sits on one ladder (rules in `segment-and-prioritize`): Intent, Signal, Fit or Skip. On Email rows it is `Tier` (T1 Intent / T2 Signal / T3 Fit); on LinkedIn rows it is `Track` (A Intent / B Signal; Fit-only people aren't added). Every row also has `Persona` (Recruiter / BD). Views sort recruiters first, then by Tier or Track, so the hottest recruiters are on top; Skips are never added.
 
 A new database goes on the page it belongs to, never on the Outbound page itself. If these IDs stop resolving (the workbook was duplicated or moved), search Notion for the "Outbound" page and update this table.
 
