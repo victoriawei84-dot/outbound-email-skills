@@ -5,6 +5,10 @@ These are Claude Code skills for running cold outbound for B2B SaaS company. The
 
 Type `/outbound-run` (or just say "run outbound") and it runs the other skills in order, stopping wherever you need to act. You can also call any single skill directly, e.g. `/weekly-review` on a Monday.
 
+## Where everything lives
+
+![Repo map](docs/repo-structure.svg)
+
 The skills follow our workflow, step by step:
 
 ```
@@ -18,7 +22,7 @@ source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach
 | `outbound-run` | Start here: checks the state and runs the right step, stopping at human gates | — |
 | `source-prospects` | Who to look for and where: social posts, competitor engagers, trigger lookalikes, negative competitor reviews | `references/search-queries.md` |
 | `dedupe-enrich` | One row per person; email waterfall; verification; do-not-contact filtering | `scripts/dedupe.py` |
-| `segment-and-prioritize` | Intent + fit score, then **T1 AI draft + your edits / T2 you approve / T3 fully automated**, then the channel and angle per person | `scripts/score.py` |
+| `segment-and-prioritize` | Intent + fit score, then **T1 AI draft + your edits / T2 personalized / T3 templated**, both launch-approved, then the channel and angle per person | `scripts/score.py` |
 | `write-outreach` | T1 brief + draft, T2 full emails, T3 campaigns with four step-1 slots (V1 control, V2 signal + sample, V3 proof + call, V4 menu); angle testing | `copy-rules.md`, `angles.md`, `experiment-design.md`, `readout-and-sample-size.md`, `personalization.md`, `plays.md` |
 | `sending-guardrails` | Domains, warmup, per-inbox daily caps, LinkedIn limits, pause triggers, compliance, pre-flight | `scripts/send_plan.py` |
 | `reply-handling` | Reply types, response rules, objection handling, suppression | — |
@@ -30,8 +34,8 @@ source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach
 | Tier | Score | Who it is | Treatment |
 |---|---|---|---|
 | **T1 Manual** | 60+ | **Asked peers which tool or stack to use** (always T1), wrote about the pain, or recently complained about a competitor, and fits | Claude writes a brief and a full draft; you edit and send it yourself + LinkedIn. About 10–20% of a batch, 15 a day at most. |
-| **T2 Assisted** | 30–59 | Has a usable signal (engaged with a competitor, hiring trigger, new in role) | Claude writes the full email from the signal; you approve each one + a LinkedIn connect |
-| **T3 Automated** | under 30 | Fits by title and company, with a weak or no signal | Fully automated: campaign with four test slots (V1–V4), spintax, automated QA, capped per inbox. You only approve the launch. |
+| **T2 Assisted** | 30–59 | Has a usable signal (engaged with a competitor, hiring trigger, new in role) | Claude writes a personalized email per person + a LinkedIn connect. You take a final look and approve the launch. |
+| **T3 Automated** | under 30 | Fits by title and company, with a weak or no signal | Templated campaign with four test slots (V1–V4), spintax, automated QA, capped per inbox. You take a final look and approve the launch. |
 | — | very low / DQ | Students, job seekers, competitor employees, EU/UK (on hold) | Not contacted |
 
 ## Install

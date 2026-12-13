@@ -1,11 +1,11 @@
 ---
 name: segment-and-prioritize
-description: Score every prospect for intent and fit, assign Tier 1 (AI draft + your edits), Tier 2 (you approve each email) or Tier 3 (fully automated), and route them to a channel. Use after dedupe-enrich, or whenever someone asks who to prioritize, who gets a hand-written message, or who can go into the mass sequence.
+description: Score every prospect for intent and fit, assign Tier 1 (AI draft + your edits), Tier 2 (personalized, launch approved per batch) or Tier 3 (templated, launch approved per campaign), and route them to a channel. Use after dedupe-enrich, or whenever someone asks who to prioritize, who gets a hand-written message, or who can go into the mass sequence.
 ---
 
 # Segment and prioritize
 
-This step decides where the effort goes. A small group with real buying intent (including anyone asking peers which tool to use) gets a personal draft that you edit and send. A larger group with a usable signal gets an AI-written email that you approve. Everyone else goes into rotated mass sequences. Spending manual time on low-intent people wastes the best hours of the day. Mass-mailing high-intent people throws away the best leads.
+This step decides where the effort goes. A small group with real buying intent (including anyone asking peers which tool to use) gets a personal draft that you edit and send. A larger group with a usable signal gets an AI-written personalized email. Everyone else goes into templated campaigns. For both, you take a final look and approve the launch; there's no email-by-email approval. Spending manual time on low-intent people wastes the best hours of the day. Mass-mailing high-intent people throws away the best leads.
 
 Input: the enriched master CSV from `dedupe-enrich`, which includes `email_status`.
 Output: a scored CSV, and rows written to the Notion tracker with Status `Qualified`.
@@ -50,8 +50,8 @@ Run `python3 scripts/score.py enriched.csv scored.csv`. The script and this tabl
 | Tier | Score | Who does the work | Daily cap |
 |---|---|---|---|
 | **T1 Manual** | 60+ (anyone asking for a tool recommendation lands here) | Claude writes a research brief **and a full personal draft**; you edit it and send it yourself | `limits.t1_manual_per_day` (default 15) |
-| **T2 Assisted** | 30–59 | Claude writes the full email (signal-based first line + slot body); you approve each one in Notion, with light edits if needed | ~50 approvals a day is realistic |
-| **T3 Automated** | under 30 | Fully automated: campaign templates with rotated slots and spintax, an automated QA check, no per-person review | Inbox capacity (`sending-guardrails`) |
+| **T2 Assisted** | 30–59 | Claude writes a personalized email per person (signal first line + slot body). You take a final look at the batch and approve the launch; no per-email approval | Inbox capacity |
+| **T3 Automated** | under 30 | Templated campaign (slots V1–V4, spintax) with automated QA. You take a final look and approve the launch | Inbox capacity (`sending-guardrails`) |
 
 **Calibration check:** in a healthy batch, T1 is about the top 10–20% and T3 is the largest group. The bottom slice (score under 10, no signal and no buyer title) isn't worth a send at all: mark it `Disqualified` with reason "low fit" instead of spending inbox capacity. If T1 is above 25%, the rubric is too generous for this source; tighten the pain phrases.
 

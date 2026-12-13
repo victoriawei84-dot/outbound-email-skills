@@ -36,14 +36,14 @@ Any state → Disqualified | Do not contact | Bounced | Unsubscribed
 | → Qualified | segment-and-prioritize | Persona, Tier, Fit score, Source, Signal, Angle, Variant, Location, Country, Timezone; score reasons in Notes |
 | → Enriched | dedupe-enrich | Email + Email status, or LinkedIn URL |
 | → Draft ready | write-outreach | Draft (T2) or brief (T1) in the page body |
-| → Approved | **human only** | — |
+| → Approved | **human only**: per row for T1 (after sending), per batch for T2 and T3 (the launch approval) | — |
 | → Queued / In sequence | sending sync | Sending inbox, Sequence step, Last touch, Next touch |
 | → Replied | reply-handling | Reply type, Last touch, one-line note |
 | → Trial / demo / Paid | human or product data | Notes with plan and date |
 | → Unsubscribed / Bounced / Do not contact | reply-handling, sending sync | Also add to the do-not-contact list the same day |
 
 Rules:
-- **Never skip `Approved` for T1/T2.** Only a human sets it. T3 rows go from `Enriched` straight to `Queued` once their angle is `Live` in the Angle library.
+- **Never skip `Approved`.** Only a human sets it. For T2 and T3 it's set for the whole batch when the human approves the launch; never set it in bulk without that go-ahead.
 - **Never move a row out of a terminal state** (`Paid`, `Unsubscribed`, `Do not contact`, `Bounced`), except moving `Bounced` → `Enriched` after a new address is verified.
 - **Never delete rows.** Disqualify them with a reason, so the dedupe step remembers them.
 - **Dedupe before insert:** search People by LinkedIn URL, then email, before creating a row. If the person exists, update that row: add the new source and signal and keep the old ones.

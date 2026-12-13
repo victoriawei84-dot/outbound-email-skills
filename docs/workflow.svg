@@ -22,16 +22,18 @@
   <text x="170" y="90" style="font-size:13px;fill:#d0d7de">Start here. Checks where things stand, runs each skill below in order, and stops at every "YOU" step.</text>
 
   <!-- row 1 -->
-  <rect class="n" x="40" y="140" width="340" height="110" rx="8"/>
+  <rect x="40" y="140" width="340" height="110" rx="8" fill="#f3f0ff" stroke="#6f42c1" stroke-width="1.5"/>
   <text class="t" x="58" y="168">1 · source-prospects</text>
-  <text class="b" x="58" y="192">Tool-recommendation askers first, then</text>
-  <text class="b" x="58" y="211">posts · competitor engagers ·</text>
-  <text class="b" x="58" y="230">lookalikes + trigger · negative reviews</text>
+  <rect x="236" y="153" width="128" height="22" rx="11" fill="#6f42c1"/>
+  <text x="300" y="168" text-anchor="middle" style="font-size:11.5px;font-weight:600;fill:#fff">via Constance</text>
+  <text class="b" x="58" y="192">Lookalikes: found by Constance people search</text>
+  <text class="b" x="58" y="211">Posts, engagers, reviews: resolved in Constance</text>
+  <text class="b" x="58" y="230">Tool-recommendation askers first</text>
 
   <rect class="n" x="430" y="140" width="340" height="110" rx="8"/>
   <text class="t" x="448" y="168">2 · dedupe-enrich</text>
   <text class="b" x="448" y="192">Merge on LinkedIn, email, name + company</text>
-  <text class="b" x="448" y="211">Find and verify emails</text>
+  <text class="b" x="448" y="211">Emails: Constance first, then finders; verify</text>
   <text class="b" x="448" y="230">Drop do-not-contact and existing rows</text>
 
   <rect class="n" x="820" y="140" width="340" height="110" rx="8"/>
@@ -82,10 +84,10 @@
   <text class="t" x="306" y="456">Full email written by Claude</text>
   <text class="b" x="306" y="479">Signal first line + slot body</text>
   <text class="b" x="306" y="497">QA score 85+ before it reaches you</text>
-  <rect x="620" y="430" width="240" height="90" rx="8" fill="#fff" stroke="#c77c0e" stroke-width="2"/>
-  <text class="you" x="636" y="452" style="fill:#c77c0e">YOU</text>
-  <text class="t" x="636" y="474">Approve each email</text>
-  <text class="b" x="636" y="496">Light edits OK, about 50 a day</text>
+  <rect x="620" y="430" width="240" height="90" rx="8" fill="#fff" stroke="#c77c0e" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text class="you" x="636" y="452" style="fill:#c77c0e">YOU, ONCE PER BATCH</text>
+  <text class="t" x="636" y="474">Final look, approve launch</text>
+  <text class="b" x="636" y="496">Summary + 5 sample emails</text>
   <rect class="n" x="890" y="430" width="270" height="90" rx="8"/>
   <text class="t" x="906" y="456">4-step sequence</text>
   <text class="b" x="906" y="479">+ LinkedIn connect</text>
@@ -101,11 +103,11 @@
   <text class="b" x="306" y="589">Random split, shared follow-ups,</text>
   <text class="b" x="306" y="607">automated QA on 20 rendered rows</text>
   <rect x="620" y="540" width="240" height="90" rx="8" fill="#fff" stroke="#2e6db4" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <text class="you" x="636" y="562" style="fill:#2e6db4">YOU, ONCE</text>
-  <text class="t" x="636" y="584">Approve the launch</text>
-  <text class="b" x="636" y="606">No per-email review</text>
+  <text class="you" x="636" y="562" style="fill:#2e6db4">YOU, ONCE PER CAMPAIGN</text>
+  <text class="t" x="636" y="584">Final look, approve launch</text>
+  <text class="b" x="636" y="606">Summary + 20 rendered emails</text>
   <rect class="n" x="890" y="540" width="270" height="90" rx="8"/>
-  <text class="t" x="906" y="566">Fully automated sequence</text>
+  <text class="t" x="906" y="566">Automated sequence</text>
   <text class="b" x="906" y="589">25 per inbox per day, warmup ramp,</text>
   <text class="b" x="906" y="607">auto-pause on bounces or complaints</text>
 

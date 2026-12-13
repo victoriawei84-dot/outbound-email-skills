@@ -44,17 +44,18 @@ Then set Status to `Draft ready`. You edit the draft (add something only you'd k
 
 **When they asked for a tool or stack recommendation** (angle R0/B0): answer the question first. Name 2–3 honest options for their situation, Constance among them, and say what each is good at. Reply in the thread or comment if the question was public, then follow up by DM or email. Pitching hard at someone who asked for advice reads as spam; being the most useful answer wins.
 
-## Tier 2: Claude writes the email, you approve each one
+## Tier 2: Claude writes each email, you approve the batch launch
 1. **Facts first:** write down the fact and its source. If none is specific and recent, write "no hook found" and use the slot's segment line.
 2. Write **one first line** (under 25 words, about them, tied to the problem) and join it to the body of the row's slot (V1–V4) from `references/angles.md`.
 3. Fill every variable; use fallbacks. If no fallback reads naturally, mark the row `Needs data` and skip it.
-4. Score with the QA checklist in `copy-rules.md`. **Under 85 → rewrite once; still under 85 → flag for a human.**
-5. Put the E1 in the row's page body and set Status to `Draft ready`. After approval it goes into the campaign with the first line as a custom variable.
+4. Score with the QA checklist in `copy-rules.md`. **Under 85 → rewrite once; still under 85 → drop the row from this batch** and note why.
+5. Put the E1 in the row's page body and set Status to `Draft ready`.
+6. **Launch review:** give the human one summary for the batch: campaign, row count, slot split, 5 sample emails picked at random, and every row flagged `no hook found` or rewritten. They take a final look (any row in the **Ready to approve** view) and approve the launch once. Then all rows move to `Approved` and go into the campaign with the first line as a custom variable.
 
 Write in groups of 20 that share a slot, then read them together. Identical structures across the batch are a tell.
 
 ## Tier 3: fully automated, one campaign, four slots
-No per-person writing or review. Claude builds the campaign, the automated checks below replace human review, and you only approve launching the campaign once.
+No per-person writing. Claude builds the campaign and runs the automated checks below; you take a final look at the launch summary and approve the launch, the same as T2.
 1. Make the campaign per `references/experiment-design.md`: one source × one persona, ~80 leads, named `CON-{R|B}-SRC-{nn} {signal}`.
 2. Write **V1–V4 for this campaign's signal** from the matching angle in `references/angles.md`. Drop V3 if there's no true proof point.
 3. **Steps 2–4 are shared** by all slots. Spintax goes on greeting, transitions and sign-off only.

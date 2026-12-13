@@ -40,6 +40,11 @@ sender:
   opt_out_line: "Not a fit? No worries, I won't keep emailing."
   # Unsubscribe link/footer is still added by the sending tool (CAN-SPAM)
 
+constance:
+  access: export        # export (run in the app, download CSV) | api | mcp. Switch once the Constance team confirms an API or MCP server
+  app_url: TODO
+  use_for: [lookalike_search, resolve_people, email_lookup, v2_sample_search]
+
 limits:
   cold_per_inbox_per_day: 25   # hard ceiling 30
   inboxes_per_domain: 2
