@@ -1,7 +1,17 @@
 {
   "name": "constants-outbound",
   "version": "0.1.0",
-  "description": "Cold outbound workflow for Constants.io people search: source prospects (social posts, competitor engagers, trigger lookalikes, negative competitor reviews), dedupe and verify, score and tier (manual / assisted / mass), write rotated human-sounding copy, send within deliverability limits, handle replies and keep the Notion tracker current.",
-  "author": { "name": "Constants.io growth" },
-  "keywords": ["cold-email", "outbound", "linkedin", "recruiting", "business-development", "notion", "deliverability"]
+  "description": "Cold outbound for Constants people search, aimed at booking demos with the CPO: daily Constants signal searches per persona, dedupe and verify, score and tier, personalized human-sounding emails in V1-V4 A/B tests, deliverability guardrails, reply-to-demo handling and a Notion tracker.",
+  "author": {
+    "name": "Constants.io growth"
+  },
+  "keywords": [
+    "cold-email",
+    "outbound",
+    "linkedin",
+    "recruiting",
+    "business-development",
+    "notion",
+    "deliverability"
+  ]
 }

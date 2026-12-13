@@ -19,7 +19,7 @@
 
   <!-- row 1 -->
   <rect x="40" y="90" width="340" height="56" rx="8" fill="#f3f0ff" stroke="#6f42c1" stroke-width="1.5"/>
-  <text class="t" x="210" y="123" text-anchor="middle">1 · Source with Constants</text>
+  <text class="t" x="210" y="123" text-anchor="middle">1 · Daily Constants signals</text>
   <rect class="n" x="430" y="90" width="340" height="56" rx="8"/>
   <text class="t" x="600" y="123" text-anchor="middle">2 · Dedupe + enrich</text>
   <rect class="n" x="820" y="90" width="340" height="56" rx="8"/>

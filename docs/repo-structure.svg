@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-<rect width="1200" height="760" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 735" width="1200" height="735" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="1200" height="735" fill="#fff"/>
 <text x="40" y="44" style="font-size:22px;font-weight:700;fill:#1f2328">Repo structure</text>
 <text x="40" y="70" style="font-size:13px;fill:#6e7781">Every folder and file, and what it is for. Skills run in the numbered order.</text>
 <rect x="40" y="95" width="12" height="12" rx="3" fill="#b7860b"/>
@@ -13,7 +13,7 @@
 <rect x="458.8" y="95" width="12" height="12" rx="3" fill="#6e7781"/>
 <text x="476.8" y="105.5" style="font-size:12px;fill:#424a53">Plugin files</text>
 <line x1="40" y1="124" x2="1160" y2="124" stroke="#eaeef2"/>
-<line x1="610" y1="140" x2="610" y2="720" stroke="#eaeef2"/>
+<line x1="610" y1="140" x2="610" y2="695" stroke="#eaeef2"/>
 <path d="M60,145 h6 l2,2 h8 v10 h-16 z" fill="#1f2328" opacity=".9"/>
 <text x="82" y="154.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:13.5px;font-weight:700;fill:#1f2328">outbound-email-skills/</text>
 <path d="M68,175 H86" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
@@ -101,10 +101,15 @@
 <line x1="90" y1="558" x2="90" y2="600" stroke="#afb8c1" stroke-width="1.2"/>
 <path d="M68,625 H86" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
 <path d="M84,619 h8 l4,4 v12 h-12 z" fill="#fff" stroke="#6e7781" stroke-width="1.3"/>
-<text x="104" y="629.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:500;fill:#424a53">.gitignore</text>
-<line x1="185.5" y1="625" x2="292" y2="625" stroke="#d8dee4" stroke-dasharray="2 3"/>
-<text x="300" y="629.5" style="font-size:12.5px;fill:#57606a">Keeps real prospect CSVs out</text>
-<line x1="68" y1="158" x2="68" y2="625" stroke="#afb8c1" stroke-width="1.2"/>
+<text x="104" y="629.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:500;fill:#424a53">.mcp.json</text>
+<line x1="177.95" y1="625" x2="292" y2="625" stroke="#d8dee4" stroke-dasharray="2 3"/>
+<text x="300" y="629.5" style="font-size:12.5px;fill:#57606a">Connects the Constants MCP</text>
+<path d="M68,650 H86" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
+<path d="M84,644 h8 l4,4 v12 h-12 z" fill="#fff" stroke="#6e7781" stroke-width="1.3"/>
+<text x="104" y="654.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:500;fill:#424a53">.gitignore</text>
+<line x1="185.5" y1="650" x2="292" y2="650" stroke="#d8dee4" stroke-dasharray="2 3"/>
+<text x="300" y="654.5" style="font-size:12.5px;fill:#57606a">Keeps real prospect CSVs out</text>
+<line x1="68" y1="158" x2="68" y2="650" stroke="#afb8c1" stroke-width="1.2"/>
 <path d="M640,145 h6 l2,2 h8 v10 h-16 z" fill="#6f42c1" opacity=".9"/>
 <text x="662" y="154.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:13.5px;font-weight:700;fill:#1f2328">skills/</text>
 <line x1="724.7" y1="150" x2="892" y2="150" stroke="#d8dee4" stroke-dasharray="2 3"/>
@@ -120,7 +125,7 @@
 <path d="M662,195 h6 l2,2 h8 v10 h-16 z" fill="#6f42c1" opacity=".9"/>
 <text x="684" y="204.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:700;fill:#1f2328">source-prospects/</text>
 <line x1="818.35" y1="200" x2="892" y2="200" stroke="#d8dee4" stroke-dasharray="2 3"/>
-<text x="900" y="204.5" style="font-size:12.5px;fill:#57606a">1 · Find people via Constants</text>
+<text x="900" y="204.5" style="font-size:12.5px;fill:#57606a">1 · Daily Constants signal run</text>
 <path d="M670,225 H688" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
 <path d="M686,219 h8 l4,4 v12 h-12 z" fill="#fff" stroke="#6f42c1" stroke-width="1.3"/>
 <text x="706" y="229.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:500;fill:#424a53">SKILL.md</text>
@@ -129,87 +134,82 @@
 <text x="706" y="254.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:700;fill:#1f2328">references/</text>
 <path d="M692,275 H710" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
 <path d="M708,269 h8 l4,4 v12 h-12 z" fill="#fff" stroke="#6f42c1" stroke-width="1.3"/>
-<text x="728" y="279.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:500;fill:#424a53">search-queries.md</text>
-<line x1="862.35" y1="275" x2="892" y2="275" stroke="#d8dee4" stroke-dasharray="2 3"/>
-<text x="900" y="279.5" style="font-size:12.5px;fill:#57606a">Post and review searches</text>
-<path d="M692,300 H710" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
-<path d="M708,294 h8 l4,4 v12 h-12 z" fill="#fff" stroke="#6f42c1" stroke-width="1.3"/>
-<text x="728" y="304.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:500;fill:#424a53">constants-searches.md</text>
-<line x1="892.55" y1="300" x2="892.55" y2="300" stroke="#d8dee4" stroke-dasharray="2 3"/>
-<text x="900.55" y="304.5" style="font-size:12.5px;fill:#57606a">Constants search prompts</text>
-<line x1="692" y1="258" x2="692" y2="300" stroke="#afb8c1" stroke-width="1.2"/>
+<text x="728" y="279.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:500;fill:#424a53">signals.md</text>
+<line x1="809.5" y1="275" x2="892" y2="275" stroke="#d8dee4" stroke-dasharray="2 3"/>
+<text x="900" y="279.5" style="font-size:12.5px;fill:#57606a">Signals per persona (queries)</text>
+<line x1="692" y1="258" x2="692" y2="275" stroke="#afb8c1" stroke-width="1.2"/>
 <line x1="670" y1="208" x2="670" y2="250" stroke="#afb8c1" stroke-width="1.2"/>
+<path d="M648,300 H666" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
+<path d="M662,295 h6 l2,2 h8 v10 h-16 z" fill="#6f42c1" opacity=".9"/>
+<text x="684" y="304.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:700;fill:#1f2328">dedupe-enrich/</text>
+<line x1="795.7" y1="300" x2="892" y2="300" stroke="#d8dee4" stroke-dasharray="2 3"/>
+<text x="900" y="304.5" style="font-size:12.5px;fill:#57606a">2 · Merge, find + verify emails</text>
 <path d="M648,325 H666" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
 <path d="M662,320 h6 l2,2 h8 v10 h-16 z" fill="#6f42c1" opacity=".9"/>
-<text x="684" y="329.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:700;fill:#1f2328">dedupe-enrich/</text>
-<line x1="795.7" y1="325" x2="892" y2="325" stroke="#d8dee4" stroke-dasharray="2 3"/>
-<text x="900" y="329.5" style="font-size:12.5px;fill:#57606a">2 · Merge, find + verify emails</text>
+<text x="684" y="329.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:700;fill:#1f2328">segment-and-prioritize/</text>
+<line x1="863.65" y1="325" x2="892" y2="325" stroke="#d8dee4" stroke-dasharray="2 3"/>
+<text x="900" y="329.5" style="font-size:12.5px;fill:#57606a">3 · Score and tier T1/T2/T3</text>
 <path d="M648,350 H666" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
 <path d="M662,345 h6 l2,2 h8 v10 h-16 z" fill="#6f42c1" opacity=".9"/>
-<text x="684" y="354.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:700;fill:#1f2328">segment-and-prioritize/</text>
-<line x1="863.65" y1="350" x2="892" y2="350" stroke="#d8dee4" stroke-dasharray="2 3"/>
-<text x="900" y="354.5" style="font-size:12.5px;fill:#57606a">3 · Score and tier T1/T2/T3</text>
-<path d="M648,375 H666" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
-<path d="M662,370 h6 l2,2 h8 v10 h-16 z" fill="#6f42c1" opacity=".9"/>
-<text x="684" y="379.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:700;fill:#1f2328">write-outreach/</text>
-<line x1="803.25" y1="375" x2="892" y2="375" stroke="#d8dee4" stroke-dasharray="2 3"/>
-<text x="900" y="379.5" style="font-size:12.5px;fill:#57606a">4 · Demo-ask emails + A/B tests</text>
+<text x="684" y="354.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:700;fill:#1f2328">write-outreach/</text>
+<line x1="803.25" y1="350" x2="892" y2="350" stroke="#d8dee4" stroke-dasharray="2 3"/>
+<text x="900" y="354.5" style="font-size:12.5px;fill:#57606a">4 · Demo-ask emails + A/B tests</text>
+<path d="M670,375 H688" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
+<path d="M686,369 h8 l4,4 v12 h-12 z" fill="#fff" stroke="#6f42c1" stroke-width="1.3"/>
+<text x="706" y="379.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:500;fill:#424a53">SKILL.md</text>
 <path d="M670,400 H688" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
-<path d="M686,394 h8 l4,4 v12 h-12 z" fill="#fff" stroke="#6f42c1" stroke-width="1.3"/>
-<text x="706" y="404.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:500;fill:#424a53">SKILL.md</text>
-<path d="M670,425 H688" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
-<path d="M684,420 h6 l2,2 h8 v10 h-16 z" fill="#6f42c1" opacity=".9"/>
-<text x="706" y="429.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:700;fill:#1f2328">references/</text>
+<path d="M684,395 h6 l2,2 h8 v10 h-16 z" fill="#6f42c1" opacity=".9"/>
+<text x="706" y="404.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:700;fill:#1f2328">references/</text>
+<path d="M692,425 H710" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
+<path d="M708,419 h8 l4,4 v12 h-12 z" fill="#fff" stroke="#6f42c1" stroke-width="1.3"/>
+<text x="728" y="429.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:500;fill:#424a53">copy-rules.md</text>
+<line x1="832.15" y1="425" x2="892" y2="425" stroke="#d8dee4" stroke-dasharray="2 3"/>
+<text x="900" y="429.5" style="font-size:12.5px;fill:#57606a">Length, tone, banned words</text>
 <path d="M692,450 H710" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
 <path d="M708,444 h8 l4,4 v12 h-12 z" fill="#fff" stroke="#6f42c1" stroke-width="1.3"/>
-<text x="728" y="454.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:500;fill:#424a53">copy-rules.md</text>
-<line x1="832.15" y1="450" x2="892" y2="450" stroke="#d8dee4" stroke-dasharray="2 3"/>
-<text x="900" y="454.5" style="font-size:12.5px;fill:#57606a">Length, tone, banned words</text>
+<text x="728" y="454.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:500;fill:#424a53">angles.md</text>
+<line x1="801.95" y1="450" x2="892" y2="450" stroke="#d8dee4" stroke-dasharray="2 3"/>
+<text x="900" y="454.5" style="font-size:12.5px;fill:#57606a">Templates by persona</text>
 <path d="M692,475 H710" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
 <path d="M708,469 h8 l4,4 v12 h-12 z" fill="#fff" stroke="#6f42c1" stroke-width="1.3"/>
-<text x="728" y="479.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:500;fill:#424a53">angles.md</text>
-<line x1="801.95" y1="475" x2="892" y2="475" stroke="#d8dee4" stroke-dasharray="2 3"/>
-<text x="900" y="479.5" style="font-size:12.5px;fill:#57606a">Templates by persona</text>
+<text x="728" y="479.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:500;fill:#424a53">ab-test.md</text>
+<line x1="809.5" y1="475" x2="892" y2="475" stroke="#d8dee4" stroke-dasharray="2 3"/>
+<text x="900" y="479.5" style="font-size:12.5px;fill:#57606a">V1–V4, tracking, keep / kill</text>
 <path d="M692,500 H710" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
 <path d="M708,494 h8 l4,4 v12 h-12 z" fill="#fff" stroke="#6f42c1" stroke-width="1.3"/>
-<text x="728" y="504.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:500;fill:#424a53">ab-test.md</text>
-<line x1="809.5" y1="500" x2="892" y2="500" stroke="#d8dee4" stroke-dasharray="2 3"/>
-<text x="900" y="504.5" style="font-size:12.5px;fill:#57606a">V1–V4, tracking, keep / kill</text>
-<path d="M692,525 H710" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
-<path d="M708,519 h8 l4,4 v12 h-12 z" fill="#fff" stroke="#6f42c1" stroke-width="1.3"/>
-<text x="728" y="529.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:500;fill:#424a53">personalization.md</text>
-<line x1="869.9" y1="525" x2="892" y2="525" stroke="#d8dee4" stroke-dasharray="2 3"/>
-<text x="900" y="529.5" style="font-size:12.5px;fill:#57606a">First-line rules</text>
-<line x1="692" y1="433" x2="692" y2="525" stroke="#afb8c1" stroke-width="1.2"/>
-<path d="M670,550 H688" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
-<path d="M684,545 h6 l2,2 h8 v10 h-16 z" fill="#6f42c1" opacity=".9"/>
-<text x="706" y="554.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:700;fill:#1f2328">evals/</text>
-<path d="M692,575 H710" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
-<path d="M708,569 h8 l4,4 v12 h-12 z" fill="#fff" stroke="#6f42c1" stroke-width="1.3"/>
-<text x="728" y="579.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:500;fill:#424a53">evals.json</text>
-<line x1="809.5" y1="575" x2="892" y2="575" stroke="#d8dee4" stroke-dasharray="2 3"/>
-<text x="900" y="579.5" style="font-size:12.5px;fill:#57606a">Test prompts</text>
-<line x1="692" y1="558" x2="692" y2="575" stroke="#afb8c1" stroke-width="1.2"/>
-<line x1="670" y1="383" x2="670" y2="550" stroke="#afb8c1" stroke-width="1.2"/>
+<text x="728" y="504.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:500;fill:#424a53">personalization.md</text>
+<line x1="869.9" y1="500" x2="892" y2="500" stroke="#d8dee4" stroke-dasharray="2 3"/>
+<text x="900" y="504.5" style="font-size:12.5px;fill:#57606a">First-line rules</text>
+<line x1="692" y1="408" x2="692" y2="500" stroke="#afb8c1" stroke-width="1.2"/>
+<path d="M670,525 H688" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
+<path d="M684,520 h6 l2,2 h8 v10 h-16 z" fill="#6f42c1" opacity=".9"/>
+<text x="706" y="529.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:700;fill:#1f2328">evals/</text>
+<path d="M692,550 H710" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
+<path d="M708,544 h8 l4,4 v12 h-12 z" fill="#fff" stroke="#6f42c1" stroke-width="1.3"/>
+<text x="728" y="554.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:500;fill:#424a53">evals.json</text>
+<line x1="809.5" y1="550" x2="892" y2="550" stroke="#d8dee4" stroke-dasharray="2 3"/>
+<text x="900" y="554.5" style="font-size:12.5px;fill:#57606a">Test prompts</text>
+<line x1="692" y1="533" x2="692" y2="550" stroke="#afb8c1" stroke-width="1.2"/>
+<line x1="670" y1="358" x2="670" y2="525" stroke="#afb8c1" stroke-width="1.2"/>
+<path d="M648,575 H666" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
+<path d="M662,570 h6 l2,2 h8 v10 h-16 z" fill="#6f42c1" opacity=".9"/>
+<text x="684" y="579.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:700;fill:#1f2328">sending-guardrails/</text>
+<line x1="833.45" y1="575" x2="892" y2="575" stroke="#d8dee4" stroke-dasharray="2 3"/>
+<text x="900" y="579.5" style="font-size:12.5px;fill:#57606a">5 · Limits, warmup, pauses</text>
 <path d="M648,600 H666" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
 <path d="M662,595 h6 l2,2 h8 v10 h-16 z" fill="#6f42c1" opacity=".9"/>
-<text x="684" y="604.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:700;fill:#1f2328">sending-guardrails/</text>
-<line x1="833.45" y1="600" x2="892" y2="600" stroke="#d8dee4" stroke-dasharray="2 3"/>
-<text x="900" y="604.5" style="font-size:12.5px;fill:#57606a">5 · Limits, warmup, pauses</text>
+<text x="684" y="604.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:700;fill:#1f2328">reply-handling/</text>
+<line x1="803.25" y1="600" x2="892" y2="600" stroke="#d8dee4" stroke-dasharray="2 3"/>
+<text x="900" y="604.5" style="font-size:12.5px;fill:#57606a">6–7 · Replies → book CPO demo</text>
 <path d="M648,625 H666" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
 <path d="M662,620 h6 l2,2 h8 v10 h-16 z" fill="#6f42c1" opacity=".9"/>
-<text x="684" y="629.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:700;fill:#1f2328">reply-handling/</text>
-<line x1="803.25" y1="625" x2="892" y2="625" stroke="#d8dee4" stroke-dasharray="2 3"/>
-<text x="900" y="629.5" style="font-size:12.5px;fill:#57606a">6–7 · Replies → book CPO demo</text>
+<text x="684" y="629.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:700;fill:#1f2328">tracker-sync/</text>
+<line x1="788.15" y1="625" x2="892" y2="625" stroke="#d8dee4" stroke-dasharray="2 3"/>
+<text x="900" y="629.5" style="font-size:12.5px;fill:#57606a">Notion IDs and status rules</text>
 <path d="M648,650 H666" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
 <path d="M662,645 h6 l2,2 h8 v10 h-16 z" fill="#6f42c1" opacity=".9"/>
-<text x="684" y="654.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:700;fill:#1f2328">tracker-sync/</text>
-<line x1="788.15" y1="650" x2="892" y2="650" stroke="#d8dee4" stroke-dasharray="2 3"/>
-<text x="900" y="654.5" style="font-size:12.5px;fill:#57606a">Notion IDs and status rules</text>
-<path d="M648,675 H666" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
-<path d="M662,670 h6 l2,2 h8 v10 h-16 z" fill="#6f42c1" opacity=".9"/>
-<text x="684" y="679.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:700;fill:#1f2328">weekly-review/</text>
-<line x1="795.7" y1="675" x2="892" y2="675" stroke="#d8dee4" stroke-dasharray="2 3"/>
-<text x="900" y="679.5" style="font-size:12.5px;fill:#57606a">8 · Demos per V, keep / kill</text>
-<line x1="648" y1="158" x2="648" y2="675" stroke="#afb8c1" stroke-width="1.2"/>
+<text x="684" y="654.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:700;fill:#1f2328">weekly-review/</text>
+<line x1="795.7" y1="650" x2="892" y2="650" stroke="#d8dee4" stroke-dasharray="2 3"/>
+<text x="900" y="654.5" style="font-size:12.5px;fill:#57606a">8 · Demos per V, keep / kill</text>
+<line x1="648" y1="158" x2="648" y2="650" stroke="#afb8c1" stroke-width="1.2"/>
 </svg>

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "constants-people-search": {
+      "type": "http",
+      "url": "https://www.constants.io/people-search/mcp"
+    }
+  }
+}

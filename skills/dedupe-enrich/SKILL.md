@@ -21,10 +21,9 @@ Run `python3 scripts/dedupe.py master.csv "posts.csv=A - Social post" "engagers.
 
 For each kept row that's missing an email or LinkedIn URL, try these in order and stop at the first good result:
 
-1. **Constants itself.** It's our own data and costs nothing. Record `enrichment_source = constants`.
-2. **The primary finder** (Prospeo or similar), using LinkedIn URL or name + domain.
-3. **A second finder** (Findymail, Hunter or similar) for anything still missing.
-4. **Still nothing:** leave the email blank. The person can still go to LinkedIn-only outreach if they're T1/T2.
+1. **Constants `find_contact`** (usually already done in the daily run): LinkedIn URL in, work email and phone out. Charged only when it finds something; free again within 7 days. Record `enrichment_source = constants`.
+2. **A second finder** (Findymail, Hunter or similar) only for people Constants couldn't find, and log `constants gap: no email`.
+3. **Still nothing:** leave the email blank. The person can still go to LinkedIn-only outreach if they're T1/T2.
 
 Never guess addresses by pattern (`first@domain`) and send to them unverified. Guessing across a whole domain is the fastest way to burn a sending domain.
 

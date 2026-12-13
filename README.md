@@ -20,7 +20,7 @@ source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach
 | Skill | What it decides or does | Code |
 |---|---|---|
 | `outbound-run` | Start here: checks the state and runs the right step, stopping at human gates | — |
-| `source-prospects` | Who to look for and where: social posts, competitor engagers, trigger lookalikes, negative competitor reviews | `references/search-queries.md` |
+| `source-prospects` | Daily Constants signal run per persona (tool askers, competitor complaints, pain posts, hiring, new in role, funding): new people with evidence and work emails into Notion, plus a per-signal report | `references/signals.md`, Constants MCP |
 | `dedupe-enrich` | One row per person; email waterfall; verification; do-not-contact filtering | `scripts/dedupe.py` |
 | `segment-and-prioritize` | Intent + fit score, then **T1 / T2 / T3**: everyone gets a personalized email; you review each T1 and approve T2/T3 per batch, then the channel and angle per person | `scripts/score.py` |
 | `write-outreach` | A personalized, human-sounding E1 for every person (T1 also gets a brief); T2/T3 run in A/B tests with four versions of email 1, all asking for a demo with our CPO (V1 direct, V2 sample first, V3 two times, V4 menu) | `copy-rules.md`, `angles.md`, `ab-test.md`, `personalization.md` |
@@ -48,6 +48,16 @@ As a Claude Code plugin (after this repo is pushed to GitHub):
 ```
 
 Or copy the folders under `skills/` into `~/.claude/skills/` (personal) or `.claude/skills/` (one project).
+
+**Connect Constants** (the sourcing engine). The plugin's `.mcp.json` declares the server; if you copied the skills instead, add it yourself, then sign in:
+
+```bash
+claude mcp add --scope user --transport http constants-people-search https://www.constants.io/people-search/mcp
+```
+
+```bash
+claude mcp login constants-people-search
+```
 
 Scripts use only the Python standard library:
 

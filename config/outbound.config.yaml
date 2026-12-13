@@ -57,9 +57,13 @@ sender:
   # Unsubscribe link/footer is still added by the sending tool (CAN-SPAM)
 
 constants:
-  access: export        # export (run in the app, download CSV) | api | mcp. Switch once the Constants team confirms an API or MCP server
-  app_url: TODO
-  use_for: [lookalike_search, resolve_people, email_lookup, v2_sample_search]
+  access: mcp                              # MCP server constants-people-search (see .mcp.json)
+  mcp_url: https://www.constants.io/people-search/mcp
+  app_url: https://www.constants.io/people-search/app
+  daily_credit_budget: 150                 # confirm against the plan's monthly credits (Growth = 30,000/mo)
+  max_credits_per_search: 20
+  list_prefix: "Outbound · "               # Constants list per signal, e.g. "Outbound · R-S1"
+  use_for: [daily_signal_search, find_contact, v2_sample_search]
 
 limits:
   cold_per_inbox_per_day: 25   # hard ceiling 30
