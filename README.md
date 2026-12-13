@@ -27,7 +27,7 @@ source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach
 | `sending-guardrails` | Domains, warmup, per-inbox daily caps, LinkedIn limits, pause triggers, compliance, pre-flight | `scripts/send_plan.py` |
 | `reply-handling` | Reply types, response rules, objection handling, suppression | — |
 | `tracker-sync` | Notion workbook IDs, the status machine, bulk writes, the end-of-day reconcile | — |
-| `weekly-review` | Readout from the Experiment ledger: positives/trials/paid per campaign and pooled per slot; keep / extend / kill; recalibrate tiers; plan capacity | uses `readout-and-sample-size.md` |
+| `weekly-review` | Readout counted from the People tracker: positives/trials/paid per campaign and pooled per slot; keep / extend / kill; recalibrate tiers; plan capacity | uses `readout-and-sample-size.md` |
 
 ## How segmentation works (the short version)
 

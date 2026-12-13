@@ -1,6 +1,6 @@
 # Running outbound as experiments (and testing which angle wins)
 
-Contents: [the question we're answering](#the-question) · [campaign = one source × one persona](#one-campaign-per-source-and-persona) · [the four step-1 slots](#the-four-step-1-slots) · [angles vs slots](#angles-vs-slots) · [naming](#naming) · [the ledger](#the-ledger) · [metric definitions](#metric-definitions) · [new-campaign checklist](#new-campaign-checklist)
+Contents: [the question we're answering](#the-question) · [campaign = one source × one persona](#one-campaign-per-source-and-persona) · [the four step-1 slots](#the-four-step-1-slots) · [angles vs slots](#angles-vs-slots) · [naming](#naming) · [where results live](#where-results-live) · [metric definitions](#metric-definitions) · [new-campaign checklist](#new-campaign-checklist)
 
 This structure follows Corey Haines' cold-email skill (marketingskills, `references/experiment-design.md`), adapted to Constants's two personas and four sources. How to read the results is in [readout-and-sample-size.md](readout-and-sample-size.md).
 
@@ -21,7 +21,7 @@ Every campaign holds leads from **exactly one source/signal and one persona**, s
 | C - Competitor review | `CON-R-SRC-05 review-<competitor>` | `CON-B-SRC-05 review-<competitor>` |
 
 - A list that mixes signals gets **split** before upload, even when that leaves small campaigns.
-- **Tier 1 isn't a campaign.** T1 people are written to by hand and logged in the ledger under their source campaign with variant `T1`, so manual work is measured too.
+- **Tier 1 isn't a campaign.** T1 people are written to by hand and logged under their source campaign with Slot `T1 manual`, so manual work is measured too.
 - **About 80 leads per campaign cohort** (20 per slot), loaded once, run through every step, then read. Don't trickle new leads into a campaign being read; refill with a new cohort (`-c2`, `-c3`).
 
 ## The four step-1 slots
@@ -53,12 +53,19 @@ Why this matters for Constants in particular: published data shows **free self-s
 - **Rewritten copy takes a letter, never a new number:** `V2b`. The slot keeps its meaning.
 - The People tracker stores `Campaign` and `Slot` on every row, so replies can be credited.
 
-## The ledger
-The Notion **Experiment ledger** database has one row per campaign × variant:
+## Where results live
+There's no separate results table. The **People** tracker is the source of truth: every row has `Campaign`, `Slot`, `Status`, `Sequence step` and `Reply type`, so any result is a count of People rows grouped by Campaign × Slot:
 
-Campaign · Variant/slot · Persona · Source · Angle · Offer · Leads · Contacted · Sent · Replies · **Positives** · Trials · **Paid** · Bounces · First send · Last send · Status (`running` · `inconclusive` · `keep` · `extend` · `kill`)
+| Number | Count of People rows where |
+|---|---|
+| Contacted | Status is `In sequence` or later |
+| Replies | Reply type is set, except `OOO` and `Bounce` |
+| Positives | Reply type is `Positive` or `Question` |
+| Trials | Status is `Trial / demo` or `Paid` |
+| Paid | Status is `Paid` |
+| Bounces | Status is `Bounced` |
 
-The People tracker holds each person's reply type and outcome. The ledger is the roll-up we decide from.
+The weekly review computes these and writes the per-campaign decision (keep / extend / kill / inconclusive) into the **Weekly review** row and the **Sourcing log** verdict.
 
 ## Metric definitions (fixed; same in every campaign)
 | Metric | Definition |
@@ -79,5 +86,5 @@ The People tracker holds each person's reply type and outcome. The ledger is the
 - [ ] ~80 leads, verified within 30 days, deduped against the tracker and the do-not-contact list
 - [ ] V1–V4 written for *this* campaign's signal (V3 only if there's a true proof point); steps 2–4 shared
 - [ ] Leads split at random across slots; auto-optimize off
-- [ ] Ledger rows created (one per slot) with status `running`
+- [ ] Every row in Notion has its Campaign and Slot set
 - [ ] Sized to the healthy inboxes available (`send_plan.py`)

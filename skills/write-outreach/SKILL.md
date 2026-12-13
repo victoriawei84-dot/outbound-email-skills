@@ -61,7 +61,7 @@ No per-person writing. Claude builds the campaign and runs the automated checks 
 3. **Steps 2–4 are shared** by all slots. Spintax goes on greeting, transitions and sign-off only.
 4. Split leads at random; **turn off auto-optimize**.
 5. Automated check before launch: render 20 real rows and check every variable, spin and name capitalization; anything scoring under 85 on QA, or any row with a missing variable, is fixed or dropped automatically.
-6. Create one Experiment ledger row per slot, status `running`.
+6. Make sure every row in Notion has its Campaign and Slot set; results are counted from those.
 
 ## Testing which angle wins
 - **Slots** (offer and ask) are compared pooled across all campaigns.
@@ -92,13 +92,13 @@ LinkedIn for T1/T2 runs alongside: connect around day 1, first DM 24–72 hours 
 |---|---|
 | [copy-rules.md](references/copy-rules.md) | Structure, length, voice, CTAs, subjects, banned words, the five tests, QA rubric |
 | [angles.md](references/angles.md) | Angle library by persona, follow-ups, LinkedIn |
-| [experiment-design.md](references/experiment-design.md) | Campaigns, the four slots, naming, ledger, metric definitions |
+| [experiment-design.md](references/experiment-design.md) | Campaigns, the four slots, naming, how results are counted |
 | [readout-and-sample-size.md](references/readout-and-sample-size.md) | Expected positives, what a test can detect, keep / extend / kill, weekly readout |
 | [personalization.md](references/personalization.md) | Personalization levels, AI first-line rules, signal → line patterns |
 | [plays.md](references/plays.md) | Show the work, product-led, competitor displacement, founder-led |
 
 ## Output
-- Drafts on the Notion row (page body) with Campaign, Slot and Angle set; templates in the Angle library; ledger rows per slot.
+- Drafts on the Notion row (page body) with Campaign, Slot and Angle set; templates in the Angle library.
 - Report drafts written per tier and slot, rows skipped for missing data, and QA failures.
 
 ## Related skills

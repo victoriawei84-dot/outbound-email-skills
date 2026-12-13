@@ -14,7 +14,7 @@ These rules are adapted from Corey Haines' `readout-and-sample-size.md`; the ari
 | 300 | 1.2 | 30% |
 | 1,000 | 4 | 2% |
 
-T1 and high-intent sources (posted pain, competitor reviews) should run well above this. That's the bet behind tiering, and the ledger will show whether it holds.
+T1 and high-intent sources (posted pain, competitor reviews) should run well above this. That's the bet behind tiering, and the weekly review will show whether it holds.
 
 ## What a test can detect
 To catch a real lift about 80% of the time, the control arm must expect about:
@@ -44,7 +44,7 @@ Defaults for a cohort of ~80 leads that has finished at least step 2:
 | **Promote a slot** to the new default | 3+ positives **and** at least 2 more than every other slot, pooled across campaigns |
 | **Retire an angle** | Pooled over 3+ cohorts, under half the positives per 100 of the best angle in the same slot |
 
-"Kill" means "not clearly better than average", not "proven dead". For a source we have a strong reason to believe in (e.g. posted-pain recruiters), prefer **extend**, and say why in the ledger.
+"Kill" means "not clearly better than average", not "proven dead". For a source we have a strong reason to believe in (e.g. posted-pain recruiters), prefer **extend**, and say why in the Weekly review row.
 
 ## Inconclusive is a result
 When a cohort finishes without enough positives to decide, write **inconclusive** and move on. **Don't change copy because of fewer than ~3 positives.**

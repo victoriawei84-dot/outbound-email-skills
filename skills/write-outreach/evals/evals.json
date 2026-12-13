@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Set up a T3 campaign for 80 recruiters at agencies with 5+ open roles. Write step 1.",
-      "expected_output": "One campaign named CON-R-SRC-xx open-roles..., four step-1 slots V1-V4 (V3 omitted or flagged if no proof point in config), shared E2-E4, random split, auto-optimize off, ledger rows.",
+      "expected_output": "One campaign named CON-R-SRC-xx open-roles..., four step-1 slots V1-V4 (V3 omitted or flagged if no proof point in config), shared E2-E4, random split, auto-optimize off, Campaign and Slot set on every row.",
       "assertions": [
         "Names the campaign in the CON-{R|B}-SRC-{nn} format",
         "Produces V1 control, V2 signal + done-for-you sample with 'Want me to send it?', V4 numbered menu",

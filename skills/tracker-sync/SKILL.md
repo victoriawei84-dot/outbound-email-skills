@@ -16,7 +16,6 @@ Notion is the system of record. The sending tool knows what was sent; Notion kno
 | Sending inboxes | `collection://43543742-d074-81e5-ab6a-000b1d5f9fc7` | inbox |
 | Sourcing log | `collection://43543742-d074-819d-bdb6-000bd9d13992` | sourcing pull |
 | Weekly review | `collection://43543742-d074-81b3-984b-000b4b211c58` | week |
-| Experiment ledger | `collection://43543742-d074-81e2-a8dc-000befeee881` | campaign × slot |
 | Skills library | `collection://43543742-d074-814e-9b72-000bfbbe1e8f` | reviewed external skill |
 
 If these IDs stop resolving (the workbook was duplicated or moved), search Notion for "Outbound — People" and update this table.
