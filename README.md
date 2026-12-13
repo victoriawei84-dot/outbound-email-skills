@@ -25,7 +25,7 @@ source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach
 | `source-prospects` | Daily Constants signal run per persona (tool askers, competitor complaints, pain posts, hiring, new in role, funding): new people with evidence and work emails into Notion, plus a per-signal report | `references/signals.md`, Constants MCP |
 | `dedupe-enrich` | One row per person; email waterfall; verification; do-not-contact filtering | `scripts/dedupe.py` |
 | `segment-and-prioritize` | Intent + fit score, then **T1 / T2 / T3**: everyone gets a personalized email; you review each T1 and approve T2/T3 per batch, then the channel and angle per person | `scripts/score.py` |
-| `write-outreach` | A personalized, human-sounding E1 for every person (T1 also gets a brief); T2/T3 run in A/B tests with three versions of email 1 (V1 direct, V2 your role, V3 interest), all asking for the demo. Emails go out from the CPO's own account, in the first person ("I can run your search live with you") | `copy-rules.md`, `angles.md`, `ab-test.md`, `personalization.md` |
+| `write-outreach` | A personalized, human-sounding E1 for every person (T1 also gets a 5-minute research pass on their public social profiles and a brief); T2/T3 run in A/B tests with three versions of email 1 (V1 direct, V2 your role, V3 interest), all asking for the demo. Emails go out from the CPO's own account, in the first person ("I can run your search live with you") | `copy-rules.md`, `angles.md`, `ab-test.md`, `personalization.md`, `social-research.md` |
 | `sending-guardrails` | Domains, warmup, per-inbox daily caps, LinkedIn limits, pause triggers, compliance, pre-flight | `scripts/send_plan.py` |
 | `reply-handling` | Turns positive replies into CPO demos: two times + booking link, demo prep, reminder, no-show rebook; objections, suppression | — |
 | `tracker-sync` | Notion workbook IDs, the status machine, bulk writes, the end-of-day reconcile | — |
@@ -35,7 +35,7 @@ source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach
 
 | Tier | Score | Who it is | Treatment |
 |---|---|---|---|
-| **T1 Intent** | 60+ | **Asked peers which tool or stack to use** (always T1), wrote about the pain, or recently complained about a competitor, and fits | Claude writes a brief and a personalized draft; **you review each one**, edit and send it yourself + LinkedIn. About 10–20% of a batch, 15 a day at most. |
+| **T1 Intent** | 60+ | **Asked peers which tool or stack to use** (always T1), wrote about the pain, or recently complained about a competitor, and fits | Claude researches their public social profiles (posts, writing, talks), then writes a brief and a personalized draft; **you review each one**, edit and send it yourself + LinkedIn. About 10–20% of a batch, 15 a day at most. |
 | **T2 Signal** | 30–59 | Has a usable signal (engaged with a competitor, hiring trigger, new in role) | Claude personalizes each email from their signal + a LinkedIn connect. **You approve the batch launch.** |
 | **T3 Fit** | under 30 | Fits by title and company, with a weak or no signal | Claude personalizes each email from their company and role. **You approve the batch launch.** |
 | — | very low / DQ | Students, job seekers, competitor employees, EU/UK (on hold) | Not contacted |

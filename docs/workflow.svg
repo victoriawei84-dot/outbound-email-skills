@@ -37,7 +37,7 @@
   <rect x="40" y="190" width="220" height="56" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
   <text class="t" x="150" y="223" text-anchor="middle" style="fill:#a12a1f">T1 · 60+</text>
   <rect class="n" x="290" y="190" width="300" height="56" rx="8"/>
-  <text class="t" x="440" y="223" text-anchor="middle">4 · Personalized draft</text>
+  <text class="t" x="440" y="223" text-anchor="middle">4 · Social research + draft</text>
   <rect x="620" y="190" width="240" height="56" rx="8" fill="#fff" stroke="#c0392b" stroke-width="1.8"/>
   <text class="t" x="740" y="223" text-anchor="middle" style="fill:#a12a1f">You review each</text>
   <rect class="n" x="890" y="190" width="270" height="56" rx="8"/>

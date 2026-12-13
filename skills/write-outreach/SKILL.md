@@ -36,9 +36,9 @@ The booking link never goes in email 1. It goes in E2 onward and in every reply 
 ## Tier 1: Claude drafts, you edit and send
 T1 people showed real buying intent, so they get a message that reads as personally written. Claude does the research and the first draft; you make it yours. For each T1 row in the Notion **T1 review queue** view, put a brief **and a full draft** in the row's page body:
 1. **Signal:** what they said or did, a link, and the date. Quote it exactly, at most 2 sentences.
-2. **Read:** in one line, what problem that signal points to, and how sure we are.
-3. **The give:** what we can hand them that costs them nothing to accept. Default: run their open role or ICP through Constants and note the real result count. If the search can't be run, say so.
-4. **Two opening-line options**, tied to the signal, each passing the swap test.
+2. **Research card** (about 5 minutes, [social-research.md](references/social-research.md)): look through their public LinkedIn, X, own writing, talks and company news for 2–3 facts, each with a link and date, at least one about work and optionally one personal interest they post about themselves. Pick the hook to use and keep the other for E2. If nothing usable turns up, write "signal only".
+3. **Read:** in one line, what problem the signal points to, and how sure we are.
+4. **Two opening-line options**, one built on the signal and one on the research hook, each passing the swap test. Nothing is searched in Constants before sending; the demo is where their search runs.
 5. **Suggested ask** from the table above (usually the demo framed on their own search), plus whether they also go to LinkedIn (handled in the LinkedIn repo).
 6. **Watch-outs**, per `references/personalization.md`.
 7. **The draft:** a complete E1 (up to 100 words) built on the best opening line, Mark anything you're unsure of with `[check]`.
@@ -91,6 +91,7 @@ LinkedIn for T1/T2 runs alongside, through the LinkedIn repo ([outbound-linkedin
 | [angles.md](references/angles.md) | Templates: V1–V3, angles by persona, follow-ups |
 | [ab-test.md](references/ab-test.md) | What a test is, V1–V3, what we count, open/click tracking, keep / extend / kill |
 | [personalization.md](references/personalization.md) | Personalization levels, AI first-line rules, signal → line patterns |
+| [social-research.md](references/social-research.md) | T1 research: where to look on their social profiles, what makes a good hook, what never to use, the research card |
 
 ## Output
 - Drafts on the Notion row (page body) with Test, V and Angle set. Templates live in `references/angles.md` in this repo, not in Notion.
