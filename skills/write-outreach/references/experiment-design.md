@@ -2,7 +2,7 @@
 
 Contents: [the question we're answering](#the-question) · [campaign = one source × one persona](#one-campaign-per-source-and-persona) · [the four step-1 slots](#the-four-step-1-slots) · [angles vs slots](#angles-vs-slots) · [naming](#naming) · [the ledger](#the-ledger) · [metric definitions](#metric-definitions) · [new-campaign checklist](#new-campaign-checklist)
 
-This structure follows Corey Haines' cold-email skill (marketingskills, `references/experiment-design.md`), adapted to Constance's two personas and four sources. How to read the results is in [readout-and-sample-size.md](readout-and-sample-size.md).
+This structure follows Corey Haines' cold-email skill (marketingskills, `references/experiment-design.md`), adapted to Constants's two personas and four sources. How to read the results is in [readout-and-sample-size.md](readout-and-sample-size.md).
 
 ## The question
 "Which angle gets the most replies?" is the right instinct with the wrong metric. We answer: **which angle and which ask produce the most *positive* replies, and then paid users, per 100 people contacted?**
@@ -27,9 +27,9 @@ Every campaign holds leads from **exactly one source/signal and one persona**, s
 ## The four step-1 slots
 Step 1 of every T2/T3 campaign carries the same four variants, and **each slot means the same thing everywhere**, so results pool across campaigns:
 
-| Slot | Opener and body | Offer | Ask | What it tests | Constance example |
+| Slot | Opener and body | Offer | Ask | What it tests | Constants example |
 |---|---|---|---|---|---|
-| **V1** (control) | The segment's problem | Default offer (try Constance) | Interest: "Worth a look?" | Baseline | R4 / B4 billboard |
+| **V1** (control) | The segment's problem | Default offer (try Constants) | Interest: "Worth a look?" | Baseline | R4 / B4 billboard |
 | **V2** | The signal that put them on the list | **Soft done-for-you**: the real search result for their role/ICP | "Want me to send it?" | Does giving work first beat asking? | R1-A/B, B1-A/B, B2-B |
 | **V3** | One true proof point from a similar customer | A short call or walkthrough | Two proposed times | Does asking for the call directly book more? | needs `product.proof_points`; **leave V3 out if there's none** |
 | **V4** | Two lines | All of them | Numbered menu: 1 send the list · 2 send a login · 3 not for us | Does a near-zero-effort reply move more people? | R1-C, B-V4 |
@@ -40,7 +40,7 @@ Rules:
 - **Turn off the sending tool's auto-optimize / winner selection.** At our volume it picks winners from noise.
 - **Every proof point in V3 must be true** and come from config.
 
-Why this matters for Constance in particular: published data shows **free self-serve offers alone can draw zero takers** (0 of 1,102 for free credits in one project). Our product invites a "free trial" CTA, so the V2 done-for-you sample and the V3 call are the slots to watch against V1.
+Why this matters for Constants in particular: published data shows **free self-serve offers alone can draw zero takers** (0 of 1,102 for free credits in one project). Our product invites a "free trial" CTA, so the V2 done-for-you sample and the V3 call are the slots to watch against V1.
 
 ## Angles vs slots
 - An **angle** is how we frame the problem for a campaign: posted pain, competitor pain, hiring trigger, new role, data quality. It mostly follows the source, so **angles are compared across campaigns** (e.g. `review-*` campaigns against `open-roles-5plus`). Hold the slot constant when comparing angles: compare V2 with V2.
@@ -68,7 +68,7 @@ The People tracker holds each person's reply type and outcome. The ledger is the
 | Sent | All emails sent, every step |
 | Replies | Unique humans who replied (out-of-office and auto-replies excluded) |
 | **Positive** | Replied interested, asked about price or details, accepted the offer (e.g. "send the list"), or asked for a call. **"No", "remove me", "wrong person" and "not now" are not positives.** |
-| Trials | Created a Constance account or started a trial, traced to the campaign |
+| Trials | Created a Constants account or started a trial, traced to the campaign |
 | **Paid** | Became a paying customer within 30 days of first contact. **This is the goal metric.** |
 | Bounces | Hard bounces |
 

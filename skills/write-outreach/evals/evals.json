@@ -49,7 +49,7 @@
     },
     {
       "id": 5,
-      "prompt": "Constance has 400 signups who never paid. Write outreach for them.",
+      "prompt": "Constants has 400 signups who never paid. Write outreach for them.",
       "expected_output": "Uses play 2 (product-led): trigger-based, short founder-style note about the job they're doing, asks whether usage data can be exported, no surveillance tone.",
       "assertions": [
         "Identifies this as product-led outbound",

@@ -120,7 +120,7 @@
 <path d="M662,195 h6 l2,2 h8 v10 h-16 z" fill="#6f42c1" opacity=".9"/>
 <text x="684" y="204.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:700;fill:#1f2328">source-prospects/</text>
 <line x1="818.35" y1="200" x2="892" y2="200" stroke="#d8dee4" stroke-dasharray="2 3"/>
-<text x="900" y="204.5" style="font-size:12.5px;fill:#57606a">1 · Find people via Constance</text>
+<text x="900" y="204.5" style="font-size:12.5px;fill:#57606a">1 · Find people via Constants</text>
 <path d="M670,225 H688" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
 <path d="M686,219 h8 l4,4 v12 h-12 z" fill="#fff" stroke="#6f42c1" stroke-width="1.3"/>
 <text x="706" y="229.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:500;fill:#424a53">SKILL.md</text>
@@ -134,9 +134,9 @@
 <text x="900" y="279.5" style="font-size:12.5px;fill:#57606a">Post and review searches</text>
 <path d="M692,300 H710" stroke="#afb8c1" stroke-width="1.2" fill="none"/>
 <path d="M708,294 h8 l4,4 v12 h-12 z" fill="#fff" stroke="#6f42c1" stroke-width="1.3"/>
-<text x="728" y="304.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:500;fill:#424a53">constance-searches.md</text>
+<text x="728" y="304.5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12.5px;font-weight:500;fill:#424a53">constants-searches.md</text>
 <line x1="892.55" y1="300" x2="892.55" y2="300" stroke="#d8dee4" stroke-dasharray="2 3"/>
-<text x="900.55" y="304.5" style="font-size:12.5px;fill:#57606a">Constance search prompts</text>
+<text x="900.55" y="304.5" style="font-size:12.5px;fill:#57606a">Constants search prompts</text>
 <line x1="692" y1="258" x2="692" y2="300" stroke="#afb8c1" stroke-width="1.2"/>
 <line x1="670" y1="208" x2="670" y2="250" stroke="#afb8c1" stroke-width="1.2"/>
 <path d="M648,325 H666" stroke="#afb8c1" stroke-width="1.2" fill="none"/>

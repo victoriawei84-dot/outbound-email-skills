@@ -1,6 +1,6 @@
 ---
 name: tracker-sync
-description: Read and write the Constance outbound workbook in Notion, covering the People tracker, Angle library, Sending inboxes, Sourcing log and Weekly review, using the allowed status transitions. Use whenever a workflow step needs to add prospects, move a status, log a send or reply, or reconcile Notion with the sending tool at the end of the day.
+description: Read and write the Constants outbound workbook in Notion, covering the People tracker, Angle library, Sending inboxes, Sourcing log and Weekly review, using the allowed status transitions. Use whenever a workflow step needs to add prospects, move a status, log a send or reply, or reconcile Notion with the sending tool at the end of the day.
 ---
 
 # Tracker sync (Notion)

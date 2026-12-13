@@ -1,6 +1,6 @@
 ---
 name: outbound-run
-description: Start here. Orchestrates the whole Constance outbound workflow end to end (source, dedupe and enrich, segment, write, send within guardrails, handle replies, update Notion, weekly review) and tells you which step to run next. Use when someone says "run outbound", "start a new batch", "what should I do today in outbound", or invokes /outbound-run.
+description: Start here. Orchestrates the whole Constants outbound workflow end to end (source, dedupe and enrich, segment, write, send within guardrails, handle replies, update Notion, weekly review) and tells you which step to run next. Use when someone says "run outbound", "start a new batch", "what should I do today in outbound", or invokes /outbound-run.
 ---
 
 # Outbound run (orchestrator)

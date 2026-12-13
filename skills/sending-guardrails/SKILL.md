@@ -9,7 +9,7 @@ These rules aren't optional, and no campaign goal overrides them. A burned domai
 
 ## 1. Infrastructure (set up once, check weekly)
 
-- **Never send cold email from `constance.io`.** Use lookalike domains (`tryconstance.com`, `getconstance.co`, `constancehq.com`) whose root redirects to constance.io. Stick to `.com` / `.co`; avoid cheap TLDs (`.xyz`, `.top`, `.click`).
+- **Never send cold email from `constants.io`.** Use lookalike domains (`tryconstants.com`, `getconstants.co`, `constantshq.com`) whose root redirects to constants.io. Stick to `.com` / `.co`; avoid cheap TLDs (`.xyz`, `.top`, `.click`).
 - **At most 2 inboxes per domain**, each tied to a real sender name from config.
 - **SPF, DKIM and DMARC** must pass on every sending domain. Check with `dig TXT domain` and `dig TXT _dmarc.domain` before the first send.
 - **Warmup:** at least 14 days of warmup before the first cold email, and warmup keeps running for the inbox's whole life.

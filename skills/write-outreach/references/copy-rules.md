@@ -4,7 +4,7 @@ These rules came from reading 10+ published cold-email skill sets (see the READM
 
 ## What moves replies, in order
 1. **List and signal (~40%)**: the right person, at a moment when the problem is live. That's the job of `segment-and-prioritize`.
-2. **Offer (~40%)**: what they get for replying. Our strongest offer is a *piece of the result* (a short list of real people Constance found for them). That beats any description of the product.
+2. **Offer (~40%)**: what they get for replying. Our strongest offer is a *piece of the result* (a short list of real people Constants found for them). That beats any description of the product.
 3. **Copy (~20%)**: the rules below.
 
 ## Structure of a first email
@@ -19,7 +19,7 @@ These rules came from reading 10+ published cold-email skill sets (see the READM
 - **Reading level:** short words and short sentences, about grade 5–6. The email should read well on a phone without scrolling.
 
 ## Voice
-- Write from a named person (`sender.name`) in the first person singular: "I", not "we at Constance".
+- Write from a named person (`sender.name`) in the first person singular: "I", not "we at Constants".
 - Don't start the email with "I". Start with them.
 - "You/your" should outnumber "I/we".
 - Use hedged wording, which reads as human and honest: "looks like", "guessing", "might be off here".

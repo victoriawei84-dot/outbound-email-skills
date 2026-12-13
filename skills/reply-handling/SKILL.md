@@ -26,7 +26,7 @@ A reply is the only outcome that matters before payment. Positive replies get an
 - Answer what they asked first. Then give one next step: the link, the list, or two times to meet.
 - Only claim what `product.proof_points` and `product.differentiators` support. If we don't know, say we'll check.
 - **Price questions:** give the real number from config, or say exactly what the trial includes. Don't dodge.
-- Handle **competitor mentions** with respect: "Makes sense. Where Constance tends to differ is {differentiator}. Happy to run one search side by side." Then stop.
+- Handle **competitor mentions** with respect: "Makes sense. Where Constants tends to differ is {differentiator}. Happy to run one search side by side." Then stop.
 - **Objection patterns** (use the facts in config, not invented ones):
   - *"We already have LinkedIn Recruiter / Apollo"* → offer a side-by-side on one live role or list; no need to switch to test it.
   - *"Data accuracy?"* → explain where the data comes from and that emails are verified; offer to run their hardest search.

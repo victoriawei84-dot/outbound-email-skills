@@ -1,11 +1,11 @@
-# Outbound plays for Constance
+# Outbound plays for Constants
 
 A play is a repeatable motion: a trigger, an offer, a sequence and a success metric. Run one play per campaign. The shape is adapted from Corey Haines' `outbound-plays.md`.
 
 ## 1. Show the work (problem-led with a free sample): the default
 - **Who:** recruiters with open roles; BD people whose ICP we can infer.
 - **Trigger:** an open role (5+ open, or 60+ days); a new BD role; the company hiring SDRs.
-- **Offer:** the real Constance search result for *their* role or ICP: "{{n}} people who fit, with contact info". This is slot **V2**.
+- **Offer:** the real Constants search result for *their* role or ICP: "{{n}} people who fit, with contact info". This is slot **V2**.
 - **Sequence:**
   1. E1 asks permission and contains no link: "Want me to send it?"
   2. On yes, send the list (top 10–20 with contact info) **the same day**, plus a login.
@@ -14,7 +14,7 @@ A play is a repeatable motion: a trigger, an offer, a sequence and a success met
 - **Rules:** the search must actually be run, and `{{n}}` must be the real count. The sample stays small enough to deliver in minutes. If sourcing quality is what we sell, the sample has to be good, so a human spot-checks it.
 - **Measure:** yes rate on E1, list-sent → trial, trial → paid.
 
-## 2. Product-led outbound (if Constance has free or trial users): highest-converting, check first
+## 2. Product-led outbound (if Constants has free or trial users): highest-converting, check first
 - **Who:** people who already signed up but haven't paid. They are product-qualified and convert far better than cold contacts.
 - **Triggers, strongest first:** hit a credit or plan limit · ran a large search or export · invited a teammate · signed up from a company domain matching the ICP · came back to the pricing page more than once.
 - **Sequence:**
@@ -22,7 +22,7 @@ A play is a repeatable motion: a trigger, an offer, a sequence and a success met
   2. A LinkedIn connect for company-domain users.
   3. One follow-up with a resource for their use case.
   4. Stop if they upgrade, say no, or go quiet for 2 weeks.
-- **Rules:** this needs product usage data. Ask the Constance team whether it can be exported. Never make it feel like surveillance.
+- **Rules:** this needs product usage data. Ask the Constants team whether it can be exported. Never make it feel like surveillance.
 - **Measure:** trigger → reply, trigger → paid within 14 days.
 
 ## 3. Competitor displacement
@@ -39,7 +39,7 @@ A play is a repeatable motion: a trigger, an offer, a sequence and a success met
 ## Choosing
 | Situation | Play |
 |---|---|
-| Constance has unpaid signups | **Play 2 first.** It's the fastest route to paid users. |
+| Constants has unpaid signups | **Play 2 first.** It's the fastest route to paid users. |
 | Cold prospects with a hiring or new-role trigger | Play 1 |
 | Negative competitor reviews | Play 3 |
 | Posted about the pain, or a strategic account | Play 4 |

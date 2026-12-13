@@ -46,8 +46,8 @@ BD:
 
 ## Review sites
 - G2 and Capterra pages for each competitor → filter 1–3 stars → last 180 days → reviewer title contains recruit/talent/sourc (Recruiter) or sales/business development/partnership/SDR/BDR (BD).
-- Keep complaints Constance solves: data accuracy, outdated contacts, cost per seat, search quality, slow or clunky search.
+- Keep complaints Constants solves: data accuracy, outdated contacts, cost per seat, search quality, slow or clunky search.
 
-## Lookalike filters (Constance / Prospeo / Apollo)
+## Lookalike filters (Constants / Prospeo / Apollo)
 - Recruiter: titles from config, company size 11–1000, US, **and** (5+ open jobs OR a job open 60+ days OR funding in the last 180 days), OR agency recruiters of any size.
 - BD: titles from config, company size 11–1000, US, **and** (started role in the last 90 days OR company hiring SDR/BDR OR funding in the last 180 days).

@@ -32,7 +32,7 @@ Subject: `{{similar_company}} + sourcing` (BD: `{{similar_company}} + pipeline`)
 ### V4 template: numbered menu
 Subject: `{{open_role}} search` (BD: `{{company_name}} list`)
 
-> Hi {{first_name}}, {{signal_line_short}}. Constance finds and contacts {{persona_targets}} in one search.
+> Hi {{first_name}}, {{signal_line_short}}. Constants finds and contacts {{persona_targets}} in one search.
 >
 > Reply with a number:
 > 1. send me the list for {{open_role_or_icp}}
@@ -50,29 +50,29 @@ Variables: `{{first_name}}`, `{{company_name}}`, `{{open_role}}`, `{{city}}`, `{
 Use when the signal is a question like "best sourcing tool?", "what's your recruiting/sales tech stack?", "alternative to {{competitor}}?". Always drafted for a human to edit; never mass-sent.
 
 **Public reply (comment on their post), 2–4 sentences:**
-> Depends on {{the_thing_that_matters}}. For {{their_use_case}}: {{option_1}} if {{condition}}, {{option_2}} if {{condition}}. We built Constance for {{constance_fit}}, happy to run one of your {{open_roles_or_icp}} through it so you can compare.
+> Depends on {{the_thing_that_matters}}. For {{their_use_case}}: {{option_1}} if {{condition}}, {{option_2}} if {{condition}}. We built Constants for {{constants_fit}}, happy to run one of your {{open_roles_or_icp}} through it so you can compare.
 
 **Follow-up email or DM (day 0–1), 40–70 words:**
 Subject: `your {{tool_type}} question`
 > Hi {{first_name}}, saw you asking about {{their_question_paraphrased}}. Short answer from someone who builds in the space: {{one_honest_line}}.
 >
-> If it helps, I can run your {{open_role_or_icp}} through Constance and send what comes back, so you have something real to compare. Want me to?
+> If it helps, I can run your {{open_role_or_icp}} through Constants and send what comes back, so you have something real to compare. Want me to?
 
-Rules: name real alternatives honestly (never trash a competitor); keep Constance one option among several; if Constance isn't a fit for what they asked, say so and stop.
+Rules: name real alternatives honestly (never trash a competitor); keep Constants one option among several; if Constants isn't a fit for what they asked, say so and stop.
 
 ---
 
 ## Recruiters
 
 ### R1 · Show the work
-**When:** they're hiring for a role we can search right now (open role trigger), usually T1/T2. **Requires** an actual Constance search run before sending, and `{{n}}` must be the real result count.
+**When:** they're hiring for a role we can search right now (open role trigger), usually T1/T2. **Requires** an actual Constants search run before sending, and `{{n}}` must be the real result count.
 
 **A**
 > subject: {{open_role}} search
 >
 > {Hi|Hey} {{first_name}}, saw {{company_name}} is hiring a {{open_role}} in {{city}}.
 >
-> I ran that search through Constance and it came back with {{n}} people who look like a fit, a few from {{similar_company}}.
+> I ran that search through Constants and it came back with {{n}} people who look like a fit, a few from {{similar_company}}.
 >
 > Want me to send the list over?
 
@@ -88,7 +88,7 @@ Rules: name real alternatives honestly (never trash a competitor); keep Constanc
 >
 > {Hi|Hey} {{first_name}}, guessing the {{open_role}} role is one of the harder ones to fill right now.
 >
-> I pulled {{n}} people for it with Constance. Easiest to reply with a number:
+> I pulled {{n}} people for it with Constants. Easiest to reply with a number:
 > 1. send the list
 > 2. send me a login
 > 3. not for us
@@ -101,7 +101,7 @@ Rules: name real alternatives honestly (never trash a competitor); keep Constanc
 >
 > {{first_name}}, your post about {{post_topic}} stuck with me, especially {{post_detail}}.
 >
-> That's the exact problem we built Constance for: you describe who you need in plain English and get matching people with contact info in about a minute.
+> That's the exact problem we built Constants for: you describe who you need in plain English and get matching people with contact info in about a minute.
 >
 > Open to trying it on your next search?
 
@@ -120,7 +120,7 @@ Rules: name real alternatives honestly (never trash a competitor); keep Constanc
 >
 > {Hi|Hey} {{first_name}}, a lot of recruiters I talk to say {{competitor}} {{pain_paraphrase}}.
 >
-> Constance takes a plain-English description and returns matching people with verified emails. {{differentiator}}.
+> Constants takes a plain-English description and returns matching people with verified emails. {{differentiator}}.
 >
 > Worth comparing on one live role?
 
@@ -141,14 +141,14 @@ Rules: name real alternatives honestly (never trash a competitor); keep Constanc
 >
 > {Hi|Hey} {{first_name}}, what if you could type "senior backend engineers in Austin who've worked at a fintech" and get a shortlist with emails in a minute?
 >
-> That's Constance. Worth a look?
+> That's Constants. Worth a look?
 
 **B**
 > subject: hours per req
 >
 > {Hi|Hey} {{first_name}}, how many hours does sourcing take per open role for you right now?
 >
-> Constance turns a plain-English description into a shortlist with contact info in about a minute. Open to trying it on your next req?
+> Constants turns a plain-English description into a shortlist with contact info in about a minute. Open to trying it on your next req?
 
 ### Recruiter follow-ups (shared)
 - **E2 (day 3, same thread, no subject, makes money):**
@@ -158,7 +158,7 @@ Rules: name real alternatives honestly (never trash a competitor); keep Constanc
 - **E3 (day 7, new thread, saves money):**
   > subject: recruiter seat costs
   >
-  > {Hi|Hey} {{first_name}}, different angle. A lot of teams pay for {{competitor|a recruiter seat}} mainly to find and contact people. Constance does that part at {{price_point|a fraction of the cost}}.
+  > {Hi|Hey} {{first_name}}, different angle. A lot of teams pay for {{competitor|a recruiter seat}} mainly to find and contact people. Constants does that part at {{price_point|a fraction of the cost}}.
   >
   > Is this something you'd look at, or does someone else own tooling?
 - **E4 (day 14, new thread, close):**
@@ -178,7 +178,7 @@ Rules: name real alternatives honestly (never trash a competitor); keep Constanc
 >
 > {Hi|Hey} {{first_name}}, looks like {{company_name}} sells to {{ai_customer_type}}.
 >
-> I pulled {{n}} {{buyer_title}}s at companies like {{customer_example}} with Constance, emails included.
+> I pulled {{n}} {{buyer_title}}s at companies like {{customer_example}} with Constants, emails included.
 >
 > Want them?
 
@@ -197,7 +197,7 @@ Rules: name real alternatives honestly (never trash a competitor); keep Constanc
 >
 > Congrats on the {{role_title}} role at {{company_name}}, {{first_name}}. The first few months usually mean building a target list from scratch.
 >
-> Constance turns "VPs of Ops at Series B logistics companies" into a contact list in about a minute.
+> Constants turns "VPs of Ops at Series B logistics companies" into a contact list in about a minute.
 >
 > Want to try it on your first list?
 
@@ -216,7 +216,7 @@ Rules: name real alternatives honestly (never trash a competitor); keep Constanc
 >
 > {{first_name}}, a lot of BD teams tell me half the contacts they pull from {{competitor}} are stale by the time they send.
 >
-> Constance searches live, so you get people who are in the role today. {{differentiator}}.
+> Constants searches live, so you get people who are in the role today. {{differentiator}}.
 >
 > Worth a side-by-side on one list?
 
@@ -235,7 +235,7 @@ Rules: name real alternatives honestly (never trash a competitor); keep Constanc
 >
 > {Hi|Hey} {{first_name}}, how long does it take you to build a list of 50 real decision-makers today?
 >
-> With Constance it's one sentence and about a minute. Worth a look?
+> With Constants it's one sentence and about a minute. Worth a look?
 
 **B**
 > subject: routing question
@@ -246,13 +246,13 @@ Rules: name real alternatives honestly (never trash a competitor); keep Constanc
 
 ### BD follow-ups (shared)
 - **E2 (day 3, same thread, makes money):**
-  > {{first_name}}, the BD teams using Constance mostly use it to get more first conversations each week from the same hours. {{proof_point}}.
+  > {{first_name}}, the BD teams using Constants mostly use it to get more first conversations each week from the same hours. {{proof_point}}.
   >
   > Want me to build one list for you to try?
 - **E3 (day 7, new thread, saves money):**
   > subject: data tool spend
   >
-  > {Hi|Hey} {{first_name}}, other angle. If you're paying for {{competitor|a contact database}} seats mostly to build lists, Constance does that for {{price_point|less}}.
+  > {Hi|Hey} {{first_name}}, other angle. If you're paying for {{competitor|a contact database}} seats mostly to build lists, Constants does that for {{price_point|less}}.
   >
   > Is this you, or someone else on the team?
 - **E4 (day 14, close):**
@@ -272,7 +272,7 @@ Rules come from measured LinkedIn data (Kairon's analysis of 48,843 invitations)
   > {{first_name}}, your post on {{post_topic}} made a good point about {{post_detail}}. Would be glad to connect.
 - **Wait 24–72 hours after they accept, or after they engage with a post**, before the first DM. Never DM the same day.
 - **First DM (40–60 words, sentences under 15 words, no link):** greeting, one specific reason, the offer, then one yes/no question. **Don't ask about their problem** ("is sourcing hard for you?" measured clearly worse). Ask about the offer instead.
-  > Hi {{first_name}}, how are you? Saw you're hiring a {{open_role}}. I ran that search through Constance and it found {{n}} people who fit, with contact info. Want me to send you the list?
+  > Hi {{first_name}}, how are you? Saw you're hiring a {{open_role}}. I ran that search through Constants and it found {{n}} people who fit, with contact info. Want me to send you the list?
 - **Follow-up DM (5–7 days later, only one):** repeat the offer in fewer words. Don't write "just checking in".
   > {{first_name}}, still happy to send those {{n}} {{open_role}} profiles. Want them?
 - **Last message only:** make it easy to say no. "If it's not useful, no worries, just say so and I'll leave it."

@@ -44,7 +44,7 @@ As a Claude Code plugin (after this repo is pushed to GitHub):
 
 ```
 /plugin marketplace add victoriawei84-dot/outbound-email-skills
-/plugin install constance-outbound@constance-outbound
+/plugin install constants-outbound@constants-outbound
 ```
 
 Or copy the folders under `skills/` into `~/.claude/skills/` (personal) or `.claude/skills/` (one project).

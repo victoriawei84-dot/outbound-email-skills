@@ -23,7 +23,7 @@ from pathlib import Path
 FIELDS = [
     "name", "first_name", "last_name", "title", "company", "company_domain",
     "persona", "linkedin_url", "email", "location", "country", "timezone",
-    "source", "signal", "signal_link", "signal_date", "competitor", "constance_search", "notes",
+    "source", "signal", "signal_link", "signal_date", "competitor", "constants_search", "notes",
 ]
 
 ALIASES = {
@@ -131,7 +131,7 @@ def read_rows(path, default_source):
 def merge(a, b):
     for f in FIELDS:
         va, vb = a.get(f, ""), b.get(f, "")
-        if f in ("source", "signal", "constance_search", "notes"):
+        if f in ("source", "signal", "constants_search", "notes"):
             parts = [p for p in (va.split(" | ") if va else []) + (vb.split(" | ") if vb else []) if p]
             seen = []
             for p in parts:

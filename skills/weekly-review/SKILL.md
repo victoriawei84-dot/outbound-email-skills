@@ -1,6 +1,6 @@
 ---
 name: weekly-review
-description: When the user wants the weekly outbound readout for Constance, to know which angle, slot or source is working, or to decide what to keep, extend or kill. Rolls up positives, trials and paid users per campaign and per slot from the Experiment ledger, checks deliverability and capacity, and writes the decisions to Notion. Run every Monday. Uses the rules in write-outreach/references/readout-and-sample-size.md; capacity from sending-guardrails; data via tracker-sync.
+description: When the user wants the weekly outbound readout for Constants, to know which angle, slot or source is working, or to decide what to keep, extend or kill. Rolls up positives, trials and paid users per campaign and per slot from the Experiment ledger, checks deliverability and capacity, and writes the decisions to Notion. Run every Monday. Uses the rules in write-outreach/references/readout-and-sample-size.md; capacity from sending-guardrails; data via tracker-sync.
 ---
 
 # Weekly review

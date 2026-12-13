@@ -1,6 +1,6 @@
 ---
 name: write-outreach
-description: When the user wants to write cold emails or LinkedIn messages for Constance prospects, build a campaign's four step-1 variants (V1–V4) and follow-ups, test which angle or ask gets more positive replies, write first lines from a signal, or prepare the Tier 1 manual queue. Also use for "write a cold email", "new angle", "which angle is winning", "rewrite this template" or "set up an A/B test". Rows arrive tiered from segment-and-prioritize; anything sent must pass sending-guardrails; results are read in weekly-review.
+description: When the user wants to write cold emails or LinkedIn messages for Constants prospects, build a campaign's four step-1 variants (V1–V4) and follow-ups, test which angle or ask gets more positive replies, write first lines from a signal, or prepare the Tier 1 manual queue. Also use for "write a cold email", "new angle", "which angle is winning", "rewrite this template" or "set up an A/B test". Rows arrive tiered from segment-and-prioritize; anything sent must pass sending-guardrails; results are read in weekly-review.
 ---
 
 # Write outreach
@@ -34,7 +34,7 @@ Avoid a free-credits or free-trial offer on its own as the step-1 ask. Published
 T1 people showed real buying intent, so they get a message that reads as personally written. Claude does the research and the first draft; you make it yours. For each T1 row in the Notion **T1 manual queue** view, put a brief **and a full draft** in the row's page body:
 1. **Signal:** what they said or did, a link, and the date. Quote it exactly, at most 2 sentences.
 2. **Read:** in one line, what problem that signal points to, and how sure we are.
-3. **The give:** what we can hand them that costs them nothing to accept. Default: run their open role or ICP through Constance and note the real result count. If the search can't be run, say so.
+3. **The give:** what we can hand them that costs them nothing to accept. Default: run their open role or ICP through Constants and note the real result count. If the search can't be run, say so.
 4. **Two opening-line options**, tied to the signal, each passing the swap test.
 5. **Suggested ask** from the table above, plus the LinkedIn plan if they have a LinkedIn URL.
 6. **Watch-outs**, per `references/personalization.md`.
@@ -42,7 +42,7 @@ T1 people showed real buying intent, so they get a message that reads as persona
 
 Then set Status to `Draft ready`. You edit the draft (add something only you'd know, fix tone), send it yourself, and set Status to `In sequence`, Slot `T1`. Follow-ups for T1 are drafted the same way, never sent automatically.
 
-**When they asked for a tool or stack recommendation** (angle R0/B0): answer the question first. Name 2–3 honest options for their situation, Constance among them, and say what each is good at. Reply in the thread or comment if the question was public, then follow up by DM or email. Pitching hard at someone who asked for advice reads as spam; being the most useful answer wins.
+**When they asked for a tool or stack recommendation** (angle R0/B0): answer the question first. Name 2–3 honest options for their situation, Constants among them, and say what each is good at. Reply in the thread or comment if the question was public, then follow up by DM or email. Pitching hard at someone who asked for advice reads as spam; being the most useful answer wins.
 
 ## Tier 2: Claude writes each email, you approve the batch launch
 1. **Facts first:** write down the fact and its source. If none is specific and recent, write "no hook found" and use the slot's segment line.

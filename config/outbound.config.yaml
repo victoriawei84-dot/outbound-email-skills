@@ -1,10 +1,10 @@
-# Constance.io outbound: the one file every skill reads first.
+# Constants.io outbound: the one file every skill reads first.
 # Fill in every TODO before the first send. Skills refuse to write copy that
 # states a number or claim that is not in this file.
 
 product:
-  name: Constance
-  site: constance.io
+  name: Constants
+  site: constants.io
   one_liner: "Describe who you need in plain English and get matching people with contact info in about a minute."
   offer_cta: TODO            # e.g. "free trial, 50 credits" or "self-serve plan from $X/mo"
   trial_link: TODO           # sent only after a reply, never in email 1
@@ -40,8 +40,8 @@ sender:
   opt_out_line: "Not a fit? No worries, I won't keep emailing."
   # Unsubscribe link/footer is still added by the sending tool (CAN-SPAM)
 
-constance:
-  access: export        # export (run in the app, download CSV) | api | mcp. Switch once the Constance team confirms an API or MCP server
+constants:
+  access: export        # export (run in the app, download CSV) | api | mcp. Switch once the Constants team confirms an API or MCP server
   app_url: TODO
   use_for: [lookalike_search, resolve_people, email_lookup, v2_sample_search]
 

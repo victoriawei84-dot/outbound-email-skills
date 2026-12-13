@@ -17,7 +17,7 @@ Personalization only works when it connects to the problem we solve. A personal 
 5. **Never:** quote a competitor review back to the reviewer, mention someone's job search, or bring up personal life, schools or hobbies. Nothing that reads as surveillance ("saw you visited…").
 6. A human reviews every T1 and every T2 draft before it sends. For T3, review a random sample of 20 rendered emails per campaign.
 
-## Signal → line patterns (Constance)
+## Signal → line patterns (Constants)
 | Signal | Pattern | Example |
 |---|---|---|
 | Open role (recruiter) | role + where + implied difficulty | "saw {{company_name}} is hiring a {{open_role}} in {{city}}" |
