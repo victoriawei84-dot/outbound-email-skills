@@ -277,4 +277,4 @@ Rules: name real alternatives honestly (never trash a competitor); keep Constant
 
 ## LinkedIn
 
-LinkedIn notes, DMs and comments live in the LinkedIn repo ([outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills)) (`linkedin-messages`): Track A · Demo now for people clearly looking for a tool, Track B · Give first for everyone else.
+LinkedIn notes, DMs and comments live in the LinkedIn repo ([outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills)) (`linkedin-messages`): every DM asks for the CPO demo; people asking for a tool are flagged as hot leads (Track A · Intent), everyone else is Track B · Signal.
