@@ -1,6 +1,6 @@
 ---
 name: write-outreach
-description: When the user wants to write cold emails that book demos with the Constants CPO, build an A/B test's four email-1 versions (V1–V4) and follow-ups, see which version books more demos, write personalized first lines from a signal or company facts, or prepare the Tier 1 queue for the user to review. Also use for "write a cold email", "new angle", "which angle is winning", "make this sound more human" or "set up an A/B test". LinkedIn notes and DMs are written by linkedin-outreach. Rows arrive tiered from segment-and-prioritize; anything sent must pass sending-guardrails; results are read in weekly-review.
+description: When the user wants to write cold emails that book demos with the Constants CPO, build an A/B test's four email-1 versions (V1–V4) and follow-ups, see which version books more demos, write personalized first lines from a signal or company facts, or prepare the Tier 1 queue for the user to review. Also use for "write a cold email", "new angle", "which angle is winning", "make this sound more human" or "set up an A/B test". LinkedIn notes and DMs are written in the separate LinkedIn repo (linkedin-messages). Rows arrive tiered from segment-and-prioritize; anything sent must pass sending-guardrails; results are read in weekly-review.
 ---
 
 # Write outreach
@@ -40,7 +40,7 @@ T1 people showed real buying intent, so they get a message that reads as persona
 2. **Read:** in one line, what problem that signal points to, and how sure we are.
 3. **The give:** what we can hand them that costs them nothing to accept. Default: run their open role or ICP through Constants and note the real result count. If the search can't be run, say so.
 4. **Two opening-line options**, tied to the signal, each passing the swap test.
-5. **Suggested ask** from the table above (usually the demo framed on their own search), plus whether they also go to LinkedIn (their Track is set by `linkedin-outreach`).
+5. **Suggested ask** from the table above (usually the demo framed on their own search), plus whether they also go to LinkedIn (handled in the LinkedIn repo).
 6. **Watch-outs**, per `references/personalization.md`.
 7. **The draft:** a complete E1 (up to 100 words) built on the best opening line, Mark anything you're unsure of with `[check]`.
 
@@ -83,7 +83,7 @@ Steps, per test (`references/ab-test.md`: one source × one persona, ~80 people,
 | E3 | 7 | **new thread, new subject** | cost angle + routing question + booking link | 30–50 words |
 | E4 | 14 | new thread | close the file, no link | 1–2 sentences |
 
-LinkedIn for T1/T2 runs alongside, through `linkedin-outreach` (Track A · Demo now or Track B · Give first). Every follow-up brings something new; never "just bumping this".
+LinkedIn for T1/T2 runs alongside, through the LinkedIn repo ([outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills)). Every follow-up brings something new; never "just bumping this".
 
 ## References
 | File | Use it for |

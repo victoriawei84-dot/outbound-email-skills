@@ -18,7 +18,6 @@ This skill doesn't do the work itself. It checks where things stand and runs the
 |---|---|
 | "new batch", or the T1+T2 queue has fewer than 3 days of work | full pipeline: steps 2–7 |
 | "what's today", or a weekday morning | the daily rhythm (below) |
-| "LinkedIn", or who accepted | `linkedin-outreach` |
 | a pasted reply, or "handle replies" | `reply-handling` → `tracker-sync` |
 | Monday, or "what's working" | `weekly-review` |
 | emails landing in spam, or bounces spiking | `sending-guardrails`, pause triggers first |
@@ -41,7 +40,7 @@ Never skip a gate, and never send on the user's behalf without an explicit go-ah
 2. **Replies (3× a day):** `reply-handling`. Positives first, answered within 30 minutes.
 3. **T1 queue:** open the Notion view "T1 review queue", edit today's 10–15 drafts and send them. Tool-recommendation askers first.
 4. **Launch approvals:** any T2/T3 batch waiting for launch. Read the summary and samples, then approve.
-5. **LinkedIn (15–20 min):** `linkedin-outreach`. Tell Claude who accepted, review each Track A message, approve the Track B batch, then send everything by hand from the send sheet (15 invites a day at most).
+5. **LinkedIn (15–20 min):** `/linkedin-run` from the LinkedIn repo ([outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills)).
 6. **End of day:** `tracker-sync` reconcile.
 
 ## Output of every run

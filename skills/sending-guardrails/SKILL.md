@@ -35,7 +35,7 @@ Run `python3 scripts/send_plan.py inboxes.csv --leads N` to get today's budget.
 - **Catch-all pool:** its own test (own sending-tool campaign) from a secondary inbox at half speed. Stop the pool if its bounce rate reaches 5%.
 - **T1 manual emails** count against the same inbox caps, and also against `t1_manual_per_day`.
 - **Send window:** weekdays, 8:00–17:00 in the recipient's timezone, with random gaps of at least 2 minutes between sends from one inbox.
-- **LinkedIn, per account:** 15 connection requests a day and 80 a week (20–30 a week for a new or recently restricted account), messages only to accepted connections (40 a day at most), and spread across the day. **Every LinkedIn action is sent by hand by the user**; no automation tool, browser agent or extension (details in `linkedin-outreach/references/safety.md`). Stop for 7 days at the first warning, CAPTCHA or "unusual activity" prompt.
+- **LinkedIn, per account:** 15 connection requests a day and 80 a week (20–30 a week for a new or recently restricted account), messages only to accepted connections (40 a day at most), and spread across the day. **Every LinkedIn action is sent by hand by the user**; no automation tool, browser agent or extension (details in the LinkedIn repo's `linkedin-run/references/safety.md`). Stop for 7 days at the first warning, CAPTCHA or "unusual activity" prompt.
 
 ## 3. Pause triggers (check daily, act the same day)
 
