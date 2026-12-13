@@ -9,7 +9,7 @@ The goal is **demos booked on the CPO's calendar**. The scoreboard is demos book
 
 ## 1. Count (Monday to Sunday)
 From Notion (`tracker-sync` has the IDs): Email, LinkedIn, Experiment. Inbox health from `inboxes.csv` + `send_plan.py`.
-1. Group Email and LinkedIn rows by **Test × V** and count Contacted, Opened, Clicked, Replies, Positives, Demos booked, Demos held, Paid and Bounces (definitions in `ab-test.md`). Note each test's furthest `Sequence step`.
+1. Group Email and LinkedIn rows by **Test × V** and count Contacted, Opened, Clicked, Replies, Positives, Demos booked, Demos held, Paid and Bounces (definitions in `ab-test.md`). Note each test's furthest `Sequence step`. For LinkedIn, also count per **Track** (A Demo now, B Give first) × persona: invites sent, accepted %, replies, positives, demos booked; apply the LinkedIn rules in `linkedin-outreach`.
 2. Write the counts into the matching **Experiment** row (create it if missing; Name = `{test} · {V}`), and set its Status and Decision note.
 3. Plumbing: tests that should be sending but aren't, people stuck in `Approved`, inboxes paused, bounce % and complaints, any test under the low-open alert (`config tracking.low_open_alert_pct`), days of lead runway.
 

@@ -1,6 +1,6 @@
 ---
 name: write-outreach
-description: When the user wants to write cold emails or LinkedIn messages that book demos with the Constants CPO, build an A/B test's four email-1 versions (V1–V4) and follow-ups, see which version books more demos, write personalized first lines from a signal or company facts, or prepare the Tier 1 queue for the user to review. Also use for "write a cold email", "new angle", "which angle is winning", "make this sound more human" or "set up an A/B test". Rows arrive tiered from segment-and-prioritize; anything sent must pass sending-guardrails; results are read in weekly-review.
+description: When the user wants to write cold emails that book demos with the Constants CPO, build an A/B test's four email-1 versions (V1–V4) and follow-ups, see which version books more demos, write personalized first lines from a signal or company facts, or prepare the Tier 1 queue for the user to review. Also use for "write a cold email", "new angle", "which angle is winning", "make this sound more human" or "set up an A/B test". LinkedIn notes and DMs are written by linkedin-outreach. Rows arrive tiered from segment-and-prioritize; anything sent must pass sending-guardrails; results are read in weekly-review.
 ---
 
 # Write outreach
@@ -40,9 +40,9 @@ T1 people showed real buying intent, so they get a message that reads as persona
 2. **Read:** in one line, what problem that signal points to, and how sure we are.
 3. **The give:** what we can hand them that costs them nothing to accept. Default: run their open role or ICP through Constants and note the real result count. If the search can't be run, say so.
 4. **Two opening-line options**, tied to the signal, each passing the swap test.
-5. **Suggested ask** from the table above (usually the demo framed on their own search), plus the LinkedIn plan if they have a LinkedIn URL.
+5. **Suggested ask** from the table above (usually the demo framed on their own search), plus whether they also go to LinkedIn (their Track is set by `linkedin-outreach`).
 6. **Watch-outs**, per `references/personalization.md`.
-7. **The draft:** a complete E1 (up to 100 words) built on the best opening line, plus a LinkedIn note or comment if relevant. Mark anything you're unsure of with `[check]`.
+7. **The draft:** a complete E1 (up to 100 words) built on the best opening line, Mark anything you're unsure of with `[check]`.
 
 Then set Status to `Draft ready`. You edit the draft (add something only you'd know, fix tone), send it yourself, and set Status to `In sequence`, V `T1 manual`. Follow-ups for T1 are drafted the same way, never sent automatically.
 
@@ -83,13 +83,13 @@ Steps, per test (`references/ab-test.md`: one source × one persona, ~80 people,
 | E3 | 7 | **new thread, new subject** | cost angle + routing question + booking link | 30–50 words |
 | E4 | 14 | new thread | close the file, no link | 1–2 sentences |
 
-LinkedIn for T1/T2 runs alongside: connect around day 1, first DM 24–72 hours after they accept (`angles.md`). Every follow-up brings something new; never "just bumping this".
+LinkedIn for T1/T2 runs alongside, through `linkedin-outreach` (Track A · Demo now or Track B · Give first). Every follow-up brings something new; never "just bumping this".
 
 ## References
 | File | Use it for |
 |---|---|
 | [copy-rules.md](references/copy-rules.md) | Structure, length, voice, CTAs, subjects, banned words, the five tests, QA rubric |
-| [angles.md](references/angles.md) | Templates: V1–V4, angles by persona, follow-ups, LinkedIn |
+| [angles.md](references/angles.md) | Templates: V1–V4, angles by persona, follow-ups |
 | [ab-test.md](references/ab-test.md) | What a test is, V1–V4, what we count, open/click tracking, keep / extend / kill |
 | [personalization.md](references/personalization.md) | Personalization levels, AI first-line rules, signal → line patterns |
 

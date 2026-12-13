@@ -1,7 +1,7 @@
 {
   "name": "constants-outbound",
   "version": "0.1.0",
-  "description": "Cold outbound for Constants people search, aimed at booking demos with the CPO: daily Constants signal searches per persona, dedupe and verify, score and tier, personalized human-sounding emails in V1-V4 A/B tests, deliverability guardrails, reply-to-demo handling and a Notion tracker.",
+  "description": "Cold outbound for Constants people search, aimed at booking demos with the CPO: daily Constants signal searches per persona, dedupe and verify, score and tier, personalized human-sounding emails in V1-V4 A/B tests, LinkedIn in two tracks (demo now / give first) sent by hand, deliverability guardrails, reply-to-demo handling and a Notion tracker.",
   "author": {
     "name": "Constants.io growth"
   },

@@ -35,7 +35,7 @@ Run `python3 scripts/send_plan.py inboxes.csv --leads N` to get today's budget.
 - **Catch-all pool:** its own test (own sending-tool campaign) from a secondary inbox at half speed. Stop the pool if its bounce rate reaches 5%.
 - **T1 manual emails** count against the same inbox caps, and also against `t1_manual_per_day`.
 - **Send window:** weekdays, 8:00–17:00 in the recipient's timezone, with random gaps of at least 2 minutes between sends from one inbox.
-- **LinkedIn, per account:** 15 connection requests a day and 80 a week (20–30 a week for a new or recently restricted account), messages only to accepted connections, and spread across the day. Stop for 7 days at the first warning, CAPTCHA or "unusual activity" prompt.
+- **LinkedIn, per account:** 15 connection requests a day and 80 a week (20–30 a week for a new or recently restricted account), messages only to accepted connections (40 a day at most), and spread across the day. **Every LinkedIn action is sent by hand by the user**; no automation tool, browser agent or extension (details in `linkedin-outreach/references/safety.md`). Stop for 7 days at the first warning, CAPTCHA or "unusual activity" prompt.
 
 ## 3. Pause triggers (check daily, act the same day)
 
@@ -68,7 +68,7 @@ Record each pause in the inbox's row in Notion, with the date and reason.
 - **CAN-SPAM (US):** truthful From name, a non-deceptive subject (no fake "Re:"), the sender's physical address in the footer, a working opt-out, and opt-outs honored within 10 business days. We honor them **the same day** across every test.
 - **Canada (CASL):** only addresses that are published publicly, with an outreach that's clearly relevant to their role. Default: skip Canada until it's reviewed.
 - **EU/UK (GDPR / PECR):** held by default. If we turn it on: B2B, relevant to the role, a documented legitimate-interest note, a privacy link, an easy opt-out, and deletion on request within 30 days.
-- **LinkedIn data:** scraping profiles breaches LinkedIn's terms and puts the account at risk. Use vendors or APIs that take on that risk, never the founder's main account.
+- **LinkedIn data and sending:** scraping profiles or automating invites and messages breaches LinkedIn's User Agreement (section 8.2) and gets accounts restricted. Find people through Constants; send on LinkedIn by hand only.
 - Every email ends with the sender's name, company, address, and `sender.opt_out_line`.
 
 ## Tracking

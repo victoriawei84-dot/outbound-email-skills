@@ -5,6 +5,10 @@ These are Claude Code skills for running cold outbound for B2B SaaS company. The
 
 ![How the skills fit together](docs/workflow.svg)
 
+## LinkedIn: two tracks
+
+![LinkedIn: two tracks](docs/linkedin.svg)
+
 ## Repo structure
 
 ![Repo structure](docs/repo-structure.svg)
@@ -12,7 +16,7 @@ These are Claude Code skills for running cold outbound for B2B SaaS company. The
 The skills follow our workflow, step by step:
 
 ```
-source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach → sending-guardrails → reply-handling
+source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach + linkedin-outreach → sending-guardrails → reply-handling
         └──────────────────── tracker-sync (Notion) at every step ────────────────────┘        weekly-review (Mondays)
                                    outbound-run = start here / orchestrator
 ```
@@ -24,6 +28,7 @@ source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach
 | `dedupe-enrich` | One row per person; email waterfall; verification; do-not-contact filtering | `scripts/dedupe.py` |
 | `segment-and-prioritize` | Intent + fit score, then **T1 / T2 / T3**: everyone gets a personalized email; you review each T1 and approve T2/T3 per batch, then the channel and angle per person | `scripts/score.py` |
 | `write-outreach` | A personalized, human-sounding E1 for every person (T1 also gets a brief); T2/T3 run in A/B tests with four versions of email 1, all asking for a demo with our CPO (V1 direct, V2 sample first, V3 two times, V4 menu) | `copy-rules.md`, `angles.md`, `ab-test.md`, `personalization.md` |
+| `linkedin-outreach` | LinkedIn in two tracks: **A · Demo now** (clearly looking for a tool: help, then the CPO demo in DM1) and **B · Give first** (everyone else: we run their search free, demo after). Claude writes the daily send sheet; **you send by hand**, within 15 invites a day | `messages.md`, `safety.md` |
 | `sending-guardrails` | Domains, warmup, per-inbox daily caps, LinkedIn limits, pause triggers, compliance, pre-flight | `scripts/send_plan.py` |
 | `reply-handling` | Turns positive replies into CPO demos: two times + booking link, demo prep, reminder, no-show rebook; objections, suppression | — |
 | `tracker-sync` | Notion workbook IDs, the status machine, bulk writes, the end-of-day reconcile | — |

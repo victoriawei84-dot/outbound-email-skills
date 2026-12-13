@@ -69,7 +69,7 @@ Run `python3 scripts/score.py enriched.csv scored.csv`. The script and this tabl
 | **T2** | Personalized 4-step sequence + LinkedIn connect | Same, in the catch-all batch | LinkedIn only |
 | **T3** | Personalized 4-step sequence | Small separate catch-all batch, one inbox | Park; don't spend LinkedIn invites on T3 |
 
-LinkedIn invites are scarce (about 80 a week per account), so they go to T1 first, then T2.
+LinkedIn invites are scarce (about 80 a week per account), so they go to T1 first, then T2. Every LinkedIn row also gets a **Track**: `A Demo now` if their signal shows they're looking for a tool like ours (asked for a tool, unhappy with a competitor), otherwise `B Give first`. Rules in `linkedin-outreach`.
 
 ## 4. Pick the angle per person
 

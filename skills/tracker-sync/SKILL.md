@@ -14,7 +14,7 @@ Notion holds exactly four databases on the **Outbound** page. Everything else (t
 | Database | Data source | One row per |
 |---|---|---|
 | Email | `collection://43543742-d074-813e-87f6-000b0712304c` | prospect (email sequence) |
-| LinkedIn | `collection://43543742-d074-81fb-b073-000b02595cb9` | prospect on LinkedIn (T1/T2), linked to its Email row |
+| LinkedIn | `collection://43543742-d074-81fb-b073-000b02595cb9` | prospect on LinkedIn (T1/T2), linked to its Email row; `Track` A Demo now / B Give first |
 | Weekly review | `collection://43543742-d074-81b3-984b-000b4b211c58` | week |
 | Experiment | `collection://43543742-d074-8126-b45b-000b7675b907` | A/B test × V |
 
@@ -51,12 +51,13 @@ Rules:
 ## LinkedIn: stage machine
 
 ```
-To connect → Commented on post / Invite sent → Connected → DM1 sent → DM2 sent → Replied → Demo booked → Demo held → Paid
+To connect → Commented on post / Invite sent → Connected → DM1 sent → DM2 sent → DM3 sent (Track B only) → Replied → Demo booked → Demo held → Paid
 Any state → Not accepted | Withdrawn | No reply | Do not contact
 ```
 
-- Create a LinkedIn row only for T1/T2 people you'll actually touch on LinkedIn, and link it to the Email row (`Email row` relation). Copy Persona, Tier, Test, Angle, Signal.
+- Create a LinkedIn row only for T1/T2 people you'll actually touch on LinkedIn, and link it to the Email row (`Email row` relation). Copy Persona, Tier, Test, Angle, Signal, and set `Track` (rules in `linkedin-outreach`).
 - Set `Invite sent`, `Connected on`, `Last touch` and `Next touch` as stages move. A reply on either channel sets `Reply type` on both rows.
+- LinkedIn stages move only after the user says what they sent by hand; Claude never sends on LinkedIn.
 - Withdraw invites still pending after 10 days (`Withdrawn`). `Do not contact` on either row applies to both.
 
 ## Writing in bulk

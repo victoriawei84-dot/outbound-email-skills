@@ -87,6 +87,18 @@ ab_test:
   default_v_if: "3+ demos booked and 2 more than every other V, across tests"
   stop_loss: {bounce_pct: 2, complaints: 1, warmup_score_min: 90}
 
+linkedin:
+  sending: manual                   # the user sends every invite and DM by hand; no automation (skills/linkedin-outreach/references/safety.md)
+  invites_per_day: 15
+  invites_per_week: 80              # 25 for a new or recently restricted account
+  dms_per_day: 40
+  withdraw_pending_after_days: 10
+  pause_days_after_warning: 7
+  track_a_signals: [R-S1, R-S2, B-S1, B-S2]   # plus any pain post that says they need a better tool
+  track_a_dms: 2                    # DM1 demo ask (day after accept), DM2 +3 days with booking link
+  track_b_dms: 3                    # DM1 free search (24-72h after accept), DM2 +5 days demo, DM3 +7 days easy no
+  inmail_credits_per_month: TODO    # 0 on a free account; Sales Navigator Core = 50
+
 notion:
   email_data_source: "collection://43543742-d074-813e-87f6-000b0712304c"
   # LinkedIn, Weekly review and Experiment IDs are in skills/tracker-sync/SKILL.md

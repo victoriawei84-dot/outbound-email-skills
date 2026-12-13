@@ -275,18 +275,6 @@ Rules: name real alternatives honestly (never trash a competitor); keep Constant
 
 ---
 
-## LinkedIn (T1 and T2 only)
+## LinkedIn
 
-Rules come from measured LinkedIn data (Kairon's analysis of 48,843 invitations) plus the thread-reply etiquette from sergebulaev's engager skills:
-
-- **Who to invite first, inside a tier:** 2nd-degree connections with the most mutual connections, then people who posted in the last 30 days, then people new in role (0–3 months). Invite at most 1–2 people per company.
-- **Warming up (a profile visit or a like) doesn't raise acceptance**, so skip it as a standalone step. A *genuine* comment on their post is still fine for T1, because it gives you a real reason to write.
-- **Connection note:** a real reason, or no note at all. **A note that pitches lowers acceptance.** Keep it under 200 characters, with no product name and no link.
-  > {{first_name}}, your post on {{post_topic}} made a good point about {{post_detail}}. Would be glad to connect.
-- **Wait 24–72 hours after they accept, or after they engage with a post**, before the first DM. Never DM the same day.
-- **First DM (40–60 words, sentences under 15 words, no link):** greeting, one specific reason, the offer, then one yes/no question. **Don't ask about their problem** ("is sourcing hard for you?" measured clearly worse). Ask about the offer instead.
-  > Hi {{first_name}}, how are you? Saw you're hiring a {{open_role}}. I ran that search through Constants and it found {{n}} people who fit, with contact info. Want me to send you the list?
-- **Follow-up DM (5–7 days later, only one):** offer the demo in fewer words. Don't write "just checking in".
-  > {{first_name}}, or if easier, our CPO can run that {{open_role}} search with you live in 20 minutes. Want a link?
-- **Last message only:** make it easy to say no. "If it's not useful, no worries, just say so and I'll leave it."
-- **Hygiene:** withdraw invitations still pending after 10 days. Stop after 3 unanswered messages in total. Stop for 7 days at the first limit warning.
+LinkedIn notes, DMs and comments live in the `linkedin-outreach` skill (`skills/linkedin-outreach/references/messages.md`): Track A · Demo now for people clearly looking for a tool, Track B · Give first for everyone else.
