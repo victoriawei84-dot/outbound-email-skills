@@ -46,6 +46,22 @@ Variables: `{{first_name}}`, `{{company_name}}`, `{{open_role}}`, `{{city}}`, `{
 
 ---
 
+## R0 / B0 · Answer the question (T1 only: they asked which tool to use)
+Use when the signal is a question like "best sourcing tool?", "what's your recruiting/sales tech stack?", "alternative to {{competitor}}?". Always drafted for a human to edit; never mass-sent.
+
+**Public reply (comment on their post), 2–4 sentences:**
+> Depends on {{the_thing_that_matters}}. For {{their_use_case}}: {{option_1}} if {{condition}}, {{option_2}} if {{condition}}. We built Constance for {{constance_fit}}, happy to run one of your {{open_roles_or_icp}} through it so you can compare.
+
+**Follow-up email or DM (day 0–1), 40–70 words:**
+Subject: `your {{tool_type}} question`
+> Hi {{first_name}}, saw you asking about {{their_question_paraphrased}}. Short answer from someone who builds in the space: {{one_honest_line}}.
+>
+> If it helps, I can run your {{open_role_or_icp}} through Constance and send what comes back, so you have something real to compare. Want me to?
+
+Rules: name real alternatives honestly (never trash a competitor); keep Constance one option among several; if Constance isn't a fit for what they asked, say so and stop.
+
+---
+
 ## Recruiters
 
 ### R1 · Show the work

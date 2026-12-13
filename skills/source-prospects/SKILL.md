@@ -22,6 +22,8 @@ Use **Constance itself** for B (and to find contact routes for A and C) whenever
 
 ## Signals per persona (what to look for)
 
+**Both personas, highest priority:** asked peers which tool or stack to use ("best sourcing tool?", "what's your recruiting tech stack?", "alternative to ZoomInfo?", "is SeekOut worth it?"). They're choosing a tool right now. Search for these first (`references/search-queries.md`) and include commenters who say they have the same question. They score straight into T1.
+
 **Recruiters**
 - Wrote about sourcing pain: hours spent per req, Boolean fatigue, InMail response rates, bounced candidate emails, LinkedIn Recruiter seat cost, "any tool recommendations".
 - Hiring triggers at their company: 5+ open roles; a role open 60+ days or posted more than once ("failed hire"); 3+ new roles in one department (team build-out); funding in the last 6 months.

@@ -29,7 +29,7 @@ This skill doesn't do the work itself. It checks where things stand and runs the
 | 2 | `source-prospects`: four labeled CSVs, probe first, log in Sourcing log | Look at the probe fit %; under 50% means fix the query |
 | 3 | `dedupe-enrich`: `dedupe.py`, then the email waterfall and verification | — |
 | 4 | `segment-and-prioritize`: `score.py`, then write rows to People as `Qualified` | Glance at the T1 list and its reasons |
-| 5 | `write-outreach`: T1 briefs, T2 drafts, T3 templates from Live angles | **The human approves** T2 drafts, and writes and sends T1 |
+| 5 | `write-outreach`: T1 brief + draft, T2 full emails, T3 campaign (V1–V4) | **You edit and send** T1 · **you approve** each T2 · T3 has no per-person review |
 | 6 | `sending-guardrails`: pre-flight checklist, `send_plan.py` budget, staged launch | **The human launches** the campaign in the sending tool |
 | 7 | `tracker-sync`: rows → `Queued` / `In sequence` | — |
 
@@ -38,7 +38,7 @@ Never skip a gate, and never send on the user's behalf without an explicit go-ah
 ## Daily rhythm (about 90 minutes of human time)
 1. **Health (5 min):** inbox stats → apply the pause rules → `send_plan.py` for today's budget.
 2. **Replies (3× a day):** `reply-handling`. Positives first, answered within 30 minutes.
-3. **T1 queue:** open the Notion view "T1 manual queue" and write today's 10–15 from the briefs.
+3. **T1 queue:** open the Notion view "T1 manual queue", edit today's 10–15 drafts and send them. Tool-recommendation askers first.
 4. **T2 approvals:** the "Ready to approve" view.
 5. **LinkedIn:** today's connects (15 at most), plus DMs to people who accepted 1–3 days ago.
 6. **End of day:** `tracker-sync` reconcile.

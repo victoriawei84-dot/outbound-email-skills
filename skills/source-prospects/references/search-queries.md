@@ -1,5 +1,22 @@
 # Search queries (starting points; log what works in Notion → Sourcing log)
 
+## Asking for a tool or stack: search these first (they go straight to T1)
+People asking peers what to use are shopping right now. Capture the poster **and** everyone in the comments who says "following", "same question" or "we're looking too". Search the last 14 days; these go stale fast.
+
+Recruiters:
+- LinkedIn: `("best sourcing tool" OR "sourcing tools" OR "recruiting tech stack" OR "recruiting stack") AND (recommend OR "what do you use" OR "?")`
+- LinkedIn: `("LinkedIn Recruiter" OR hireEZ OR SeekOut OR Juicebox OR Gem OR ContactOut) AND (alternative OR "worth it" OR switching)`
+- X: `("best sourcing tool" OR "recruiting tech stack" OR "what sourcing tool") -is:retweet lang:en`
+- Reddit r/recruiting, r/RecruitmentAgencies: `best sourcing tool`, `tech stack`, `what do you use for sourcing`, `alternative to LinkedIn Recruiter`
+
+BD:
+- LinkedIn: `("best prospecting tool" OR "sales tech stack" OR "GTM stack" OR "outbound stack") AND (recommend OR "what do you use" OR "?")`
+- LinkedIn: `(ZoomInfo OR Apollo OR Lusha OR Clay OR "Seamless.ai") AND (alternative OR "worth it" OR switching OR "vs")`
+- X: `("ZoomInfo alternative" OR "Apollo alternative" OR "best lead database" OR "sales tech stack") -is:retweet lang:en`
+- Reddit r/sales, r/salesdevelopment, r/SaaS: `best tool for finding emails`, `ZoomInfo alternative`, `what's your outbound stack`
+
+Record the question verbatim in `signal` (scoring reads it) and the post link in `signal_link`.
+
 ## LinkedIn posts (content search, last 30 days)
 Recruiters:
 - `"sourcing" AND ("tool" OR "recommendations") AND (recruiter OR recruiting)`

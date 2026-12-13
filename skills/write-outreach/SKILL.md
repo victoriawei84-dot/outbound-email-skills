@@ -30,18 +30,21 @@ Read first, every time:
 
 Avoid a free-credits or free-trial offer on its own as the step-1 ask. Published data shows it can draw almost no takers, so it runs only as V1 against the others.
 
-## Tier 1: you prepare the brief, the human writes
-For each T1 row in the Notion **T1 manual queue** view, put a brief in the row's page body:
+## Tier 1: Claude drafts, you edit and send
+T1 people showed real buying intent, so they get a message that reads as personally written. Claude does the research and the first draft; you make it yours. For each T1 row in the Notion **T1 manual queue** view, put a brief **and a full draft** in the row's page body:
 1. **Signal:** what they said or did, a link, and the date. Quote it exactly, at most 2 sentences.
 2. **Read:** in one line, what problem that signal points to, and how sure we are.
 3. **The give:** what we can hand them that costs them nothing to accept. Default: run their open role or ICP through Constance and note the real result count. If the search can't be run, say so.
 4. **Two opening-line options**, tied to the signal, each passing the swap test.
 5. **Suggested ask** from the table above, plus the LinkedIn plan if they have a LinkedIn URL.
 6. **Watch-outs**, per `references/personalization.md`.
+7. **The draft:** a complete E1 (up to 100 words) built on the best opening line, plus a LinkedIn note or comment if relevant. Mark anything you're unsure of with `[check]`.
 
-Then set Status to `Draft ready`. The human writes the final message, sends it, and sets Status to `In sequence`, Slot `T1`.
+Then set Status to `Draft ready`. You edit the draft (add something only you'd know, fix tone), send it yourself, and set Status to `In sequence`, Slot `T1`. Follow-ups for T1 are drafted the same way, never sent automatically.
 
-## Tier 2: AI first line on the campaign's slot, human approves
+**When they asked for a tool or stack recommendation** (angle R0/B0): answer the question first. Name 2–3 honest options for their situation, Constance among them, and say what each is good at. Reply in the thread or comment if the question was public, then follow up by DM or email. Pitching hard at someone who asked for advice reads as spam; being the most useful answer wins.
+
+## Tier 2: Claude writes the email, you approve each one
 1. **Facts first:** write down the fact and its source. If none is specific and recent, write "no hook found" and use the slot's segment line.
 2. Write **one first line** (under 25 words, about them, tied to the problem) and join it to the body of the row's slot (V1–V4) from `references/angles.md`.
 3. Fill every variable; use fallbacks. If no fallback reads naturally, mark the row `Needs data` and skip it.
@@ -50,12 +53,13 @@ Then set Status to `Draft ready`. The human writes the final message, sends it, 
 
 Write in groups of 20 that share a slot, then read them together. Identical structures across the batch are a tell.
 
-## Tier 3: one campaign, four slots
+## Tier 3: fully automated, one campaign, four slots
+No per-person writing or review. Claude builds the campaign, the automated checks below replace human review, and you only approve launching the campaign once.
 1. Make the campaign per `references/experiment-design.md`: one source × one persona, ~80 leads, named `CON-{R|B}-SRC-{nn} {signal}`.
 2. Write **V1–V4 for this campaign's signal** from the matching angle in `references/angles.md`. Drop V3 if there's no true proof point.
 3. **Steps 2–4 are shared** by all slots. Spintax goes on greeting, transitions and sign-off only.
 4. Split leads at random; **turn off auto-optimize**.
-5. Render 20 real rows: every variable, every spin, name capitalization, phone view. QA 85+ or it doesn't go live.
+5. Automated check before launch: render 20 real rows and check every variable, spin and name capitalization; anything scoring under 85 on QA, or any row with a missing variable, is fixed or dropped automatically.
 6. Create one Experiment ledger row per slot, status `running`.
 
 ## Testing which angle wins

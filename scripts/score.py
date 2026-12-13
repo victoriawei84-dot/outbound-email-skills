@@ -44,6 +44,15 @@ HOLD_COUNTRIES = {"eu", "european union", "uk", "united kingdom", "germany", "fr
 COMPETITOR_DOMAINS = {"linkedin.com", "hireez.com", "seekout.com", "juicebox.ai", "gem.com",
                       "contactout.com", "apollo.io", "zoominfo.com", "lusha.com", "seamless.ai",
                       "rocketreach.co", "clay.com"}
+# Asking peers which tool / stack to use = actively shopping. Strongest signal we have: +60 puts them in T1 on its own.
+BUYING_ASK = re.compile(
+    r"(best|good|favou?rite|recommended?)\s+(\w+\s+){0,3}(tool|tools|stack|software|platform|app|database|extension|vendor)"
+    r"|tech stack|recruiting stack|sales stack|gtm stack|any (tool|tools|recommendations|recs)"
+    r"|(can|could) (you|anyone) recommend|recommendations? for|what (tool|tools|software|platform|do you|are you) (use|using)"
+    r"|alternatives? (to|for)|switching (from|off)|replace (our|my)\s+\w+|looking for an? (tool|platform|software)"
+    r"|is (\w+\s+){1,2}worth (it|the money)",
+    re.I,
+)
 T1_MIN, T2_MIN = 60, 30
 # -------------------------------------------------------------------------------------
 
@@ -71,7 +80,11 @@ def score(row, today, size_min, size_max):
 
     # intent
     pain_hit = [w for w in PAIN_WORDS.get(persona, []) if w in sig]
-    if "social" in src or "post" in src:
+    asking = BUYING_ASK.search(sig) if ("social" in src or "post" in src or "engager" in src) else None
+    if asking:
+        # replaces the post points below: one post, one set of points
+        intent += 60; reasons.append(f"asked for a tool/stack recommendation ({asking.group(0).strip()})")
+    elif "social" in src or "post" in src:
         if pain_hit:
             intent += 40; reasons.append(f"posted about pain ({pain_hit[0]})")
         else:

@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" width="1200" height="840" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+    <style>
+      .t{font-size:15px;font-weight:600;fill:#1f2328}
+      .b{font-size:12.5px;fill:#424a53}
+      .h{font-size:12px;font-weight:600;fill:#6e7781;letter-spacing:.06em}
+      .n{fill:#f6f8fa;stroke:#8c959f;stroke-width:1.2}
+      .ln{stroke:#57606a;stroke-width:1.5;fill:none}
+      .you{font-size:11px;font-weight:700;letter-spacing:.08em}
+    </style>
+  </defs>
+  <rect width="1200" height="840" fill="#ffffff"/>
+
+  <text x="40" y="42" style="font-size:22px;font-weight:700;fill:#1f2328">Outbound email skills: how they fit together</text>
+
+  <!-- orchestrator -->
+  <rect x="40" y="62" width="1120" height="44" rx="8" fill="#1f2328"/>
+  <text x="60" y="90" style="font-size:15px;font-weight:600;fill:#ffffff">outbound-run</text>
+  <text x="170" y="90" style="font-size:13px;fill:#d0d7de">Start here. Checks where things stand, runs each skill below in order, and stops at every "YOU" step.</text>
+
+  <!-- row 1 -->
+  <rect class="n" x="40" y="140" width="340" height="110" rx="8"/>
+  <text class="t" x="58" y="168">1 · source-prospects</text>
+  <text class="b" x="58" y="192">Tool-recommendation askers first, then</text>
+  <text class="b" x="58" y="211">posts · competitor engagers ·</text>
+  <text class="b" x="58" y="230">lookalikes + trigger · negative reviews</text>
+
+  <rect class="n" x="430" y="140" width="340" height="110" rx="8"/>
+  <text class="t" x="448" y="168">2 · dedupe-enrich</text>
+  <text class="b" x="448" y="192">Merge on LinkedIn, email, name + company</text>
+  <text class="b" x="448" y="211">Find and verify emails</text>
+  <text class="b" x="448" y="230">Drop do-not-contact and existing rows</text>
+
+  <rect class="n" x="820" y="140" width="340" height="110" rx="8"/>
+  <text class="t" x="838" y="168">3 · segment-and-prioritize</text>
+  <text class="b" x="838" y="192">score.py: intent + fit, 0 to 100</text>
+  <text class="b" x="838" y="211">Asked for a tool or stack: +60, straight to T1</text>
+  <text class="b" x="838" y="230">Assign campaign + random slot V1–V4</text>
+
+  <line class="ln" x1="380" y1="195" x2="428" y2="195" marker-end="url(#a)"/>
+  <line class="ln" x1="770" y1="195" x2="818" y2="195" marker-end="url(#a)"/>
+
+  <!-- bus to tiers -->
+  <path class="ln" d="M990,250 V278 H22 V585"/>
+  <line class="ln" x1="22" y1="365" x2="38" y2="365" marker-end="url(#a)"/>
+  <line class="ln" x1="22" y1="475" x2="38" y2="475" marker-end="url(#a)"/>
+  <line class="ln" x1="22" y1="585" x2="38" y2="585" marker-end="url(#a)"/>
+
+  <!-- column headers -->
+  <text class="h" x="40" y="306">TIER</text>
+  <text class="h" x="290" y="306">4 · WRITE-OUTREACH</text>
+  <text class="h" x="620" y="306">YOUR PART</text>
+  <text class="h" x="890" y="306">5 · SENDING-GUARDRAILS</text>
+
+  <!-- T1 lane -->
+  <rect x="40" y="320" width="220" height="90" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+  <text class="t" x="56" y="346" style="fill:#a12a1f">T1 · score 60+</text>
+  <text class="b" x="56" y="369">Asked for a tool, posted</text>
+  <text class="b" x="56" y="387">the pain, recent complaint</text>
+  <rect class="n" x="290" y="320" width="300" height="90" rx="8"/>
+  <text class="t" x="306" y="346">Brief + full personal draft</text>
+  <text class="b" x="306" y="369">Tool askers: answer the question first</text>
+  <text class="b" x="306" y="387">(angle R0 / B0)</text>
+  <rect x="620" y="320" width="240" height="90" rx="8" fill="#fff" stroke="#c0392b" stroke-width="2" stroke-dasharray="0"/>
+  <text class="you" x="636" y="342" style="fill:#c0392b">YOU</text>
+  <text class="t" x="636" y="364">Edit and send yourself</text>
+  <text class="b" x="636" y="386">10–15 a day, tool askers first</text>
+  <rect class="n" x="890" y="320" width="270" height="90" rx="8"/>
+  <text class="t" x="906" y="346">Personal email + LinkedIn</text>
+  <text class="b" x="906" y="369">Follow-ups drafted for you,</text>
+  <text class="b" x="906" y="387">never sent automatically</text>
+
+  <!-- T2 lane -->
+  <rect x="40" y="430" width="220" height="90" rx="8" fill="#fff5e1" stroke="#c77c0e" stroke-width="1.5"/>
+  <text class="t" x="56" y="456" style="fill:#8a5300">T2 · score 30–59</text>
+  <text class="b" x="56" y="479">Engaged with a competitor,</text>
+  <text class="b" x="56" y="497">hiring trigger, new in role</text>
+  <rect class="n" x="290" y="430" width="300" height="90" rx="8"/>
+  <text class="t" x="306" y="456">Full email written by Claude</text>
+  <text class="b" x="306" y="479">Signal first line + slot body</text>
+  <text class="b" x="306" y="497">QA score 85+ before it reaches you</text>
+  <rect x="620" y="430" width="240" height="90" rx="8" fill="#fff" stroke="#c77c0e" stroke-width="2"/>
+  <text class="you" x="636" y="452" style="fill:#c77c0e">YOU</text>
+  <text class="t" x="636" y="474">Approve each email</text>
+  <text class="b" x="636" y="496">Light edits OK, about 50 a day</text>
+  <rect class="n" x="890" y="430" width="270" height="90" rx="8"/>
+  <text class="t" x="906" y="456">4-step sequence</text>
+  <text class="b" x="906" y="479">+ LinkedIn connect</text>
+  <text class="b" x="906" y="497">Days 0 · 3 · 7 · 14</text>
+
+  <!-- T3 lane -->
+  <rect x="40" y="540" width="220" height="90" rx="8" fill="#eaf2fc" stroke="#2e6db4" stroke-width="1.5"/>
+  <text class="t" x="56" y="566" style="fill:#1d4f8a">T3 · under 30</text>
+  <text class="b" x="56" y="589">Fits by title and company,</text>
+  <text class="b" x="56" y="607">weak or no signal</text>
+  <rect class="n" x="290" y="540" width="300" height="90" rx="8"/>
+  <text class="t" x="306" y="566">Campaign: V1 · V2 · V3 · V4</text>
+  <text class="b" x="306" y="589">Random split, shared follow-ups,</text>
+  <text class="b" x="306" y="607">automated QA on 20 rendered rows</text>
+  <rect x="620" y="540" width="240" height="90" rx="8" fill="#fff" stroke="#2e6db4" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text class="you" x="636" y="562" style="fill:#2e6db4">YOU, ONCE</text>
+  <text class="t" x="636" y="584">Approve the launch</text>
+  <text class="b" x="636" y="606">No per-email review</text>
+  <rect class="n" x="890" y="540" width="270" height="90" rx="8"/>
+  <text class="t" x="906" y="566">Fully automated sequence</text>
+  <text class="b" x="906" y="589">25 per inbox per day, warmup ramp,</text>
+  <text class="b" x="906" y="607">auto-pause on bounces or complaints</text>
+
+  <!-- lane arrows -->
+  <g class="ln">
+    <line x1="260" y1="365" x2="288" y2="365" marker-end="url(#a)"/>
+    <line x1="590" y1="365" x2="618" y2="365" marker-end="url(#a)"/>
+    <line x1="860" y1="365" x2="888" y2="365" marker-end="url(#a)"/>
+    <line x1="260" y1="475" x2="288" y2="475" marker-end="url(#a)"/>
+    <line x1="590" y1="475" x2="618" y2="475" marker-end="url(#a)"/>
+    <line x1="860" y1="475" x2="888" y2="475" marker-end="url(#a)"/>
+    <line x1="260" y1="585" x2="288" y2="585" marker-end="url(#a)"/>
+    <line x1="590" y1="585" x2="618" y2="585" marker-end="url(#a)"/>
+    <line x1="860" y1="585" x2="888" y2="585" marker-end="url(#a)"/>
+  </g>
+
+  <!-- to replies -->
+  <path class="ln" d="M1160,365 H1180 V585"/>
+  <line class="ln" x1="1160" y1="475" x2="1180" y2="475"/>
+  <line class="ln" x1="1160" y1="585" x2="1180" y2="585"/>
+  <path class="ln" d="M1180,585 V700 H1162" marker-end="url(#a)"/>
+
+  <!-- row 3 -->
+  <rect class="n" x="620" y="660" width="540" height="80" rx="8"/>
+  <text class="t" x="638" y="688">6 · reply-handling</text>
+  <text class="b" x="638" y="711">Classify every reply · answer T1 within 30 minutes · count positives, not replies</text>
+
+  <rect x="40" y="660" width="540" height="80" rx="8" fill="#eef8f0" stroke="#2f8f46" stroke-width="1.5"/>
+  <text class="t" x="58" y="688" style="fill:#1f6b33">weekly-review (Mondays)</text>
+  <text class="b" x="58" y="711">Experiment ledger: positives, trials, paid per campaign and slot</text>
+  <text class="b" x="58" y="729">Keep · extend · kill sources; promote a slot only at 3+ positives</text>
+
+  <line class="ln" x1="620" y1="700" x2="582" y2="700" marker-end="url(#a)"/>
+  <path d="M310,660 V638" stroke="#2f8f46" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#a)"/>
+  <text x="320" y="652" style="font-size:11.5px;fill:#2f8f46">feeds the next batch</text>
+
+  <!-- tracker band -->
+  <rect x="40" y="770" width="1120" height="44" rx="8" fill="#f3f0ff" stroke="#6f42c1" stroke-width="1.2"/>
+  <text x="60" y="797" style="font-size:14px;font-weight:600;fill:#5a32a3">tracker-sync</text>
+  <text x="170" y="797" style="font-size:13px;fill:#424a53">Notion updated at every step: People · Angle library · Experiment ledger · Sending inboxes · Weekly review</text>
+</svg>

@@ -1,11 +1,11 @@
 ---
 name: segment-and-prioritize
-description: Score every prospect for intent and fit, assign Tier 1 (manual), Tier 2 (assisted) or Tier 3 (mass email), and route them to a channel. Use after dedupe-enrich, or whenever someone asks who to prioritize, who gets a hand-written message, or who can go into the mass sequence.
+description: Score every prospect for intent and fit, assign Tier 1 (AI draft + your edits), Tier 2 (you approve each email) or Tier 3 (fully automated), and route them to a channel. Use after dedupe-enrich, or whenever someone asks who to prioritize, who gets a hand-written message, or who can go into the mass sequence.
 ---
 
 # Segment and prioritize
 
-This step decides where the effort goes. A small group with real buying intent gets a human, hand-written message. A larger group with a usable signal gets an AI-drafted first line that a person approves. Everyone else goes into rotated mass sequences. Spending manual time on low-intent people wastes the best hours of the day. Mass-mailing high-intent people throws away the best leads.
+This step decides where the effort goes. A small group with real buying intent (including anyone asking peers which tool to use) gets a personal draft that you edit and send. A larger group with a usable signal gets an AI-written email that you approve. Everyone else goes into rotated mass sequences. Spending manual time on low-intent people wastes the best hours of the day. Mass-mailing high-intent people throws away the best leads.
 
 Input: the enriched master CSV from `dedupe-enrich`, which includes `email_status`.
 Output: a scored CSV, and rows written to the Notion tracker with Status `Qualified`.
@@ -18,6 +18,7 @@ Run `python3 scripts/score.py enriched.csv scored.csv`. The script and this tabl
 
 | Signal | Points | Why |
 |---|---|---|
+| **Asked for a tool or stack recommendation** ("best sourcing tool?", "what's your recruiting/sales tech stack?", "alternative to X?", "is X worth it?", "looking for a tool") in a post or comment | **+60** (replaces the post points below) | They're choosing a tool right now. This alone reaches T1. |
 | Posted about the pain *and* the post contains a pain phrase ("sourcing is killing me", "any tool for…", "bad data") | +40 | They stated the problem in their own words |
 | Negative competitor review in the last 180 days | +40 | They're actively unhappy with the alternative |
 | Posted on topic without a pain phrase | +15 | Interested, not yet hurting |
@@ -48,9 +49,9 @@ Run `python3 scripts/score.py enriched.csv scored.csv`. The script and this tabl
 
 | Tier | Score | Who does the work | Daily cap |
 |---|---|---|---|
-| **T1 Manual** | 60+ | You write every word. Claude only prepares a research brief. | `limits.t1_manual_per_day` (default 15) |
-| **T2 Assisted** | 30–59 | Claude drafts a signal-based first line plus an angle body; you approve each one in Notion | ~50 approvals a day is realistic |
-| **T3 Automated** | under 30 | Mass sequence with rotated angles and spintax; no per-person review | Inbox capacity (`sending-guardrails`) |
+| **T1 Manual** | 60+ (anyone asking for a tool recommendation lands here) | Claude writes a research brief **and a full personal draft**; you edit it and send it yourself | `limits.t1_manual_per_day` (default 15) |
+| **T2 Assisted** | 30–59 | Claude writes the full email (signal-based first line + slot body); you approve each one in Notion, with light edits if needed | ~50 approvals a day is realistic |
+| **T3 Automated** | under 30 | Fully automated: campaign templates with rotated slots and spintax, an automated QA check, no per-person review | Inbox capacity (`sending-guardrails`) |
 
 **Calibration check:** in a healthy batch, T1 is about the top 10–20% and T3 is the largest group. The bottom slice (score under 10, no signal and no buyer title) isn't worth a send at all: mark it `Disqualified` with reason "low fit" instead of spending inbox capacity. If T1 is above 25%, the rubric is too generous for this source; tighten the pain phrases.
 
@@ -76,6 +77,7 @@ Assign an `Angle` in the tracker now, so the copy step knows what to write:
 
 | Situation | Recruiter angle | BD angle |
 |---|---|---|
+| Asked for a tool or stack recommendation | R0 Answer the question (T1) | B0 Answer the question (T1) |
 | Posted about the pain | R2 Post reply | B2-style post reply (write as Custom T1) |
 | Complaint about a competitor | R3 Competitor pain | B3 Data-quality pain |
 | Hiring trigger (open roles) / new in role | R1 Show the work | B2 New role |
