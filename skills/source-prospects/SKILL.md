@@ -22,7 +22,7 @@ Tools used: `search_people`, `find_contact`, `enrich_person` (only when a profil
 3. **Keep only real evidence.** For post-based signals, keep a person only if their own post or reply shows the signal, inside the query's time window. Drop job seekers ("open to work"), vendors and consultants selling to the same buyers, students, and anyone working at a competitor.
 4. **Skip people we already have.** Constants marks people already saved (`saved_person_id`); also check the Notion Email database by LinkedIn URL. Existing people get the new signal added to their row, not a new row.
 5. **Save** the new people to the Constants list `Outbound · {signal ID}` (`save_people`, free), so the dashboard shows what each signal found.
-6. **LinkedIn only.** Searches cover LinkedIn; drop anyone from Reddit or X. Then grade each person (`segment-and-prioritize`, Grade) and drop the Skips, including people too technical to buy.
+6. **LinkedIn only.** Searches cover LinkedIn; drop anyone from Reddit or X. Then place each person on the ladder (`segment-and-prioritize`: Intent, Signal, Fit or Skip) and drop the Skips, including people too technical to buy.
 7. **Emails:** `find_contact` for the LinkedIn URLs, 10 per call (about 15 lookups a minute). It only charges when it finds something, and repeats within 7 days are free. Work emails only.
 8. **Write to Notion** (`tracker-sync`): one Email row per person, Status `Sourced`, with Source label, Signal (their exact words, at most 2 sentences), Signal link, the post date in Notes, `constants: {signal ID}` in Notes, and Email if found. Then hand the batch to `dedupe-enrich` (verify) and `segment-and-prioritize` (score and tier).
 

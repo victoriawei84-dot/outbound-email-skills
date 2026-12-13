@@ -46,20 +46,20 @@ Run `python3 scripts/score.py enriched.csv scored.csv`. The script and this tabl
 - Anyone on the do-not-contact list (already removed by `dedupe-enrich`)
 - Too technical to buy (below) → `Disqualified`, reason "builds own"; a buyer who only tinkers drops one tier instead
 
-**Too technical to buy (applies to every signal).** People who would build it themselves don't buy it. Signs: they write their own scrapers, scripts or AI agents for sourcing or prospecting ("I built…", Python, Claude Code, APIs); their title is engineer, developer or GTM engineer; they ask about raw datasets or APIs (Exa, scraping, LinkedIn data dumps); or they post code. A technical *recruiter* (someone who hires engineers) is fine: what counts is whether the person would build instead of buy. A buyer who also tinkers (a Head of Talent who builds side tools) drops one grade; someone whose whole approach is building it is Skip.
+**Too technical to buy (applies to every signal).** People who would build it themselves don't buy it. Signs: they write their own scrapers, scripts or AI agents for sourcing or prospecting ("I built…", Python, Claude Code, APIs); their title is engineer, developer or GTM engineer; they ask about raw datasets or APIs (Exa, scraping, LinkedIn data dumps); or they post code. A technical *recruiter* (someone who hires engineers) is fine: what counts is whether the person would build instead of buy. A buyer who also tinkers (a Head of Talent who builds side tools) drops one level (T1 → T2); someone whose whole approach is building it is Skip.
 
-## 2. Grade and tier
+## 2. Tier (one ladder for email and LinkedIn)
 
-Every person also gets a **Grade**, written to Notion and shared with the LinkedIn repo, so both tables sort the same way:
+There is one ladder for every person, in both repos. Email calls the levels Tiers; LinkedIn calls them Tracks. There is no separate grade.
 
-| Grade | Who | Tier |
-|---|---|---|
-| **A Hot** | Buyer role and their own intent now: asked for a tool, complained about a competitor, posted their own sourcing or prospecting pain, or asked their network for referrals or intros, in the last 7 days | T1 |
-| **B Warm** | Buyer role with a weaker signal: commentary or advice, an older post, a lookalike or rotation signal, or already happy with a competitor | T2 |
-| **C Long shot** | Fit unclear: role or company unclear, or a very small team with no budget | T3 |
-| **Skip** | Vendor or competitor, consultant or influencer posting content, outside the ICP, or too technical to buy | not added; save to the Constants list `Outbound · Skipped` (free) so they aren't reviewed again |
+| Level | Who | Email | LinkedIn |
+|---|---|---|---|
+| **Intent** | Buyer role and their own intent now: asked for a tool, complained about a competitor, posted their own sourcing or prospecting pain, or asked their network for referrals or intros, in the last 7 days | **T1 Intent** | **Track A Intent** |
+| **Signal** | Buyer role with a weaker signal: commentary or advice, an older post, hiring push, new in role, funding, a lookalike or rotation signal, or already happy with a competitor | **T2 Signal** | **Track B Signal** |
+| **Fit** | Fits the ICP, no signal | **T3 Fit** | Not added (no invites on fit alone) |
+| **Skip** | Vendor or competitor, consultant or influencer posting content, outside the ICP, a tiny team with no budget, or too technical to buy | `Disqualified` | Not added |
 
-
+Skips found by a Constants search are saved to the Constants list `Outbound · Skipped` (free) so they aren't reviewed again. The score below sets the tier; the rules above win when they disagree (for example, a tool ask by an engineer who builds his own is Skip, whatever the score).
 
 | Tier | Score | Who does the work | Daily cap |
 |---|---|---|---|
