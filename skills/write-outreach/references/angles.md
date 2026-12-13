@@ -2,7 +2,7 @@
 
 These are starting drafts. They must pass `copy-rules.md` and be filled in from `config/outbound.config.yaml` before use. Every claim placeholder (`{{proof_point}}`, `{{differentiator}}`) comes from config, never from imagination.
 
-Angle IDs match the `Angle` select in the Notion tracker. Each angle has three E1 variants (A/B/C). Follow-ups are shared per persona and rotate the offer.
+Angle IDs match the `Angle` field in the Notion Email and LinkedIn databases. This file is the template library; Notion holds no copy. Each angle has three E1 variants (A/B/C). Follow-ups are shared per persona and rotate the offer.
 
 ## Slot map: how these angles fill the four step-1 slots
 Each campaign (one source × one persona, see `experiment-design.md`) runs V1–V4 on step 1. The angle supplies the *framing*; the slot fixes the *offer and ask*. Rewrite the angle's opener into each slot's shape and keep the slot's ask exactly.

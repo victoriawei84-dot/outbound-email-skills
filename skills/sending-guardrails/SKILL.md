@@ -14,7 +14,7 @@ These rules aren't optional, and no campaign goal overrides them. A burned domai
 - **SPF, DKIM and DMARC** must pass on every sending domain. Check with `dig TXT domain` and `dig TXT _dmarc.domain` before the first send.
 - **Warmup:** at least 14 days of warmup before the first cold email, and warmup keeps running for the inbox's whole life.
 - **One sending platform** (Instantly or Smartlead) handles inbox rotation, spintax, sending windows and unsubscribes.
-- Keep every inbox in the Notion **Sending inboxes** database: domain, warmup start, status (Warming / Active / Paused / Burned), cap and last health check.
+- Keep the inbox list in a local `inboxes.csv` (format in `examples/inboxes.csv`; real file stays out of git): domain, warmup start, status (active / paused / burned). `scripts/send_plan.py` reads it.
 
 ## 2. Daily limits
 

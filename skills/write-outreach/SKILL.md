@@ -7,7 +7,7 @@ description: When the user wants to write cold emails or LinkedIn messages for C
 
 Read first, every time:
 - `config/outbound.config.yaml`: product facts, proof points, sender. **Use no claim that isn't in it.** If a `TODO` there blocks a claim, write around it, leave that slot out, or ask.
-- The row's Tier, Campaign, Slot and Angle, set by `segment-and-prioritize`. This skill writes for that combination. It doesn't re-decide it.
+- The row's Tier, Campaign, V and Angle, set by `segment-and-prioritize`. This skill writes for that combination. It doesn't re-decide it.
 
 ## Principles
 1. **Write to one person about one problem they have now.** The signal that put them on the list is the reason to write; use it.
@@ -18,7 +18,7 @@ Read first, every time:
 6. **Test big things.** At our volume only differences of about 3× show up, so test source, offer and ask before wording.
 
 ## Which ask goes where
-| Situation | Ask | Slot |
+| Situation | Ask | V |
 |---|---|---|
 | Default cold, has a signal | Done-for-you sample: "Want me to send it?" | V2 |
 | Baseline | Interest: "Worth a look?" | V1 |
@@ -40,7 +40,7 @@ T1 people showed real buying intent, so they get a message that reads as persona
 6. **Watch-outs**, per `references/personalization.md`.
 7. **The draft:** a complete E1 (up to 100 words) built on the best opening line, plus a LinkedIn note or comment if relevant. Mark anything you're unsure of with `[check]`.
 
-Then set Status to `Draft ready`. You edit the draft (add something only you'd know, fix tone), send it yourself, and set Status to `In sequence`, Slot `T1`. Follow-ups for T1 are drafted the same way, never sent automatically.
+Then set Status to `Draft ready`. You edit the draft (add something only you'd know, fix tone), send it yourself, and set Status to `In sequence`, V `T1 manual`. Follow-ups for T1 are drafted the same way, never sent automatically.
 
 **When they asked for a tool or stack recommendation** (angle R0/B0): answer the question first. Name 2–3 honest options for their situation, Constants among them, and say what each is good at. Reply in the thread or comment if the question was public, then follow up by DM or email. Pitching hard at someone who asked for advice reads as spam; being the most useful answer wins.
 
@@ -61,7 +61,7 @@ No per-person writing. Claude builds the campaign and runs the automated checks 
 3. **Steps 2–4 are shared** by all slots. Spintax goes on greeting, transitions and sign-off only.
 4. Split leads at random; **turn off auto-optimize**.
 5. Automated check before launch: render 20 real rows and check every variable, spin and name capitalization; anything scoring under 85 on QA, or any row with a missing variable, is fixed or dropped automatically.
-6. Make sure every row in Notion has its Campaign and Slot set; results are counted from those.
+6. Make sure every Email row has its Campaign and V set; results are counted from those.
 
 ## Testing which angle wins
 - **Slots** (offer and ask) are compared pooled across all campaigns.
@@ -75,7 +75,7 @@ No per-person writing. Claude builds the campaign and runs the automated checks 
 3. Write it as V1–V4 for its campaign. A rewrite of a running slot is `V2b`, never `V5`.
 4. Run the five tests from `copy-rules.md` and the QA score.
 5. Humanize pass (`humanize-writing` or `humanizer`), then re-check that no claims were added.
-6. Add it to the Notion **Angle library** as `Testing`. It goes `Live` after human approval.
+6. Add it to `references/angles.md` marked `(testing)`, and remove the mark after human approval.
 
 ## Follow-up sequence (shared across slots)
 | Step | Day | Thread | Job | Length |
@@ -98,7 +98,7 @@ LinkedIn for T1/T2 runs alongside: connect around day 1, first DM 24–72 hours 
 | [plays.md](references/plays.md) | Show the work, product-led, competitor displacement, founder-led |
 
 ## Output
-- Drafts on the Notion row (page body) with Campaign, Slot and Angle set; templates in the Angle library.
+- Drafts on the Notion row (page body) with Campaign, V and Angle set. Templates live in `references/angles.md` in this repo, not in Notion.
 - Report drafts written per tier and slot, rows skipped for missing data, and QA failures.
 
 ## Related skills

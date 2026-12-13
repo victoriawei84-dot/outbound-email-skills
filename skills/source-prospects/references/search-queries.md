@@ -1,4 +1,4 @@
-# Search queries (starting points; log what works in Notion → Sourcing log)
+# Search queries (starting points; save what works in the Experiment row's `Source query`)
 
 ## Asking for a tool or stack: search these first (they go straight to T1)
 People asking peers what to use are shopping right now. Capture the poster **and** everyone in the comments who says "following", "same question" or "we're looking too". Search the last 14 days; these go stale fast.

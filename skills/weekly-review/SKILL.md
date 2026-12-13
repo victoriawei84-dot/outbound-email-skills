@@ -1,6 +1,6 @@
 ---
 name: weekly-review
-description: When the user wants the weekly outbound readout for Constants, to know which angle, slot or source is working, or to decide what to keep, extend or kill. Rolls up positives, trials and paid users per campaign and per slot from the People tracker, checks deliverability and capacity, and writes the decisions to Notion. Run every Monday. Uses the rules in write-outreach/references/readout-and-sample-size.md; capacity from sending-guardrails; data via tracker-sync.
+description: When the user wants the weekly outbound readout for Constants, to know which angle, slot or source is working, or to decide what to keep, extend or kill. Rolls up positives, trials and paid users per campaign and per V from the Email and LinkedIn databases, checks deliverability and capacity, and writes one Experiment row per campaign × V plus the Weekly review row. Run every Monday. Uses the rules in write-outreach/references/readout-and-sample-size.md; capacity from sending-guardrails; data via tracker-sync.
 ---
 
 # Weekly review
@@ -8,8 +8,8 @@ description: When the user wants the weekly outbound readout for Constants, to k
 The goal is paid users. The scoreboard is positives → trials → **paid** per 100 contacted, never opens or raw replies. Decision rules come from `skills/write-outreach/references/readout-and-sample-size.md`. Don't restate or loosen them here.
 
 ## 1. Roll up (Monday to Sunday)
-From Notion (`tracker-sync` has the IDs): People, Sending inboxes, Sourcing log.
-1. Group People rows by **Campaign × Slot** and count Contacted, Replies, Positives, Trials, Paid and Bounces using the definitions in `write-outreach/references/experiment-design.md` ("Where results live"). Positives are Reply type `Positive` or `Question`; not now, negative, wrong person and unsubscribe aren't. Note each campaign's furthest `Sequence step`.
+From Notion (`tracker-sync` has the IDs): Email, LinkedIn, Experiment. Inbox health from `inboxes.csv` + `send_plan.py`.
+1. Group Email and LinkedIn rows by **Campaign × V** and count Contacted, Replies, Positives, Trials, Paid and Bounces using the definitions in `write-outreach/references/experiment-design.md` ("Where results live"). Positives are Reply type `Positive` or `Question`; not now, negative, wrong person and unsubscribe aren't. Note each campaign's furthest `Sequence step`. Write the counts into the matching **Experiment** row (create it if missing; Test = `{campaign}-{V}`), and set its Status and Decision note.
 2. Plumbing: campaigns that should be sending but aren't, leads stuck in `Approved`, inboxes paused, bounce % and complaints, days of lead runway (`send_plan.py`).
 
 ## 2. Readout (this shape, every week)
@@ -27,7 +27,7 @@ Every rate is shown with its count ("2 / 80"). Write it into a new **Weekly revi
 
 ## 3. Decide
 Only for campaigns that finished step 2 for the whole cohort (first read at 10 business days, final at ~4 weeks, deadline 6 weeks):
-- **Sources:** keep (2+ positives or 1 trial/paid per ~80) · extend (1) · kill (0) · or **inconclusive**. Write the status in the Weekly review row and the Sourcing log Verdict (`Repeat` / `Tweak` / `Drop`).
+- **Sources:** keep (2+ positives or 1 trial/paid per ~80) · extend (1) · kill (0) · or **inconclusive**. Write the status on the campaign's Experiment rows and list it in the Weekly review row.
 - **Slots:** promote a slot to the default only at 3+ positives and at least 2 more than every other slot, pooled. Otherwise keep all four running.
 - **Angles:** retire one only when, pooled over 3+ cohorts, it gets under half the positives per 100 of the best angle in the same slot. The replacement is a new *situation*, not a reworded loser.
 - **No copy changes on fewer than ~3 positives.**

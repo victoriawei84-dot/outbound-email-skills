@@ -21,7 +21,7 @@ Every campaign holds leads from **exactly one source/signal and one persona**, s
 | C - Competitor review | `CON-R-SRC-05 review-<competitor>` | `CON-B-SRC-05 review-<competitor>` |
 
 - A list that mixes signals gets **split** before upload, even when that leaves small campaigns.
-- **Tier 1 isn't a campaign.** T1 people are written to by hand and logged under their source campaign with Slot `T1 manual`, so manual work is measured too.
+- **Tier 1 isn't a campaign.** T1 people are written to by hand and logged under their source campaign with V `T1 manual`, so manual work is measured too.
 - **About 80 leads per campaign cohort** (20 per slot), loaded once, run through every step, then read. Don't trickle new leads into a campaign being read; refill with a new cohort (`-c2`, `-c3`).
 
 ## The four step-1 slots
@@ -49,14 +49,14 @@ Why this matters for Constants in particular: published data shows **free self-s
 
 ## Naming
 - **Campaign:** `CON-{R|B}-SRC-{nn} {signal}[-c{cohort}]`, e.g. `CON-R-SRC-03 open-roles-5plus-c2`
-- **Variant:** `{campaign}-V{n}`, e.g. `CON-R-SRC-03-V2`
+- **Test (Experiment row title):** `{campaign}-V{n}`, e.g. `CON-R-SRC-03-V2`
 - **Rewritten copy takes a letter, never a new number:** `V2b`. The slot keeps its meaning.
-- The People tracker stores `Campaign` and `Slot` on every row, so replies can be credited.
+- The Email and LinkedIn databases store `Campaign` and `V` on every row, so replies can be credited.
 
 ## Where results live
-There's no separate results table. The **People** tracker is the source of truth: every row has `Campaign`, `Slot`, `Status`, `Sequence step` and `Reply type`, so any result is a count of People rows grouped by Campaign × Slot:
+The **Email** database (and **LinkedIn** for DM tests) is the source of truth: every row has `Campaign`, `V`, `Status`, `Sequence step` and `Reply type`, so any result is a count of rows grouped by Campaign × V. The weekly review copies those counts into the **Experiment** database, one row per campaign × V:
 
-| Number | Count of People rows where |
+| Number | Count of Email rows where |
 |---|---|
 | Contacted | Status is `In sequence` or later |
 | Replies | Reply type is set, except `OOO` and `Bounce` |
@@ -65,7 +65,7 @@ There's no separate results table. The **People** tracker is the source of truth
 | Paid | Status is `Paid` |
 | Bounces | Status is `Bounced` |
 
-The weekly review computes these and writes the per-campaign decision (keep / extend / kill / inconclusive) into the **Weekly review** row and the **Sourcing log** verdict.
+The weekly review computes these and writes the per-campaign decision (keep / extend / kill / inconclusive) on the campaign's **Experiment** rows (Status + Decision note) and lists it in the **Weekly review** row.
 
 ## Metric definitions (fixed; same in every campaign)
 | Metric | Definition |
@@ -86,5 +86,5 @@ The weekly review computes these and writes the per-campaign decision (keep / ex
 - [ ] ~80 leads, verified within 30 days, deduped against the tracker and the do-not-contact list
 - [ ] V1–V4 written for *this* campaign's signal (V3 only if there's a true proof point); steps 2–4 shared
 - [ ] Leads split at random across slots; auto-optimize off
-- [ ] Every row in Notion has its Campaign and Slot set
+- [ ] Every Email row has its Campaign and V set; Experiment rows created with `Source query`
 - [ ] Sized to the healthy inboxes available (`send_plan.py`)

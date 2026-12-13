@@ -84,14 +84,14 @@ Assign an `Angle` in the tracker now, so the copy step knows what to write:
 | Fit only, no signal | R4 Billboard | B4 Billboard |
 | T1 with a strong signal | R1 Show the work or Custom (T1) | B1 Show the work or Custom (T1) |
 
-Then assign the **Campaign** and **Slot** (see `write-outreach/references/experiment-design.md`):
+Then assign the **Campaign** and **V** (the step-1 slot) (see `write-outreach/references/experiment-design.md`):
 - Campaign = one source × one persona, in cohorts of ~80: `CON-{R|B}-SRC-{nn} {signal}[-c{n}]`. Split mixed lists; never mix two signals in one campaign.
-- Slot = V1–V4 assigned **at random** (shuffle, then deal evenly), never by hand. T1 rows get Slot `T1`. Skip V3 when there's no true proof point in config.
+- V = V1–V4 assigned **at random** (shuffle, then deal evenly), never by hand. T1 rows get V `T1 manual`. Skip V3 when there's no true proof point in config.
 - Don't add leads to a cohort that is being read; start the next cohort instead.
 
 ## 5. Write to the tracker
 
-For each row: Status `Qualified`, plus Tier, Fit score, Persona, Source, Signal, Signal link, Competitor, Location, Country, Timezone, Angle, Campaign and Slot (Variant). Put the `score_reasons` text in Notes, so a human can see *why* the person is in that tier. Use `tracker-sync` for the write.
+For each row: Status `Qualified`, plus Tier, Fit score, Persona, Source, Signal, Signal link, Competitor, Location, Country, Timezone, Angle, Campaign and V. Put the `score_reasons` text in Notes, so a human can see *why* the person is in that tier. Use `tracker-sync` for the write.
 
 ## Report back
 

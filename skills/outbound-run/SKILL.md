@@ -9,7 +9,7 @@ This skill doesn't do the work itself. It checks where things stand and runs the
 
 ## 0. Pre-checks (every run)
 1. Read `config/outbound.config.yaml`. If `product.offer_cta`, `product.proof_points`, `sender.name` or `sender.physical_address` is still `TODO`, **stop before any copy or sending step** and ask for it. Sourcing and scoring can still run.
-2. Read the Notion Sending inboxes database. If there are no `Active` inboxes, sending steps are off. Say how many days until the first inbox clears warmup.
+2. Run `scripts/send_plan.py inboxes.csv`. If no inbox is `active` and past warmup, sending steps are off. Say how many days until the first inbox clears warmup.
 3. Read the latest Weekly review row and carry over any open decision.
 
 ## 1. Pick the mode
@@ -26,9 +26,9 @@ This skill doesn't do the work itself. It checks where things stand and runs the
 
 | # | Skill | Human gate after it |
 |---|---|---|
-| 2 | `source-prospects`: four labeled CSVs, probe first, log in Sourcing log | Look at the probe fit %; under 50% means fix the query |
+| 2 | `source-prospects`: four labeled CSVs, probe first, record each query in the Experiment row's `Source query` | Look at the probe fit %; under 50% means fix the query |
 | 3 | `dedupe-enrich`: `dedupe.py`, then the email waterfall and verification | — |
-| 4 | `segment-and-prioritize`: `score.py`, then write rows to People as `Qualified` | Glance at the T1 list and its reasons |
+| 4 | `segment-and-prioritize`: `score.py`, then write rows to Email (and LinkedIn for T1/T2) as `Qualified` | Glance at the T1 list and its reasons |
 | 5 | `write-outreach`: T1 brief + draft, T2 full emails, T3 campaign (V1–V4) | **You edit and send** T1 · T2 and T3: **you take a final look and approve the launch** (no per-email approval) |
 | 6 | `sending-guardrails`: pre-flight checklist, `send_plan.py` budget, staged launch | **The human launches** the campaign in the sending tool |
 | 7 | `tracker-sync`: rows → `Queued` / `In sequence` | — |

@@ -27,7 +27,7 @@ source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach
 | `sending-guardrails` | Domains, warmup, per-inbox daily caps, LinkedIn limits, pause triggers, compliance, pre-flight | `scripts/send_plan.py` |
 | `reply-handling` | Reply types, response rules, objection handling, suppression | — |
 | `tracker-sync` | Notion workbook IDs, the status machine, bulk writes, the end-of-day reconcile | — |
-| `weekly-review` | Readout counted from the People tracker: positives/trials/paid per campaign and pooled per slot; keep / extend / kill; recalibrate tiers; plan capacity | uses `readout-and-sample-size.md` |
+| `weekly-review` | Readout counted from Email + LinkedIn into the Experiment database: positives/trials/paid per campaign and pooled per V; keep / extend / kill; recalibrate tiers; plan capacity | uses `readout-and-sample-size.md` |
 
 ## How segmentation works (the short version)
 
@@ -68,7 +68,7 @@ When the plugin is installed, the scripts live under the plugin root (`${CLAUDE_
 
 ## Where the rules came from
 
-We reviewed 20+ published skill sets and plugins, and **combined** the parts that fit this workflow rather than copying any one of them. Where they disagreed, we chose and noted it in the skill. The full review, with verdicts and what we took from each, is in the Notion "Skills library (research)" database. Main sources:
+We reviewed 20+ published skill sets and plugins, and **combined** the parts that fit this workflow rather than copying any one of them. Where they disagreed, we chose and noted it in the skill. Main sources:
 
 - Growth Engine X: coldoutboundskills (first-line strategies, sequence timing, warmup)
 - Corey Haines: marketingskills / cold-email (swap tests, subject-line data, numbered-menu CTA)

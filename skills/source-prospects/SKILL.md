@@ -76,4 +76,4 @@ How it connects (`config/outbound.config.yaml` → `constants.access`):
 - Don't copy review text into emails. It stays in the tracker as context only.
 
 ## Report back
-Give rows per source, the probe fit rate per source, the search or query used (save it in Notion → Sourcing log), and anything that looked off.
+Give rows per source, the probe fit rate per source, the search or query used (save it in the Experiment row's `Source query`), and anything that looked off.
