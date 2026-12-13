@@ -1,11 +1,11 @@
 ---
 name: sending-guardrails
-description: The deliverability, daily-limit and compliance rules every send must pass, covering sending domains, warmup, per-inbox caps, LinkedIn limits, pause triggers, content rules and the legal footer. Use before launching or scaling any campaign, when planning daily volume, when emails start landing in spam, or when someone asks how many emails we can safely send.
+description: The deliverability, daily-limit and compliance rules every send must pass, covering sending domains, warmup, per-inbox caps, LinkedIn limits, pause triggers, content rules and the legal footer. Use before launching or scaling any test, when planning daily volume, when emails start landing in spam, or when someone asks how many emails we can safely send.
 ---
 
 # Sending guardrails
 
-These rules aren't optional, and no campaign goal overrides them. A burned domain costs more time than any single campaign saves. When a rule and a request conflict, follow the rule and say so.
+These rules aren't optional, and no test goal overrides them. A burned domain costs more time than any single test saves. When a rule and a request conflict, follow the rule and say so.
 
 ## 1. Infrastructure (set up once, check weekly)
 
@@ -30,9 +30,9 @@ Run `python3 scripts/send_plan.py inboxes.csv --leads N` to get today's budget.
 
 - To send more, **add inboxes; never raise the per-inbox cap.** For example, 10 domains × 2 inboxes × 25 = 500 cold sends a day.
 - Keep about 40% of daily volume for new first emails; the rest goes to follow-ups already in flight.
-- **Staged launch for every new campaign:** 50 leads first (stop if bounces go above 2%), then 200, then full volume. Don't read reply results until step 2 has gone out.
+- **Staged launch for every new test:** 50 leads first (stop if bounces go above 2%), then 200, then full volume. Don't read reply results until step 2 has gone out.
 - **At most 3 people per company** in active sequences at once. **A reply from anyone stops the sequence for the whole company.**
-- **Catch-all pool:** its own campaign from a secondary inbox at half speed. Stop the pool if its bounce rate reaches 5%.
+- **Catch-all pool:** its own test (own sending-tool campaign) from a secondary inbox at half speed. Stop the pool if its bounce rate reaches 5%.
 - **T1 manual emails** count against the same inbox caps, and also against `t1_manual_per_day`.
 - **Send window:** weekdays, 8:00–17:00 in the recipient's timezone, with random gaps of at least 2 minutes between sends from one inbox.
 - **LinkedIn, per account:** 15 connection requests a day and 80 a week (20–30 a week for a new or recently restricted account), messages only to accepted connections, and spread across the day. Stop for 7 days at the first warning, CAPTCHA or "unusual activity" prompt.
@@ -41,37 +41,41 @@ Run `python3 scripts/send_plan.py inboxes.csv --leads N` to get today's budget.
 
 | Signal | Threshold | Action |
 |---|---|---|
-| Bounce rate (per campaign) | > 3% | Pause the campaign, re-verify the list, find the bad source |
+| Bounce rate (per test) | > 3% | Pause the test, re-verify the list, find the bad source |
 | Spam complaints | > 0.1% (Google's hard line is 0.3%) | Pause the inbox, review copy and targeting |
 | Reply rate falls to ~0 on an inbox that used to get replies | 3 days | Test inbox placement; check blacklists (MXToolbox) |
 | Domain on a major blacklist | any | Retire the domain, don't try to rescue it; replace and re-warm |
 | Unsubscribe rate | > 2% | Targeting is off; go back to `segment-and-prioritize` |
 
-**Stop-loss (stricter, per campaign, from Corey Haines' sending-ops):** bounces over 2%, any spam complaint, or a warmup/health score under 90 stops that campaign or inbox until the cause is found. Our 3% campaign trigger above is the hard ceiling; 2% is the early warning to act on.
+**Stop-loss (stricter, per test, from Corey Haines' sending-ops):** bounces over 2%, any spam complaint, or a warmup/health score under 90 stops that test or inbox until the cause is found. Our 3% test trigger above is the hard ceiling; 2% is the early warning to act on.
 
-**Inbox-set ceiling:** new leads per day ≤ (active inboxes × 10). The rest of each inbox's allowance goes to follow-ups. Set new leads per day explicitly in the tool, and check daily that every running campaign actually sent.
+**Inbox-set ceiling:** new leads per day ≤ (active inboxes × 10). The rest of each inbox's allowance goes to follow-ups. Set new leads per day explicitly in the tool, and check daily that every running test actually sent.
 
 Record each pause in the inbox's row in Notion, with the date and reason.
 
 ## 4. Content rules that protect deliverability
 
 - Plain text. No images, no attachments, no HTML templates.
-- **No links in email 1**, including the website. Share the trial or booking link only after a reply. One link at most in later steps.
+- **No links in email 1**, including the website. The CPO's booking link goes in E2 onward and in replies, one link per email at most.
 - **Open tracking off** (the tracking pixel hurts placement). Track replies, not opens.
 - **No identical bodies at scale:** each angle has 2–3 variants, spintax on the greeting, connector and sign-off, and AI first lines for T2. No single variant goes above ~200 sends a day across all inboxes.
-- **Never write "free" in a subject or in E1**, even though the offer may be a free trial; say "on us" or describe the trial instead. Subjects contain no `$`, `%` or `!`, and no spam-tier words.
+- **Never write "free" in a subject or in E1.** Subjects contain no `$`, `%` or `!`, and no spam-tier words.
 - **Avoid spam triggers:** money and urgency words ("free!!!", "guarantee", "act now", "limited time", "$$$"), ALL CAPS, more than one "!", and URL shorteners. Run every new template through a spam-word check before launch.
 - Merge fields must be clean: no `{{first_name}}` left unfilled, no "Hi JOHN", no "Hi ," with a blank name. A row with a missing variable gets skipped, never sent with a blank.
 
 ## 5. Legal (not legal advice; confirm with counsel)
 
-- **CAN-SPAM (US):** truthful From name, a non-deceptive subject (no fake "Re:"), the sender's physical address in the footer, a working opt-out, and opt-outs honored within 10 business days. We honor them **the same day** across every campaign.
+- **CAN-SPAM (US):** truthful From name, a non-deceptive subject (no fake "Re:"), the sender's physical address in the footer, a working opt-out, and opt-outs honored within 10 business days. We honor them **the same day** across every test.
 - **Canada (CASL):** only addresses that are published publicly, with an outreach that's clearly relevant to their role. Default: skip Canada until it's reviewed.
 - **EU/UK (GDPR / PECR):** held by default. If we turn it on: B2B, relevant to the role, a documented legitimate-interest note, a privacy link, an easy opt-out, and deletion on request within 30 days.
 - **LinkedIn data:** scraping profiles breaches LinkedIn's terms and puts the account at risk. Use vendors or APIs that take on that risk, never the founder's main account.
 - Every email ends with the sender's name, company, address, and `sender.opt_out_line`.
 
-## 6. Pre-flight checklist (before every new campaign)
+## Tracking
+- Open + click tracking on, through a **custom tracking domain** per sending domain (CNAME, set in the sending tool). The shared default tracking domain hurts deliverability.
+- A test under `tracking.low_open_alert_pct` (20%) opens after 100 sends is probably in spam: pause it and check placement before judging the copy.
+
+## 6. Pre-flight checklist (before every new test)
 
 - [ ] DNS passes on every sending domain; no blacklist hits
 - [ ] Every inbox has 14+ days of warmup, and caps are set per the ramp

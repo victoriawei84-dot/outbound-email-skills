@@ -58,7 +58,7 @@ How it connects (`config/outbound.config.yaml` → `constants.access`):
 1. **Probe before you fill.** For each source, pull 20–40 rows, read them, and count how many truly fit. Under 50% fit means fixing the query (titles, exclusions, keywords) before pulling more.
 2. **Fill** up to the batch size the week's capacity can handle (`sending-guardrails` → `send_plan.py`). A first market test needs about 200–300 people per persona; more is waste until the angle is proven.
 3. **Capture per row:** name, title, company, company domain, LinkedIn URL, location, `constants_search` (the search that found or resolved them), and for A/C rows the signal text, link and date (and the competitor). Take the email from Constants if it returned one; otherwise leave it blank for `dedupe-enrich`.
-4. **One or two people per company** at most for a single campaign (the most relevant buyer first).
+4. **One or two people per company** at most for a single test (the most relevant buyer first).
 5. **Save** one CSV per source, e.g. `2026-12-15_posts.csv`, and pass each to `dedupe-enrich` with its label.
 
 ## Tools (pick what's connected; none are required)

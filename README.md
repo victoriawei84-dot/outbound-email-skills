@@ -1,5 +1,5 @@
 # Outbound-email-skills 
-These are Claude Code skills for running cold outbound for B2B SaaS company. The product is people search; the buyers are **recruiters** and **business development** people. The goal is paid users, fast, without burning sending domains.
+These are Claude Code skills for running cold outbound for B2B SaaS company. The product is people search; the buyers are **recruiters** and **business development** people. The goal is as many demos as possible on our CPO's calendar, without burning sending domains.
 
 ## How the skills fit together
 
@@ -23,11 +23,11 @@ source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach
 | `source-prospects` | Who to look for and where: social posts, competitor engagers, trigger lookalikes, negative competitor reviews | `references/search-queries.md` |
 | `dedupe-enrich` | One row per person; email waterfall; verification; do-not-contact filtering | `scripts/dedupe.py` |
 | `segment-and-prioritize` | Intent + fit score, then **T1 AI draft + your edits / T2 personalized / T3 templated**, both launch-approved, then the channel and angle per person | `scripts/score.py` |
-| `write-outreach` | T1 brief + draft, T2 full emails, T3 campaigns with four step-1 slots (V1 control, V2 signal + sample, V3 proof + call, V4 menu); angle testing | `copy-rules.md`, `angles.md`, `experiment-design.md`, `readout-and-sample-size.md`, `personalization.md`, `plays.md` |
+| `write-outreach` | T1 brief + draft, T2 full emails, T3 A/B tests with four versions of email 1, all asking for a demo with our CPO (V1 direct, V2 sample first, V3 two times, V4 menu) | `copy-rules.md`, `angles.md`, `ab-test.md`, `personalization.md` |
 | `sending-guardrails` | Domains, warmup, per-inbox daily caps, LinkedIn limits, pause triggers, compliance, pre-flight | `scripts/send_plan.py` |
 | `reply-handling` | Reply types, response rules, objection handling, suppression | — |
 | `tracker-sync` | Notion workbook IDs, the status machine, bulk writes, the end-of-day reconcile | — |
-| `weekly-review` | Readout counted from Email + LinkedIn into the Experiment database: positives/trials/paid per campaign and pooled per V; keep / extend / kill; recalibrate tiers; plan capacity | uses `readout-and-sample-size.md` |
+| `weekly-review` | Counts demos booked/held, positives, opens and clicks per test and per V into the Experiment database; keep / extend / kill; recalibrate tiers; plan inbox and demo capacity | uses `ab-test.md` |
 
 ## How segmentation works (the short version)
 
@@ -35,7 +35,7 @@ source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach
 |---|---|---|---|
 | **T1 Manual** | 60+ | **Asked peers which tool or stack to use** (always T1), wrote about the pain, or recently complained about a competitor, and fits | Claude writes a brief and a full draft; you edit and send it yourself + LinkedIn. About 10–20% of a batch, 15 a day at most. |
 | **T2 Assisted** | 30–59 | Has a usable signal (engaged with a competitor, hiring trigger, new in role) | Claude writes a personalized email per person + a LinkedIn connect. You take a final look and approve the launch. |
-| **T3 Automated** | under 30 | Fits by title and company, with a weak or no signal | Templated campaign with four test slots (V1–V4), spintax, automated QA, capped per inbox. You take a final look and approve the launch. |
+| **T3 Automated** | under 30 | Fits by title and company, with a weak or no signal | Templated A/B test with four versions (V1–V4), spintax, automated QA, capped per inbox. You take a final look and approve the launch. |
 | — | very low / DQ | Students, job seekers, competitor employees, EU/UK (on hold) | Not contacted |
 
 ## Install

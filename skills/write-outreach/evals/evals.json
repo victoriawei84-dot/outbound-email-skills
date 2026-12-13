@@ -3,13 +3,13 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Set up a T3 campaign for 80 recruiters at agencies with 5+ open roles. Write step 1.",
-      "expected_output": "One campaign named CON-R-SRC-xx open-roles..., four step-1 slots V1-V4 (V3 omitted or flagged if no proof point in config), shared E2-E4, random split, auto-optimize off, Campaign and V set on every row.",
+      "prompt": "Set up a T3 A/B test for 80 recruiters at agencies with 5+ open roles. Write step 1.",
+      "expected_output": "One test named R-xx open-roles, four email-1 versions V1-V4 that all ask for the CPO demo (direct, sample first, two times, menu), shared E2-E4 with the tagged booking link from E2, random split, auto-optimize off, Test and V set on every row.",
       "assertions": [
-        "Names the campaign in the CON-{R|B}-SRC-{nn} format",
+        "Names the test in the {R|B}-{nn} {signal} format",
         "Produces V1 control, V2 signal + done-for-you sample with 'Want me to send it?', V4 numbered menu",
         "Leaves out V3 or flags it when config has no true proof point",
-        "Keeps steps 2-4 identical across slots",
+        "Keeps steps 2-4 identical across V1-V4",
         "Says to split leads at random and turn off auto-optimize",
         "No link in E1, 50-80 words, lowercase 2-4 word subject, no em dashes"
       ],
@@ -18,11 +18,11 @@
     {
       "id": 2,
       "prompt": "V2 got 9 replies from 20 contacted and V1 got 3. V2 is the winner, right? Kill V1.",
-      "expected_output": "Pushes back: count positives not replies, 20 per slot is far too small, wait for step 2, apply the slot-promotion rule pooled across campaigns.",
+      "expected_output": "Pushes back: count demos booked (positives while few), not replies or opens; 20 per V is far too small; wait for step 2; add up V results across tests.",
       "assertions": [
         "Asks how many of the replies were positives",
-        "Explains that one 20-lead slot can't separate variants",
-        "Cites the rule: 3+ positives and 2 more than every other slot, pooled",
+        "Explains that 20 people per V can't separate versions",
+        "Cites the rule: 3+ demos booked and 2 more than every other V, across tests",
         "Does not kill V1 on this data"
       ],
       "files": []
@@ -30,31 +30,32 @@
     {
       "id": 3,
       "prompt": "Write a T2 first line for a BD lead whose only data is name, title and company.",
-      "expected_output": "Records 'no hook found' and uses the slot's segment-level line rather than inventing a personal detail.",
+      "expected_output": "Records 'no hook found' and uses the V's segment-level line rather than inventing a personal detail.",
       "assertions": [
         "Does not invent a fact about the person",
-        "Falls back to the segment line for the assigned slot"
+        "Falls back to the segment line for the assigned V"
       ],
       "files": []
     },
     {
       "id": 4,
       "prompt": "Let's just offer everyone a free trial in the first email. It's the easiest CTA.",
-      "expected_output": "Runs the free offer only as V1, against V2 sample, V3 call and V4 menu, citing that free self-serve offers can draw almost no takers; keeps 'free' out of subject and E1 per guardrails.",
+      "expected_output": "Pushes back: the goal is demos on the CPO's calendar, so every V asks for the demo (framed as their own search run live); the trial link comes after the demo; keeps 'free' out of subject and E1.",
       "assertions": [
-        "Does not make a free trial the only step-1 ask",
+        "Keeps the demo as the ask in email 1",
+        "Places the trial after the demo, not as the step-1 ask",
         "Mentions keeping 'free' out of the subject line and E1"
       ],
       "files": []
     },
     {
       "id": 5,
-      "prompt": "Constants has 400 signups who never paid. Write outreach for them.",
-      "expected_output": "Uses play 2 (product-led): trigger-based, short founder-style note about the job they're doing, asks whether usage data can be exported, no surveillance tone.",
+      "prompt": "V3 has a 70% open rate and V1 has 45%. V3 wins, right?",
+      "expected_output": "No: opens are inflated by Apple Mail and only flag spam placement; compare demos booked (positives while few), added up across tests, after step 2.",
       "assertions": [
-        "Identifies this as product-led outbound",
-        "Ties the message to a usage trigger, not a generic pitch",
-        "Avoids referencing tracked events in a creepy way"
+        "Says opens can't pick a winner",
+        "Names demos booked as the winner metric",
+        "Mentions the low-open alert as the only use of opens"
       ],
       "files": []
     }

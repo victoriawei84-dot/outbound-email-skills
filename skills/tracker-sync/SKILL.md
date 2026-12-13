@@ -16,7 +16,7 @@ Notion holds exactly four databases on the **Outbound** page. Everything else (t
 | Email | `collection://43543742-d074-813e-87f6-000b0712304c` | prospect (email sequence) |
 | LinkedIn | `collection://43543742-d074-81fb-b073-000b02595cb9` | prospect on LinkedIn (T1/T2), linked to its Email row |
 | Weekly review | `collection://43543742-d074-81b3-984b-000b4b211c58` | week |
-| Experiment | `collection://43543742-d074-8126-b45b-000b7675b907` | campaign × V |
+| Experiment | `collection://43543742-d074-8126-b45b-000b7675b907` | A/B test × V |
 
 If these IDs stop resolving (the workbook was duplicated or moved), search Notion for the "Outbound" page and update this table.
 
@@ -25,20 +25,21 @@ Always fetch a data source's schema before writing, and use the exact property n
 ## Email: status machine
 
 ```
-Sourced → Qualified → Enriched → Draft ready → Approved → Queued → In sequence → Replied → Trial / demo → Paid
+Sourced → Qualified → Enriched → Draft ready → Approved → Queued → In sequence → Replied → Demo booked → Demo held → Paid
+                                                                                    ↘ No-show (rebook once, then stop)
                                                                   ↘ Finished no reply (recycle after 90 days)
 Any state → Disqualified | Do not contact | Bounced | Unsubscribed
 ```
 
 | Transition | Who | Required fields at that point |
 |---|---|---|
-| → Qualified | segment-and-prioritize | Persona, Tier, Fit score, Source, Signal, Angle, Campaign, V, Location, Country, Timezone; score reasons in Notes |
+| → Qualified | segment-and-prioritize | Persona, Tier, Fit score, Source, Signal, Angle, Test, V, Location, Country, Timezone; score reasons in Notes |
 | → Enriched | dedupe-enrich | Email + Email status, or LinkedIn URL |
 | → Draft ready | write-outreach | Draft (T2) or brief (T1) in the page body |
 | → Approved | **human only**: per row for T1 (after sending), per batch for T2 and T3 (the launch approval) | — |
 | → Queued / In sequence | sending sync | Sending inbox, Sequence step, Last touch, Next touch |
 | → Replied | reply-handling | Reply type, Last touch, one-line note |
-| → Trial / demo / Paid | human or product data | Notes with plan and date |
+| → Demo booked / Demo held / No-show / Paid | reply-handling, human | Demo date in Next touch; outcome and next step in Notes |
 | → Unsubscribed / Bounced / Do not contact | reply-handling, sending sync | Also add to the do-not-contact list the same day |
 
 Rules:
@@ -50,13 +51,13 @@ Rules:
 ## LinkedIn: stage machine
 
 ```
-To connect → Commented on post / Invite sent → Connected → DM1 sent → DM2 sent → Replied → Trial / demo / Paid
+To connect → Commented on post / Invite sent → Connected → DM1 sent → DM2 sent → Replied → Demo booked → Demo held → Paid
 Any state → Not accepted | Withdrawn | No reply | Do not contact
 ```
 
-- Create a LinkedIn row only for T1/T2 people you'll actually touch on LinkedIn, and link it to the Email row (`Email row` relation). Copy Persona, Tier, Campaign, Angle, Signal.
+- Create a LinkedIn row only for T1/T2 people you'll actually touch on LinkedIn, and link it to the Email row (`Email row` relation). Copy Persona, Tier, Test, Angle, Signal.
 - Set `Invite sent`, `Connected on`, `Last touch` and `Next touch` as stages move. A reply on either channel sets `Reply type` on both rows.
-- Withdraw invites still pending after 21 days (`Withdrawn`). `Do not contact` on either row applies to both.
+- Withdraw invites still pending after 10 days (`Withdrawn`). `Do not contact` on either row applies to both.
 
 ## Writing in bulk
 - Create rows in batches of up to 100 per call. Leave `Owner` blank unless it's known.
@@ -65,7 +66,7 @@ Any state → Not accepted | Withdrawn | No reply | Do not contact
 
 ## End-of-day reconcile (daily)
 1. Pull today's sends, replies, bounces and unsubscribes from the sending tool (export or API).
-2. For each event, find the Email row (email, then LinkedIn URL) and apply the transition above. Advance `Sequence step`, and set `Next touch` from the sequence schedule.
+2. For each event, find the Email row (email, then LinkedIn URL) and apply the transition above. Advance `Sequence step`, set `Next touch` from the sequence schedule, and tick `Opened` / `Clicked` from the tool's tracking. New bookings from the CPO's booking tool set `Demo booked` (match by email).
 3. Check bounce and complaint rates per inbox from the sending tool and update `inboxes.csv`. Apply the pause rules from `sending-guardrails`.
 4. Experiment rows are written by `weekly-review`, not daily.
 5. Report: sends by tier, new replies by type, statuses changed, any inbox paused, and any row that couldn't be matched (list them; don't guess).

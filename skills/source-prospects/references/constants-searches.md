@@ -1,6 +1,6 @@
 # Constants searches (people search prompts per source)
 
-Write them the way you'd brief a sourcer: persona + company filters + trigger. Adjust titles and sizes from `config/outbound.config.yaml`. Save each search that works in the campaign's Experiment row (`Source query`), and on each row in `constants_search`.
+Write them the way you'd brief a sourcer: persona + company filters + trigger. Adjust titles and sizes from `config/outbound.config.yaml`. Save each search that works in the test's Experiment row (`Source query`), and on each row in `constants_search`.
 
 ## B - Lookalike: Constants finds them
 

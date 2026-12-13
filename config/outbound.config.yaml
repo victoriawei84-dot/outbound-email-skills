@@ -6,13 +6,29 @@ product:
   name: Constants
   site: constants.io
   one_liner: "Describe who you need in plain English and get matching people with contact info in about a minute."
-  offer_cta: TODO            # e.g. "free trial, 50 credits" or "self-serve plan from $X/mo"
-  trial_link: TODO           # sent only after a reply, never in email 1
+  trial_link: TODO           # only after a demo, never in cold emails
   proof_points:              # only claims we can stand behind; skills quote nothing else
     - TODO                   # e.g. "recruiters at X cut sourcing time from 6h to 1h per role"
   differentiators:
     vs_recruiting_tools: TODO   # why switch from LinkedIn Recruiter / hireEZ / SeekOut / Juicebox
     vs_sales_data_tools: TODO   # why switch from Apollo / ZoomInfo / Lusha
+
+goal: demos_booked             # the winner metric in every A/B test
+
+demo:
+  host_title: CPO
+  host_name: TODO              # the CPO's first name, as it should appear in emails
+  booking_link: TODO           # Calendly / Cal.com link on the CPO's calendar; E2 onward and replies only
+  length_min: 20
+  what_they_see: "a live Constants search for one of their real open roles (recruiters) or target lists (BD)"
+  weekly_capacity: TODO        # demo slots the CPO can hold per week; outbound volume is planned against it
+
+tracking:
+  opens: true                  # diagnostic only: Apple Mail etc. inflate opens; never pick a winner by opens
+  clicks: true                 # only the booking link (E2 onward)
+  custom_tracking_domain: TODO # e.g. track.tryconstants.com, CNAME set in the sending tool
+  low_open_alert_pct: 20       # a test under this open rate is probably in spam: pause and check
+  utm_on_booking_link: true    # ?utm_campaign={test}&utm_content={V}
 
 personas:
   Recruiter:
@@ -36,7 +52,7 @@ sender:
   name: TODO                   # real person; CAN-SPAM requires truthful sender identity
   title: TODO
   physical_address: TODO       # required in every email footer
-  # Opt-out without asking for a reply (a "reply 'no'" line inflates reply rates; see experiment-design.md)
+  # Opt-out without asking for a reply (a "reply 'no'" line inflates reply rates; see ab-test.md)
   opt_out_line: "Not a fit? No worries, I won't keep emailing."
   # Unsubscribe link/footer is still added by the sending tool (CAN-SPAM)
 
@@ -55,19 +71,18 @@ limits:
   bounce_pause_pct: 3
   complaint_pause_pct: 0.1
 
-experiments:
+ab_test:
   baseline_positive_rate: 0.004   # positives per contacted; replace with ours after ~300 contacted
-  cohort_size: 80                 # leads per campaign cohort (20 per slot)
-  slots: [V1, V2, V3, V4]         # V3 only when product.proof_points has a true entry
+  size: 80                        # people per test (20 per V)
+  versions: [V1, V2, V3, V4]      # V1 direct · V2 sample first · V3 two times · V4 menu
   auto_optimize: false
   first_read_business_days: 10
   final_read_weeks: 4
   deadline_weeks: 6
-  keep_min_positives: 2
-  promote_slot_min_positives: 3
-  promote_slot_margin: 2
+  keep_if: "1+ demo booked or 2+ positives"
+  default_v_if: "3+ demos booked and 2 more than every other V, across tests"
   stop_loss: {bounce_pct: 2, complaints: 1, warmup_score_min: 90}
 
 notion:
-  people_data_source: "collection://43543742-d074-813e-87f6-000b0712304c"
-  # other workbook databases are listed in skills/tracker-sync/SKILL.md once created
+  email_data_source: "collection://43543742-d074-813e-87f6-000b0712304c"
+  # LinkedIn, Weekly review and Experiment IDs are in skills/tracker-sync/SKILL.md

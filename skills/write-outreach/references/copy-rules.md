@@ -26,16 +26,19 @@ These rules came from reading 10+ published cold-email skill sets (see the READM
 - A peer talking to a peer. No fake enthusiasm, no flattery, no "loved your post!".
 - Personalize only on signals that relate to the problem. Never on schools, hobbies, sports teams or location small talk.
 
-## CTAs (pick one per email)
+## CTAs (pick one per email; every one leads to the demo)
 | Type | Example | When to use |
 |---|---|---|
-| Interest | "Worth a look?" / "Open to trying it on your next search?" | Default for T3 |
-| Conditional give | "If I sent you the 10 people it found for your {{open_role}} role, would that be useful?" | Show-the-work angles; we must be able to deliver within 24 hours |
-| Numbered menu | "Easiest to reply with a number: 1. send the list 2. send a login 3. not for us" | E3 or A/B tests; cheap for them to reply |
-| Routing | "Is this you, or someone else on the team?" | BD lookalikes where ownership is unclear; E3/E4 |
-| Proof + call | "Happy to show it on one live role in 15 minutes. Thursday work?" | One variant slot only. If no step ever asks for a call, few calls will happen. |
+| Direct demo | "Worth 20 minutes with our CPO to see it run on your {{open_role}} search?" | V1; T3 default |
+| Sample first | "I ran your {{open_role}} search, {{n}} people came back. Want me to send it?" | V2; we must deliver within 24 hours, with the demo invite |
+| Two times | "{{time_1}} or {{time_2}}, 20 minutes?" | V3; real open slots on the CPO's calendar only |
+| Numbered menu | "Reply with a number: 1. 20-min demo 2. send the list first 3. not for us" | V4 |
+| Routing | "Is this you, or someone else on the team?" | BD lookalikes where ownership is unclear; E3 |
+| Booking link | "Grab any time here: {{booking_link}}" | E2 and E3, and every reply to a positive. Never E1. |
 
-**Never in E1:** a calendar link, any link at all, an attachment, or a request for a specific time slot.
+Always frame the demo as **their** search run live, not a product tour. "A demo of Constants" is the weakest version of this ask.
+
+**Never in E1:** the booking link, any link at all, or an attachment.
 
 ## Subject lines
 - 2–4 words, all lowercase, written like an internal email. A colleague could plausibly have sent it.

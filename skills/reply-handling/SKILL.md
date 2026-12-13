@@ -1,18 +1,18 @@
 ---
 name: reply-handling
-description: Classify every reply to outbound email or LinkedIn, draft the right response, and update the prospect's status and the do-not-contact list. Use when replies come in, when someone pastes a prospect's reply, or during the daily inbox sweep.
+description: Classify every reply to outbound email or LinkedIn, turn positives into demos booked on the CPO's calendar, handle no-shows, and update the prospect's status and the do-not-contact list. Use when replies come in, when someone pastes a prospect's reply, or during the daily inbox sweep.
 ---
 
 # Reply handling
 
-A reply is the only outcome that matters before payment. Positive replies get an answer fast and in a human voice. Negative ones get a clean, polite exit.
+The goal of every positive reply is **a demo on our CPO's calendar**. Positive replies get an answer fast, in a human voice, with a way to book. Negative ones get a clean, polite exit.
 
 ## Classify
 
 | Reply type | What it looks like | Response | Tracker update |
 |---|---|---|---|
-| **Positive** | "Sure, send it", "how much?", "let's try", asks for access | **A person replies within 30 minutes during work hours.** Send the trial link or the list you promised, and offer 2 specific times as a fallback. | Status `Replied` → `Trial / demo` once they sign up or book; Reply type `Positive` |
-| **Question** | "How is this different from X?", "where's the data from?" | Answer in 2–3 sentences using only facts from config, then make one soft ask | `Replied`, `Question` |
+| **Positive** | "Sure", "send it", "1", "how does it work?", asks for access | **A person replies within 30 minutes during work hours.** Offer 2 specific times from the CPO's calendar **and** the booking link. If they asked for the list (V2), send it the same day with the same demo invite. | `Replied`, Reply type `Positive` → `Demo booked` when it's on the calendar |
+| **Question** | "How is this different from X?", "where's the data from?" | Answer in 2–3 sentences using only facts from config, then offer the demo: "easiest to see on your own search, 20 min?" + 2 times | `Replied`, `Question` |
 | **Not now** | "Maybe next quarter", "no budget" | Thank them, set a date to check back, and don't pitch again | `Finished no reply`, Next touch +90 days, `Not now` |
 | **Negative** | "Not interested", "we use X and like it" | One polite line, no argument, no counter-pitch | `Disqualified`, `Negative` |
 | **Wrong person** | "Talk to Y", "I don't handle this" | Thank them and ask for the right person; add that person as a new row, sourced from the referral | `Disqualified` (+ new row with Notes "referred by …") |
@@ -32,8 +32,14 @@ A reply is the only outcome that matters before payment. Positive replies get an
   - *"Data accuracy?"* → explain where the data comes from and that emails are verified; offer to run their hardest search.
   - *"Too busy"* → offer to do the first search for them and send the results.
 
+## From yes to a held demo
+1. **Book:** two specific times + the booking link (tagged with the row's test and V). Once booked, set Status `Demo booked` and the demo date in `Next touch`.
+2. **Prep (day before):** run their actual search (open role or ICP) in Constants and put the result count and top 5 in the calendar invite notes, so the CPO opens with *their* results.
+3. **Reminder:** one short email the morning of the demo, with the time and what they'll see.
+4. **After:** held → Status `Demo held`, with next step in Notes (trial, proposal, paid). No-show → Status `No-show`, a same-day "want to grab another time?" with the link, one more try 3 days later, then stop.
+
 ## After handling
 
 - Update the tracker row (`tracker-sync`): Status, Reply type, Last touch, Next touch, and a one-line note.
 - Remove the person from every other active sequence, whatever the reply was.
-- Log the angle and variant that earned a positive reply. `weekly-review` uses it.
+- Credit the demo to the row's Test and V (the email that earned it), even if they replied to step 3. `weekly-review` counts it.
