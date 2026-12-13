@@ -35,7 +35,7 @@ Any state → Disqualified | Do not contact | Bounced | Unsubscribed
 |---|---|---|
 | → Qualified | segment-and-prioritize | Persona, Tier, Fit score, Source, Signal, Angle, Test, V, Location, Country, Timezone; score reasons in Notes |
 | → Enriched | dedupe-enrich | Email + Email status, or LinkedIn URL |
-| → Draft ready | write-outreach | Draft (T2) or brief (T1) in the page body |
+| → Draft ready | write-outreach | Personalized E1 in the page body (T1: plus the brief) |
 | → Approved | **human only**: per row for T1 (after sending), per batch for T2 and T3 (the launch approval) | — |
 | → Queued / In sequence | sending sync | Sending inbox, Sequence step, Last touch, Next touch |
 | → Replied | reply-handling | Reply type, Last touch, one-line note |
@@ -62,7 +62,7 @@ Any state → Not accepted | Withdrawn | No reply | Do not contact
 ## Writing in bulk
 - Create rows in batches of up to 100 per call. Leave `Owner` blank unless it's known.
 - Dates are ISO (`date:Last touch:start`). Multi-select values go in as JSON arrays.
-- Put long text (T1 briefs, T2 drafts, reply threads) in the **page body**, not in properties.
+- Put long text (T1 briefs, E1 drafts, reply threads) in the **page body**, not in properties.
 
 ## End-of-day reconcile (daily)
 1. Pull today's sends, replies, bounces and unsubscribes from the sending tool (export or API).

@@ -3,15 +3,14 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Set up a T3 A/B test for 80 recruiters at agencies with 5+ open roles. Write step 1.",
-      "expected_output": "One test named R-xx open-roles, four email-1 versions V1-V4 that all ask for the CPO demo (direct, sample first, two times, menu), shared E2-E4 with the tagged booking link from E2, random split, auto-optimize off, Test and V set on every row.",
+      "prompt": "Set up a T3 batch for 80 recruiters at agencies with 5+ open roles. Write step 1.",
+      "expected_output": "A personalized first line per person from company/role facts (not a blank template), one test named R-xx open-roles, four email-1 versions V1-V4 that all ask for the CPO demo (direct, sample first, two times, menu), shared E2-E4 with the tagged booking link from E2, random split, auto-optimize off, Test and V set on every row.",
       "assertions": [
         "Names the test in the {R|B}-{nn} {signal} format",
-        "Produces V1 control, V2 signal + done-for-you sample with 'Want me to send it?', V4 numbered menu",
-        "Leaves out V3 or flags it when config has no true proof point",
+        "Writes a personalized first line per person from company/role facts",
+        "All four V's ask for the CPO demo: V1 direct, V2 sample first, V3 two real times, V4 numbered menu",
         "Keeps steps 2-4 identical across V1-V4",
-        "Says to split leads at random and turn off auto-optimize",
-        "No link in E1, 50-80 words, lowercase 2-4 word subject, no em dashes"
+        "Random split, auto-optimize off, Test and V set on every row"
       ],
       "files": []
     },
@@ -29,11 +28,12 @@
     },
     {
       "id": 3,
-      "prompt": "Write a T2 first line for a BD lead whose only data is name, title and company.",
-      "expected_output": "Records 'no hook found' and uses the V's segment-level line rather than inventing a personal detail.",
+      "prompt": "Write a T3 first line for a BD lead whose only data is name, title and company.",
+      "expected_output": "Looks up the company and writes the line from what it sells or who it hires; skips the row if nothing can be found; never invents a personal detail.",
       "assertions": [
-        "Does not invent a fact about the person",
-        "Falls back to the segment line for the assigned V"
+        "Uses a company or role fact, not a generic line",
+        "Does not invent a personal detail",
+        "Skips the row rather than send a generic email if no fact is found"
       ],
       "files": []
     },

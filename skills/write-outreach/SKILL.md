@@ -1,6 +1,6 @@
 ---
 name: write-outreach
-description: When the user wants to write cold emails or LinkedIn messages that book demos with the Constants CPO, build an A/B test's four email-1 versions (V1–V4) and follow-ups, see which version books more demos, write first lines from a signal, or prepare the Tier 1 manual queue. Also use for "write a cold email", "new angle", "which angle is winning", "rewrite this template" or "set up an A/B test". Rows arrive tiered from segment-and-prioritize; anything sent must pass sending-guardrails; results are read in weekly-review.
+description: When the user wants to write cold emails or LinkedIn messages that book demos with the Constants CPO, build an A/B test's four email-1 versions (V1–V4) and follow-ups, see which version books more demos, write personalized first lines from a signal or company facts, or prepare the Tier 1 queue for the user to review. Also use for "write a cold email", "new angle", "which angle is winning", "make this sound more human" or "set up an A/B test". Rows arrive tiered from segment-and-prioritize; anything sent must pass sending-guardrails; results are read in weekly-review.
 ---
 
 # Write outreach
@@ -35,7 +35,7 @@ What the demo is (say it this way): **20 minutes where our CPO runs a live Const
 The booking link never goes in email 1. It goes in E2 onward and in every reply to a positive.
 
 ## Tier 1: Claude drafts, you edit and send
-T1 people showed real buying intent, so they get a message that reads as personally written. Claude does the research and the first draft; you make it yours. For each T1 row in the Notion **T1 manual queue** view, put a brief **and a full draft** in the row's page body:
+T1 people showed real buying intent, so they get a message that reads as personally written. Claude does the research and the first draft; you make it yours. For each T1 row in the Notion **T1 review queue** view, put a brief **and a full draft** in the row's page body:
 1. **Signal:** what they said or did, a link, and the date. Quote it exactly, at most 2 sentences.
 2. **Read:** in one line, what problem that signal points to, and how sure we are.
 3. **The give:** what we can hand them that costs them nothing to accept. Default: run their open role or ICP through Constants and note the real result count. If the search can't be run, say so.
@@ -48,24 +48,19 @@ Then set Status to `Draft ready`. You edit the draft (add something only you'd k
 
 **When they asked for a tool or stack recommendation** (angle R0/B0): answer the question first. Name 2–3 honest options for their situation, Constants among them, and say what each is good at. Reply in the thread or comment if the question was public, then follow up by DM or email offering a 20-minute session where our CPO runs their search live, so they can compare for real. Pitching hard at someone who asked for advice reads as spam; being the most useful answer wins.
 
-## Tier 2: Claude writes each email, you approve the batch launch
-1. **Facts first:** write down the fact and its source. If none is specific and recent, write "no hook found" and use the version's segment line.
-2. Write **one first line** (under 25 words, about them, tied to the problem) and join it to the body of the row's version (V1–V4) from `references/angles.md`.
-3. Fill every variable; use fallbacks. If no fallback reads naturally, mark the row `Needs data` and skip it.
-4. Score with the QA checklist in `copy-rules.md`. **Under 85 → rewrite once; still under 85 → drop the row from this batch** and note why.
-5. Put the E1 in the row's page body and set Status to `Draft ready`.
-6. **Launch review:** give the human one summary for the batch: test name, row count, V split, 5 sample emails picked at random, and every row flagged `no hook found` or rewritten. They take a final look (any row in the **Ready to approve** view) and approve the launch once. Then all rows move to `Approved` and go into the test with the first line as a custom variable.
+## Tier 2 and Tier 3: Claude personalizes every email, you approve the batch launch
+Every email, in every tier, reads like a person wrote it to this one person. The difference between T2 and T3 is only **what we personalize from**, not whether we do:
+- **T2** (has a signal): the first line comes from **their signal**: the open role, the post they engaged with, the new job.
+- **T3** (fits, no signal): the first line comes from **their company and role**: what the company sells and who it sells to, the roles it's hiring for, their team or title. Every company has this on its website or job page, so T3 is never a blank template.
 
-Write in groups of 20 that share a V, then read them together. Identical structures across the batch are a tell.
-
-## Tier 3: templated, one A/B test, four versions
-No per-person writing. Claude builds the test and runs the automated checks below; you take a final look at the launch summary and approve the launch, the same as T2.
-1. Make the test per `references/ab-test.md`: one source × one persona, ~80 people, named `{R|B}-{nn} {signal}`.
-2. Write **V1–V4 for this test's signal** from the matching angle in `references/angles.md`.
-3. **Steps 2–4 are shared** by all versions. Spintax goes on greeting, transitions and sign-off only. Tag the booking link with test + V.
-4. Split people at random; **turn off auto-optimize**; open + click tracking on.
-5. Automated check before launch: render 20 real rows and check every variable, spin and name capitalization; anything scoring under 85 on QA, or any row with a missing variable, is fixed or dropped automatically.
-6. Make sure every Email row has its Test and V set; results are counted from those.
+Steps, per test (`references/ab-test.md`: one source × one persona, ~80 people, named `{R|B}-{nn} {signal}`, V1–V4 split at random):
+1. **Facts first:** for each person, write down the fact and its source (T2: the signal; T3: the company or role fact). Never invent one.
+2. **Write the first line** (under 25 words, about them, tied to the problem) and join it to the body of the row's V (V1–V4) from `references/angles.md`. Adjust the body's wording to fit the person where it helps; keep the V's **ask** exactly as written, so the test stays fair.
+3. **Make it sound human:** run a humanize pass (`humanize-writing` or `humanizer`) on every email, then re-check that no claim was added. Read the batch in groups of 20 that share a V: identical sentence shapes across the batch are a tell, so vary them.
+4. Fill every variable; use fallbacks. If not even a company-level fact can be found, mark the row `Needs data` and skip it rather than send a generic email.
+5. Score with the QA checklist in `copy-rules.md`. **Under 85 → rewrite once; still under 85 → drop the row from this batch** and note why.
+6. Put the E1 in the row's page body and set Status to `Draft ready`. Steps 2–4 are shared by all V's in the test; tag the booking link with test + V.
+7. **Launch review:** give the human one summary per batch: test name, tier, row count, V split, 10 sample emails picked at random (5 T2 + 5 T3 if both are in the batch), and every row rewritten or skipped. They take a final look (any row in the **Ready to approve** view) and approve the launch once. Then all rows move to `Approved` and load into the sending tool with the personalized E1 per person. Random split, **auto-optimize off**, open + click tracking on.
 
 ## Reading results
 - Compare V1–V4 **added up across all tests**. One 80-person test is too small to pick a version.

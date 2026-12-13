@@ -58,7 +58,7 @@ Record each pause in the inbox's row in Notion, with the date and reason.
 - Plain text. No images, no attachments, no HTML templates.
 - **No links in email 1**, including the website. The CPO's booking link goes in E2 onward and in replies, one link per email at most.
 - **Open tracking off** (the tracking pixel hurts placement). Track replies, not opens.
-- **No identical bodies at scale:** each angle has 2–3 variants, spintax on the greeting, connector and sign-off, and AI first lines for T2. No single variant goes above ~200 sends a day across all inboxes.
+- **No identical bodies at scale:** each angle has 2–3 variants, spintax on the greeting, connector and sign-off, and a personalized first line on every email. No single variant goes above ~200 sends a day across all inboxes.
 - **Never write "free" in a subject or in E1.** Subjects contain no `$`, `%` or `!`, and no spam-tier words.
 - **Avoid spam triggers:** money and urgency words ("free!!!", "guarantee", "act now", "limited time", "$$$"), ALL CAPS, more than one "!", and URL shorteners. Run every new template through a spam-word check before launch.
 - Merge fields must be clean: no `{{first_name}}` left unfilled, no "Hi JOHN", no "Hi ," with a blank name. A row with a missing variable gets skipped, never sent with a blank.

@@ -37,9 +37,9 @@
   <rect x="40" y="190" width="220" height="56" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
   <text class="t" x="150" y="223" text-anchor="middle" style="fill:#a12a1f">T1 · 60+</text>
   <rect class="n" x="290" y="190" width="300" height="56" rx="8"/>
-  <text class="t" x="440" y="223" text-anchor="middle">4 · Personal demo ask</text>
+  <text class="t" x="440" y="223" text-anchor="middle">4 · Personalized draft</text>
   <rect x="620" y="190" width="240" height="56" rx="8" fill="#fff" stroke="#c0392b" stroke-width="1.8"/>
-  <text class="t" x="740" y="223" text-anchor="middle" style="fill:#a12a1f">You edit + send</text>
+  <text class="t" x="740" y="223" text-anchor="middle" style="fill:#a12a1f">You review each</text>
   <rect class="n" x="890" y="190" width="270" height="56" rx="8"/>
   <text class="t" x="1025" y="223" text-anchor="middle">5 · Send</text>
 
@@ -49,7 +49,7 @@
   <rect class="n" x="290" y="280" width="300" height="56" rx="8"/>
   <text class="t" x="440" y="313" text-anchor="middle">4 · Personalized V1–V4</text>
   <rect class="y" x="620" y="280" width="240" height="56" rx="8" stroke="#c77c0e"/>
-  <text class="t" x="740" y="313" text-anchor="middle" style="fill:#8a5300">You approve launch</text>
+  <text class="t" x="740" y="313" text-anchor="middle" style="fill:#8a5300">You approve batch</text>
   <rect class="n" x="890" y="280" width="270" height="56" rx="8"/>
   <text class="t" x="1025" y="313" text-anchor="middle">5 · Send</text>
 
@@ -57,9 +57,9 @@
   <rect x="40" y="370" width="220" height="56" rx="8" fill="#eaf2fc" stroke="#2e6db4" stroke-width="1.5"/>
   <text class="t" x="150" y="403" text-anchor="middle" style="fill:#1d4f8a">T3 · under 30</text>
   <rect class="n" x="290" y="370" width="300" height="56" rx="8"/>
-  <text class="t" x="440" y="403" text-anchor="middle">4 · Templated V1–V4</text>
+  <text class="t" x="440" y="403" text-anchor="middle">4 · Personalized V1–V4</text>
   <rect class="y" x="620" y="370" width="240" height="56" rx="8" stroke="#2e6db4"/>
-  <text class="t" x="740" y="403" text-anchor="middle" style="fill:#1d4f8a">You approve launch</text>
+  <text class="t" x="740" y="403" text-anchor="middle" style="fill:#1d4f8a">You approve batch</text>
   <rect class="n" x="890" y="370" width="270" height="56" rx="8"/>
   <text class="t" x="1025" y="403" text-anchor="middle">5 · Send</text>
 

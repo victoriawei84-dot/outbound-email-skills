@@ -140,20 +140,20 @@ def score(row, today, size_min, size_max):
     elif (row.get("country") or "").strip().lower() in HOLD_COUNTRIES:
         hold = "hold: EU/UK, needs GDPR decision"
 
-    tier = "T1 Manual" if total >= T1_MIN else "T2 Assisted" if total >= T2_MIN else "T3 Automated"
+    tier = "T1 Intent" if total >= T1_MIN else "T2 Signal" if total >= T2_MIN else "T3 Fit"
 
     if hold:
         route = "none"
     elif es in ("invalid", "unknown", "none", ""):
-        route = "LinkedIn only" if tier != "T3 Automated" else "park (no email)"
+        route = "LinkedIn only" if tier != "T3 Fit" else "park (no email)"
     elif es == "catch-all":
-        route = {"T1 Manual": "manual email + LinkedIn (catch-all: watch bounce)",
-                 "T2 Assisted": "assisted sequence, catch-all batch",
-                 "T3 Automated": "catch-all batch (small, separate inbox)"}[tier]
+        route = {"T1 Intent": "manual email + LinkedIn (catch-all: watch bounce)",
+                 "T2 Signal": "personalized sequence, catch-all batch",
+                 "T3 Fit": "catch-all batch (small, separate inbox)"}[tier]
     else:
-        route = {"T1 Manual": "manual email + LinkedIn",
-                 "T2 Assisted": "AI first line + 4-step sequence + LinkedIn connect",
-                 "T3 Automated": "mass sequence (angle rotation + spintax)"}[tier]
+        route = {"T1 Intent": "manual email + LinkedIn",
+                 "T2 Signal": "personalized sequence (signal line) + LinkedIn connect",
+                 "T3 Fit": "personalized sequence (company/role line)"}[tier]
 
     row.update(fit_score=total, intent_points=intent, fit_points=fit, tier=tier,
                route=route, score_reasons="; ".join(reasons), hold_reason=hold)

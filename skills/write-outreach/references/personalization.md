@@ -5,17 +5,20 @@ Personalization only works when it connects to the problem we solve. A personal 
 | Level | What it is | Where we use it |
 |---|---|---|
 | 1. Merge tags | Name, company, title | Every email. Table stakes, not a differentiator. |
-| 2. Segment | The whole email written for one persona × source (its problem, proof and ask) | **T3**: each test's V1–V4 are written for that test's signal |
-| 3. Role | Problems specific to the role and seniority (agency owner vs in-house sourcer; new BDR vs head of partnerships) | T3 variants per title band, when a test mixes seniority |
-| 4. Individual | A specific, timely observation about this person, tied to the problem | **T1** (human-written) and the **T2** AI first line |
+| 2. Segment | The body written for one persona × source (its problem, proof and ask) | Every test: V1–V4 bodies are written for that test's signal |
+| 3. Company + role | What their company sells or hires for, and the problems of their role and seniority | **T3** first line (and the T2 fallback) |
+| 4. Individual | A specific, timely observation about this person, tied to the problem | **T1** (you review each) and the **T2** first line |
 
-## Rules for AI-written first lines (T2)
+**Every tier gets at least level 3.** No email goes out with only merge tags.
+
+## Rules for AI-written first lines (all tiers)
 1. **Facts first, angle second,** as two separate steps. Write down the fact with its source (post URL, job post, review page) before writing the line.
-2. **Allow "no hook found".** If the research turns up nothing specific and recent (last 90 days), use the test's segment-level V1/V2 line. Never manufacture one.
+2. **No personal hook? Step down, don't invent.** If there's no specific, recent (last 90 days) personal signal, write the line from their company and role (what they sell, who they hire). If even that can't be found, skip the row. Never manufacture a detail.
 3. **The "so what?" test:** read the line as the prospect would. If the answer to "why would I care?" is nothing, rewrite it.
 4. **The deletion test:** if the email still makes sense without the line, the line isn't doing its job.
 5. **Never:** quote a competitor review back to the reviewer, mention someone's job search, or bring up personal life, schools or hobbies. Nothing that reads as surveillance ("saw you visited…").
-6. A human reviews every T1 and every T2 draft before it sends. For T3, review a random sample of 20 rendered emails per test.
+6. You review every T1 email yourself. For T2 and T3 you approve the batch launch after reading the summary and 10 random samples.
+7. **Sound human:** a humanize pass on every email, varied sentence shapes across a batch, hedged wording ("guessing", "looks like"), no flattery.
 
 ## Signal → line patterns (Constants)
 | Signal | Pattern | Example |
@@ -27,3 +30,6 @@ Personalization only works when it connects to the problem we solve. A personal 
 | Negative competitor review | the pain as a common pattern, never the review | "a lot of recruiters say {{competitor}} {{pain_paraphrase}}" |
 | New in role (BD) | the first-90-days job | "the first few months usually mean building a target list from scratch" |
 | Company hiring SDRs | pipeline is the bottleneck | "saw {{company_name}} is adding SDRs, usually means pipeline is the bottleneck" |
+| Fit only: what the company sells (BD) | their market, one concrete detail | "looks like {{company_name}} sells to {{ai_customer_type}}" |
+| Fit only: what the company hires (recruiter) | the kind of roles they fill | "looks like {{company_name}} hires a lot of {{role_family}}" |
+| Fit only: their role | the job's usual bottleneck, hedged | "guessing most of a {{title}}'s week goes into finding the right people" |

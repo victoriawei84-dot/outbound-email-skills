@@ -29,7 +29,7 @@ These rules came from reading 10+ published cold-email skill sets (see the READM
 ## CTAs (pick one per email; every one leads to the demo)
 | Type | Example | When to use |
 |---|---|---|
-| Direct demo | "Worth 20 minutes with our CPO to see it run on your {{open_role}} search?" | V1; T3 default |
+| Direct demo | "Worth 20 minutes with our CPO to see it run on your {{open_role}} search?" | V1 |
 | Sample first | "I ran your {{open_role}} search, {{n}} people came back. Want me to send it?" | V2; we must deliver within 24 hours, with the demo invite |
 | Two times | "{{time_1}} or {{time_2}}, 20 minutes?" | V3; real open slots on the CPO's calendar only |
 | Numbered menu | "Reply with a number: 1. 20-min demo 2. send the list first 3. not for us" | V4 |
@@ -57,7 +57,7 @@ Always frame the demo as **their** search run live, not a product tour. "A demo 
 ## Variation (so no two sends are identical)
 - **Angles:** at least 2 live per persona per week; each angle has variants A/B/C that differ in line 1 and the CTA.
 - **Spintax** only on the greeting, transitions and sign-off, with 3–5 options each: `{Hi|Hey|Hello} {{first_name}},`. Never spin the value line or the proof. Those words are the ones being tested.
-- **T2 AI first lines** make every send unique by construction.
+- **Personalized first lines** (every tier) make every send unique by construction.
 - **Every merge variable needs a fallback** that still reads naturally, e.g. `{{open_role|the roles you're hiring for}}`. If a required variable is missing and has no fallback, skip the row. Never send a blank.
 
 ## Follow-ups

@@ -1,11 +1,11 @@
 ---
 name: segment-and-prioritize
-description: Score every prospect for intent and fit, assign Tier 1 (AI draft + your edits), Tier 2 (personalized, launch approved per batch) or Tier 3 (templated, launch approved per test), and route them to a channel. Use after dedupe-enrich, or whenever someone asks who to prioritize, who gets a hand-written message, or who can go into the mass sequence.
+description: Score every prospect for intent and fit, assign Tier 1 (personalized draft you review and send), Tier 2 or Tier 3 (personalized by Claude, you approve the batch launch), and route them to a channel. Use after dedupe-enrich, or whenever someone asks who to prioritize, who gets a hand-written message, or who can go into a batch.
 ---
 
 # Segment and prioritize
 
-This step decides where the effort goes. A small group with real buying intent (including anyone asking peers which tool to use) gets a personal draft that you edit and send. A larger group with a usable signal gets an AI-written personalized email. Everyone else goes into templated A/B tests. For both, you take a final look and approve the launch; there's no email-by-email approval. Spending manual time on low-intent people wastes the best hours of the day. Mass-mailing high-intent people throws away the best leads.
+This step decides where *your* time goes. **Every tier gets a personalized email that reads like a person wrote it.** A small group with real buying intent (including anyone asking peers which tool to use) is T1: you review each email yourself and send it. Everyone else is T2 (has a signal) or T3 (fits, no signal): Claude personalizes each email and you approve the launch per batch, with no email-by-email review. Spending your review time on low-intent people wastes the best hours of the day.
 
 Input: the enriched master CSV from `dedupe-enrich`, which includes `email_status`.
 Output: a scored CSV, and rows written to the Notion tracker with Status `Qualified`.
@@ -49,9 +49,9 @@ Run `python3 scripts/score.py enriched.csv scored.csv`. The script and this tabl
 
 | Tier | Score | Who does the work | Daily cap |
 |---|---|---|---|
-| **T1 Manual** | 60+ (anyone asking for a tool recommendation lands here) | Claude writes a research brief **and a full personal draft**; you edit it and send it yourself | `limits.t1_manual_per_day` (default 15) |
-| **T2 Assisted** | 30–59 | Claude writes a personalized email per person (signal first line + V1–V4 body). You take a final look at the batch and approve the launch; no per-email approval | Inbox capacity |
-| **T3 Automated** | under 30 | Templated A/B test (V1–V4, spintax) with automated QA. You take a final look and approve the launch | Inbox capacity (`sending-guardrails`) |
+| **T1 Intent** | 60+ (anyone asking for a tool recommendation lands here) | Claude writes a brief **and a full personalized draft**; **you review each one**, edit and send it yourself | `limits.t1_manual_per_day` (default 15) |
+| **T2 Signal** | 30–59 | Claude writes a personalized email per person, first line from **their signal**, in a V1–V4 test. **You approve the batch launch** | Inbox capacity |
+| **T3 Fit** | under 30 | Claude writes a personalized email per person, first line from **their company and role**, in a V1–V4 test. **You approve the batch launch** | Inbox capacity (`sending-guardrails`) |
 
 **Calibration check:** in a healthy batch, T1 is about the top 10–20% and T3 is the largest group. The bottom slice (score under 10, no signal and no buyer title) isn't worth a send at all: mark it `Disqualified` with reason "low fit" instead of spending inbox capacity. If T1 is above 25%, the rubric is too generous for this source; tighten the pain phrases.
 
@@ -66,8 +66,8 @@ Run `python3 scripts/score.py enriched.csv scored.csv`. The script and this tabl
 | | Valid email | Catch-all email | No or invalid email |
 |---|---|---|---|
 | **T1** | Manual email + LinkedIn connect (day 1) | Manual email + LinkedIn; watch the bounce | LinkedIn only (connect, then message) |
-| **T2** | AI first line + 4-step sequence + LinkedIn connect | Same, in the catch-all batch | LinkedIn only |
-| **T3** | Mass sequence (angle rotation) | Small separate catch-all batch, one inbox | Park; don't spend LinkedIn invites on T3 |
+| **T2** | Personalized 4-step sequence + LinkedIn connect | Same, in the catch-all batch | LinkedIn only |
+| **T3** | Personalized 4-step sequence | Small separate catch-all batch, one inbox | Park; don't spend LinkedIn invites on T3 |
 
 LinkedIn invites are scarce (about 80 a week per account), so they go to T1 first, then T2.
 
