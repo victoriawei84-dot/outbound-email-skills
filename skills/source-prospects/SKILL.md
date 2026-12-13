@@ -17,7 +17,7 @@ The login opens the browser to sign in to Constants; searches spend that workspa
 Tools used: `search_people`, `find_contact`, `enrich_person` (only when a profile must be checked), `save_people` / `list_people` / `create_list` (free).
 
 ## The daily run
-1. **Pick today's signals** from `references/signals.md`: every `daily` signal; on Mondays also the `weekly` ones. Stay under `constants.daily_credit_budget` in config; if a run would go over, drop the weekly ones first, then the lowest-yield daily ones.
+1. **Pick today's signals** from `references/signals.md`: every `daily` signal; on Mondays also the `weekly` ones and 4 `rotation` signals (the ones that ran longest ago, 2 per persona). Stay under `constants.daily_credit_budget` in config; if a run would go over, drop the weekly ones first, then the lowest-yield daily ones.
 2. **Search.** Call `search_people` with the signal's query, `max_results` and `max_credits`. Searches take 20 s to 2 min; run them one after another.
 3. **Keep only real evidence.** For post-based signals, keep a person only if their own post or reply shows the signal, inside the query's time window. Drop job seekers ("open to work"), vendors and consultants selling to the same buyers, students, and anyone working at a competitor.
 4. **Skip people we already have.** Constants marks people already saved (`saved_person_id`); also check the Notion Email database by LinkedIn URL. Existing people get the new signal added to their row, not a new row.
