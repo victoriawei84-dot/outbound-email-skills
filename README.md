@@ -39,7 +39,7 @@ source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach
 As a Claude Code plugin (after this repo is pushed to GitHub):
 
 ```
-/plugin marketplace add <github-owner>/constance-outbound-skills
+/plugin marketplace add victoriawei84-dot/outbound-email-skills
 /plugin install constance-outbound@constance-outbound
 ```
 
