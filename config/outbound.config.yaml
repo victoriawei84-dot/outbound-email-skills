@@ -89,5 +89,8 @@ ab_test:
 # LinkedIn settings live in the outbound-linkedin-skills repo (config/linkedin.config.yaml)
 
 notion:
+  # Outbound page → Email / LinkedIn / Weekly Review / Experiment pages, each holding its databases
+  outbound_page: "43543742d07481b78184c2fdec2a0409"
   email_data_source: "collection://43543742-d074-813e-87f6-000b0712304c"
+  social_leads_data_source: "collection://43543742-d074-81b4-9005-000bfa810e87"
   # LinkedIn, Weekly review and Experiment IDs are in skills/tracker-sync/SKILL.md

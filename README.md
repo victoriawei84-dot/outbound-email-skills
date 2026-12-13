@@ -1,7 +1,7 @@
 # Outbound-email-skills 
 These are Claude Code skills for running cold outbound for B2B SaaS company. The product is people search; the buyers are **recruiters** and **business development** people. The goal is as many demos as possible on the CPO's calendar. Emails go out from the CPO's account, so all copy is in the first person, without burning sending domains.
 
-LinkedIn outreach has its own repo: [outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills). Both write to the same Notion workbook.
+LinkedIn outreach has its own repo: [outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills). Both write to the same Notion workbook: one **Outbound** page with four pages under it (Email, LinkedIn, Weekly Review, Experiment), each holding its own databases.
 
 ## How the skills fit together
 

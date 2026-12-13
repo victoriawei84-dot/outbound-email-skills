@@ -1,6 +1,6 @@
 ---
 name: tracker-sync
-description: Read and write the Constants outbound workbook in Notion, covering the Email, LinkedIn, Weekly review and Experiment databases, using the allowed status transitions. Use whenever a workflow step needs to add prospects, move a status, log a send or reply, or reconcile Notion with the sending tool at the end of the day.
+description: Read and write the Constants outbound workbook in Notion, covering the Outbound page and its Email, LinkedIn (plus Social leads), Weekly Review and Experiment pages, using the allowed status transitions. Use whenever a workflow step needs to add prospects, move a status, log a send or reply, or reconcile Notion with the sending tool at the end of the day.
 ---
 
 # Tracker sync (Notion)
@@ -9,16 +9,27 @@ Notion is the system of record. The sending tool knows what was sent; Notion kno
 
 ## Workbook (Notion data sources)
 
-Notion holds exactly four databases on the **Outbound** page. Everything else (templates, angles, rules, inbox list, search queries) lives in this repo.
+Notion has one main page, **Outbound**, with four pages under it. Each page holds its own databases. Everything else (templates, angles, rules, inbox list, search queries) lives in this repo.
 
-| Database | Data source | One row per |
-|---|---|---|
-| Email | `collection://43543742-d074-813e-87f6-000b0712304c` | prospect (email sequence) |
-| LinkedIn | `collection://43543742-d074-81fb-b073-000b02595cb9` | prospect on LinkedIn (T1/T2), linked to its Email row; run by the LinkedIn repo ([outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills)) |
-| Weekly review | `collection://43543742-d074-81b3-984b-000b4b211c58` | week |
-| Experiment | `collection://43543742-d074-8126-b45b-000b7675b907` | A/B test × V |
+```
+Outbound
+├── Email          → Email database
+├── LinkedIn       → LinkedIn database, Social leads database
+├── Weekly Review  → Weekly review database
+└── Experiment     → Experiment database
+```
 
-If these IDs stop resolving (the workbook was duplicated or moved), search Notion for the "Outbound" page and update this table.
+| Page | Database | Data source | One row per |
+|---|---|---|---|
+| Email | Email | `collection://43543742-d074-813e-87f6-000b0712304c` | prospect (email sequence) |
+| LinkedIn | LinkedIn | `collection://43543742-d074-81fb-b073-000b02595cb9` | prospect on LinkedIn (T1/T2), linked to its Email row; run by the LinkedIn repo ([outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills)) |
+| LinkedIn | Social leads | `collection://43543742-d074-81b4-9005-000bfa810e87` | person found by a signal search who can't go in the pipeline yet (Reddit/X with no LinkedIn, weak signal, or a vendor kept for the record) |
+| Weekly Review | Weekly review | `collection://43543742-d074-81b3-984b-000b4b211c58` | week |
+| Experiment | Experiment | `collection://43543742-d074-8126-b45b-000b7675b907` | A/B test × V |
+
+Pages: Outbound `43543742d07481b78184c2fdec2a0409`; Email `43543742d074812c89f6f256b7d78ec3`; LinkedIn `43543742d074813c8441eb6028d47fc0`; Weekly Review `43543742d07481cf9525e35e2989de3b`; Experiment `43543742d07481b09d10e8add5e0824f`.
+
+A new database goes on the page it belongs to, never on the Outbound page itself. If these IDs stop resolving (the workbook was duplicated or moved), search Notion for the "Outbound" page and update this table.
 
 Always fetch a data source's schema before writing, and use the exact property names. Select values must match existing options; add a new option only on purpose.
 
