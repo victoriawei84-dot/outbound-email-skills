@@ -4,58 +4,50 @@ These are starting drafts. They must pass `copy-rules.md` and be filled in from 
 
 Angle IDs match the `Angle` field in the Notion Email and LinkedIn databases. This file is the template library; Notion holds no copy. Each angle has three E1 variants (A/B/C). Follow-ups are shared per persona and rotate the offer.
 
-## How angles fill V1–V4
-Each A/B test (one source × one persona, see `ab-test.md`) runs V1–V4 as email 1. The angle gives the *framing*; the V fixes the *ask*. Every V asks for the demo with our CPO, in a different way.
+## How angles fill V1–V3
+Each A/B test (one source × one persona, see `ab-test.md`) runs V1–V3 as email 1. The angle gives the *framing*; the V fixes the *ask*. Every V asks for the demo, in a different way.
 
-| Test source | Angle (framing) | V1 direct | V2 sample first | V3 two times | V4 menu |
-|---|---|---|---|---|---|
-| Recruiter, open roles / lookalike | R1 Show the work | V1 template | R1-A or R1-B | V3 template | R1-C |
-| Recruiter, posted pain | R2 Post reply | V1 template | R2-B | V3 template | V4 template |
-| Recruiter, competitor review / engager | R3 Competitor pain | R3-A | R3-B | V3 template | V4 template |
-| Recruiter, fit only | R4 Billboard | R4-A | R4-B | V3 template | V4 template |
-| BD, hiring SDRs / lookalike | B1 Show the work | V1 template | B1-A / B1-B | V3 template | V4 template |
-| BD, new in role | B2 New role | B2-A | B2-B | V3 template | V4 template |
-| BD, competitor review / engager | B3 Data-quality pain | B3-A | B3-B | V3 template | V4 template |
-| BD, fit only | B4 Billboard | B4-A | B1-B (generic first line) | V3 template | V4 template |
+**Voice: first person.** Every email goes out from the CPO's own account, so the CPO is "I": "I can run your search live with you", never the CPO in the third person.
+
+| Test source | Angle (framing) | V1 direct | V2 sample first | V3 interest |
+|---|---|---|---|---|
+| Recruiter, open roles / lookalike | R1 Show the work | V1 template | R1-A or R1-B | V3 template |
+| Recruiter, posted pain | R2 Post reply | V1 template | R2-B | V3 template |
+| Recruiter, competitor review / engager | R3 Competitor pain | R3-A | R3-B | V3 template |
+| Recruiter, fit only | R4 Billboard | R4-A | R4-B | V3 template |
+| BD, hiring SDRs / lookalike | B1 Show the work | V1 template | B1-A / B1-B | V3 template |
+| BD, new in role | B2 New role | B2-A | B2-B | V3 template |
+| BD, competitor review / engager | B3 Data-quality pain | B3-A | B3-B | V3 template |
+| BD, fit only | B4 Billboard | B4-A | B1-B (generic first line) | V3 template |
 
 A rewrite of a running version is `V2b`.
 
-**The demo, in one line** (reuse it): "20 minutes where our CPO runs your {{open_role}} search live" (BD: "builds your {{icp}} list live"). `{{demo_host}}` comes from config.
+**The demo, in one line** (reuse it): "20 minutes where I run your {{open_role}} search live with you" (BD: "build your {{icp}} list live with you").
 
 ### V1 template: direct demo ask
 Subject: `{{open_role}} search` (BD: `{{company_name}} list`)
 
 > Hi {{first_name}}, {{signal_line}}.
 >
-> Constants turns a plain-English description into a shortlist with contact info in about a minute. Worth 20 minutes with our CPO to see it run on your {{open_role}} search?
+> Constants turns a plain-English description into a shortlist with contact info in about a minute. Worth 20 minutes? I can run your {{open_role}} search live with you.
 
 ### V2: sample first
-Use the angle's sample draft (R1-A, B1-A, …). On a yes, send the list **the same day**, with: "If it'd help to go through it together, {{demo_host}} can walk you through the search live: {{booking_link}}".
+Use the angle's sample draft (R1-A, B1-A, …). On a yes, send the list **the same day**, with: "If it'd help to go through it together, I can walk you through the search live: {{booking_link}}".
 
-### V3 template: two real times
+### V3 template: interest
+Gong Labs (304K emails): asking about **interest** books the most meetings on a first cold touch; asking for a time works better only after they're interested. So V3 asks whether it's worth seeing, and the times come in the reply.
+
 Subject: `{{open_role}} search` (BD: `{{company_name}} pipeline`)
 
 > Hi {{first_name}}, {{signal_line}}.
 >
-> {{proof_point|Constants finds people with contact info from one plain-English sentence}}. Our CPO could run your {{open_role}} search live so you see real results.
+> {{proof_point|Constants finds people with contact info from one plain-English sentence}}. I could run your {{open_role}} search live with you, about 20 minutes.
 >
-> {{time_1}} or {{time_2}}, 20 minutes?
+> Would it be useful to see?
 
-`{{time_1}}`/`{{time_2}}` are real open slots on the CPO's calendar, refreshed before each send day. Never invent them. Use the proof point only if config has a true one.
+On a yes: two real open slots on my calendar (`{{time_1}}`, `{{time_2}}`, never invented) plus the booking link. Use the proof point only if config has a true one.
 
-### V4 template: numbered menu
-Subject: `{{open_role}} search` (BD: `{{company_name}} list`)
-
-> Hi {{first_name}}, {{signal_line_short}}. Constants finds and contacts {{persona_targets}} in one search.
->
-> Reply with a number:
-> 1. 20-min demo on my search
-> 2. send me the list first
-> 3. not for us
-
-`{{persona_targets}}`: recruiters → "candidates"; BD → "decision-makers at your target accounts". Keep it to two lines plus the menu.
-
-Variables: `{{first_name}}`, `{{company_name}}`, `{{open_role}}`, `{{city}}`, `{{n}}`, `{{similar_company}}`, `{{post_topic}}`, `{{post_detail}}`, `{{competitor}}`, `{{pain_paraphrase}}`, `{{ai_customer_type}}`, `{{buyer_title}}`, `{{customer_example}}`, `{{role_title}}`, `{{sender_first}}`, `{{demo_host}}`, `{{booking_link}}` (E2 onward only), `{{time_1}}`, `{{time_2}}`.
+Variables: `{{first_name}}`, `{{company_name}}`, `{{open_role}}`, `{{city}}`, `{{n}}`, `{{similar_company}}`, `{{post_topic}}`, `{{post_detail}}`, `{{competitor}}`, `{{pain_paraphrase}}`, `{{ai_customer_type}}`, `{{buyer_title}}`, `{{customer_example}}`, `{{role_title}}`, `{{sender_first}}`, `{{booking_link}}` (E2 onward only), `{{time_1}}`, `{{time_2}}`.
 
 ---
 
@@ -69,7 +61,7 @@ Use when the signal is a question like "best sourcing tool?", "what's your recru
 Subject: `your {{tool_type}} question`
 > Hi {{first_name}}, saw you asking about {{their_question_paraphrased}}. Short answer from someone who builds in the space: {{one_honest_line}}.
 >
-> If it helps, our CPO can run your {{open_role_or_icp}} through Constants live in 20 minutes, so you have something real to compare. Want me to set that up?
+> If it helps, I can run your {{open_role_or_icp}} through Constants live with you in 20 minutes, so you have something real to compare. Want to?
 
 Rules: name real alternatives honestly (never trash a competitor); keep Constants one option among several; if Constants isn't a fit for what they asked, say so and stop.
 
@@ -116,7 +108,7 @@ Rules: name real alternatives honestly (never trash a competitor); keep Constant
 >
 > That's the exact problem we built Constants for: you describe who you need in plain English and get matching people with contact info in about a minute.
 >
-> Worth 20 minutes with our CPO to run your next search live?
+> Worth 20 minutes? I can run your next search live with you.
 
 **B**
 > subject: your sourcing post
@@ -154,7 +146,7 @@ Rules: name real alternatives honestly (never trash a competitor); keep Constant
 >
 > {Hi|Hey} {{first_name}}, what if you could type "senior backend engineers in Austin who've worked at a fintech" and get a shortlist with emails in a minute?
 >
-> That's Constants. Worth 20 minutes with our CPO to see it on one of your roles?
+> That's Constants. Worth 20 minutes? I can run one of your roles live with you.
 
 **B**
 > subject: hours per req
@@ -167,7 +159,7 @@ Rules: name real alternatives honestly (never trash a competitor); keep Constant
 - **E2 (day 3, same thread, no subject, makes money):**
   > {{first_name}}, the part recruiters seem to like most is filling roles faster without adding sourcer hours. {{proof_point}}.
   >
-  > Our CPO can run one of your open roles live in 20 minutes. Grab any time here: {{booking_link}}
+  > I can run one of your open roles live with you in 20 minutes. Grab any time here: {{booking_link}}
 - **E3 (day 7, new thread, saves money):**
   > subject: recruiter seat costs
   >
@@ -212,7 +204,7 @@ Rules: name real alternatives honestly (never trash a competitor); keep Constant
 >
 > Constants turns "VPs of Ops at Series B logistics companies" into a contact list in about a minute.
 >
-> Worth 20 minutes with our CPO to build your first list live?
+> Worth 20 minutes? I can build your first list live with you.
 
 **B**
 > subject: new territory
@@ -248,7 +240,7 @@ Rules: name real alternatives honestly (never trash a competitor); keep Constant
 >
 > {Hi|Hey} {{first_name}}, how long does it take you to build a list of 50 real decision-makers today?
 >
-> With Constants it's one sentence and about a minute. Worth 20 minutes with our CPO to see it on your market?
+> With Constants it's one sentence and about a minute. Worth 20 minutes? I can run it on your market live with you.
 
 **B**
 > subject: routing question
@@ -261,7 +253,7 @@ Rules: name real alternatives honestly (never trash a competitor); keep Constant
 - **E2 (day 3, same thread, makes money):**
   > {{first_name}}, the BD teams using Constants mostly use it to get more first conversations each week from the same hours. {{proof_point}}.
   >
-  > Our CPO can build one of your lists live in 20 minutes: {{booking_link}}
+  > I can build one of your lists live with you in 20 minutes: {{booking_link}}
 - **E3 (day 7, new thread, saves money):**
   > subject: data tool spend
   >
@@ -277,4 +269,4 @@ Rules: name real alternatives honestly (never trash a competitor); keep Constant
 
 ## LinkedIn
 
-LinkedIn notes, DMs and comments live in the LinkedIn repo ([outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills)) (`linkedin-messages`): every DM asks for the CPO demo; people asking for a tool are flagged as hot leads (Track A · Intent), everyone else is Track B · Signal.
+LinkedIn notes, DMs and comments live in the LinkedIn repo ([outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills)) (`linkedin-messages`): every DM asks for the demo, in the CPO's first person; people asking for a tool are flagged as hot leads (Track A · Intent), everyone else is Track B · Signal.

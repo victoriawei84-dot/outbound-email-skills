@@ -1,5 +1,5 @@
 # Outbound-email-skills 
-These are Claude Code skills for running cold outbound for B2B SaaS company. The product is people search; the buyers are **recruiters** and **business development** people. The goal is as many demos as possible on our CPO's calendar, without burning sending domains.
+These are Claude Code skills for running cold outbound for B2B SaaS company. The product is people search; the buyers are **recruiters** and **business development** people. The goal is as many demos as possible on the CPO's calendar. Emails go out from the CPO's account, so all copy is in the first person, without burning sending domains.
 
 LinkedIn outreach has its own repo: [outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills). Both write to the same Notion workbook.
 
@@ -25,7 +25,7 @@ source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach
 | `source-prospects` | Daily Constants signal run per persona (tool askers, competitor complaints, pain posts, hiring, new in role, funding): new people with evidence and work emails into Notion, plus a per-signal report | `references/signals.md`, Constants MCP |
 | `dedupe-enrich` | One row per person; email waterfall; verification; do-not-contact filtering | `scripts/dedupe.py` |
 | `segment-and-prioritize` | Intent + fit score, then **T1 / T2 / T3**: everyone gets a personalized email; you review each T1 and approve T2/T3 per batch, then the channel and angle per person | `scripts/score.py` |
-| `write-outreach` | A personalized, human-sounding E1 for every person (T1 also gets a brief); T2/T3 run in A/B tests with four versions of email 1, all asking for a demo with our CPO (V1 direct, V2 sample first, V3 two times, V4 menu) | `copy-rules.md`, `angles.md`, `ab-test.md`, `personalization.md` |
+| `write-outreach` | A personalized, human-sounding E1 for every person (T1 also gets a brief); T2/T3 run in A/B tests with three versions of email 1 (V1 direct, V2 sample first, V3 interest), all asking for the demo. Emails go out from the CPO's own account, in the first person ("I can run your search live with you") | `copy-rules.md`, `angles.md`, `ab-test.md`, `personalization.md` |
 | `sending-guardrails` | Domains, warmup, per-inbox daily caps, LinkedIn limits, pause triggers, compliance, pre-flight | `scripts/send_plan.py` |
 | `reply-handling` | Turns positive replies into CPO demos: two times + booking link, demo prep, reminder, no-show rebook; objections, suppression | — |
 | `tracker-sync` | Notion workbook IDs, the status machine, bulk writes, the end-of-day reconcile | — |
@@ -77,7 +77,7 @@ When the plugin is installed, the scripts live under the plugin root (`${CLAUDE_
 We reviewed 20+ published skill sets and plugins, and **combined** the parts that fit this workflow rather than copying any one of them. Where they disagreed, we chose and noted it in the skill. Main sources:
 
 - Growth Engine X: coldoutboundskills (first-line strategies, sequence timing, warmup)
-- Corey Haines: marketingskills / cold-email (swap tests, subject-line data, numbered-menu CTA)
+- Corey Haines: marketingskills / cold-email (swap tests, subject-line data)
 - swan-gtm/gtm-skills (give-first offer, spintax rules, breakup line)
 - Kairon: outbound-skills (measured LinkedIn invite and DM data)
 - ManyPI: sales-skills, and LeadMagic: gtm-skills (verification, thresholds, staged launch, reply SLAs)

@@ -50,8 +50,8 @@ Run `python3 scripts/score.py enriched.csv scored.csv`. The script and this tabl
 | Tier | Score | Who does the work | Daily cap |
 |---|---|---|---|
 | **T1 Intent** | 60+ (anyone asking for a tool recommendation lands here) | Claude writes a brief **and a full personalized draft**; **you review each one**, edit and send it yourself | `limits.t1_manual_per_day` (default 15) |
-| **T2 Signal** | 30–59 | Claude writes a personalized email per person, first line from **their signal**, in a V1–V4 test. **You approve the batch launch** | Inbox capacity |
-| **T3 Fit** | under 30 | Claude writes a personalized email per person, first line from **their company and role**, in a V1–V4 test. **You approve the batch launch** | Inbox capacity (`sending-guardrails`) |
+| **T2 Signal** | 30–59 | Claude writes a personalized email per person, first line from **their signal**, in a V1–V3 test. **You approve the batch launch** | Inbox capacity |
+| **T3 Fit** | under 30 | Claude writes a personalized email per person, first line from **their company and role**, in a V1–V3 test. **You approve the batch launch** | Inbox capacity (`sending-guardrails`) |
 
 **Calibration check:** in a healthy batch, T1 is about the top 10–20% and T3 is the largest group. The bottom slice (score under 10, no signal and no buyer title) isn't worth a send at all: mark it `Disqualified` with reason "low fit" instead of spending inbox capacity. If T1 is above 25%, the rubric is too generous for this source; tighten the pain phrases.
 
@@ -86,7 +86,7 @@ Assign an `Angle` in the tracker now, so the copy step knows what to write:
 
 Then assign the **Test** and **V** (see `write-outreach/references/ab-test.md`):
 - Test = ~80 people from one source × one persona: `{R|B}-{nn} {signal}`, e.g. `R-03 open-roles`. Split mixed lists; never mix two signals in one test.
-- V = V1–V4 assigned **at random** (shuffle, then deal evenly), never by hand. T1 rows get V `T1 manual`.
+- V = V1–V3 assigned **at random** (shuffle, then deal evenly), never by hand. T1 rows get V `T1 manual`.
 - Don't add people to a test that is being read; start the next test instead.
 
 ## 5. Write to the tracker

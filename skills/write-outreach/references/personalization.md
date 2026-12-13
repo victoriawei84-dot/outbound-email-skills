@@ -5,7 +5,7 @@ Personalization only works when it connects to the problem we solve. A personal 
 | Level | What it is | Where we use it |
 |---|---|---|
 | 1. Merge tags | Name, company, title | Every email. Table stakes, not a differentiator. |
-| 2. Segment | The body written for one persona × source (its problem, proof and ask) | Every test: V1–V4 bodies are written for that test's signal |
+| 2. Segment | The body written for one persona × source (its problem, proof and ask) | Every test: V1–V3 bodies are written for that test's signal |
 | 3. Company + role | What their company sells or hires for, and the problems of their role and seniority | **T3** first line (and the T2 fallback) |
 | 4. Individual | A specific, timely observation about this person, tied to the problem | **T1** (you review each) and the **T2** first line |
 

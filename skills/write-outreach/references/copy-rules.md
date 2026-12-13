@@ -29,14 +29,14 @@ These rules came from reading 10+ published cold-email skill sets (see the READM
 ## CTAs (pick one per email; every one leads to the demo)
 | Type | Example | When to use |
 |---|---|---|
-| Direct demo | "Worth 20 minutes with our CPO to see it run on your {{open_role}} search?" | V1 |
+| Direct demo | "Worth 20 minutes? I can run your {{open_role}} search live with you." | V1 |
 | Sample first | "I ran your {{open_role}} search, {{n}} people came back. Want me to send it?" | V2; we must deliver within 24 hours, with the demo invite |
-| Two times | "{{time_1}} or {{time_2}}, 20 minutes?" | V3; real open slots on the CPO's calendar only |
-| Numbered menu | "Reply with a number: 1. 20-min demo 2. send the list first 3. not for us" | V4 |
+| Interest | "Would it be useful to see this on your {{open_role}} search?" | V3. Gong Labs (304K emails): interest asks book the most meetings on a first cold touch |
+| Two times | "{{time_1}} or {{time_2}}, 20 minutes?" | Only after they show interest (replies, E2), never in E1. Real open slots on my calendar only |
 | Routing | "Is this you, or someone else on the team?" | BD lookalikes where ownership is unclear; E3 |
 | Booking link | "Grab any time here: {{booking_link}}" | E2 and E3, and every reply to a positive. Never E1. |
 
-Always frame the demo as **their** search run live, not a product tour. "A demo of Constants" is the weakest version of this ask.
+Always frame the demo as **their** search, run live by me (first person: the email comes from the CPO's account), not a product tour. Never refer to the CPO in the third person. "A demo of Constants" is the weakest version of this ask.
 
 **Never in E1:** the booking link, any link at all, or an attachment.
 

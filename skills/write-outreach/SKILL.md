@@ -1,6 +1,6 @@
 ---
 name: write-outreach
-description: When the user wants to write cold emails that book demos with the Constants CPO, build an A/B test's four email-1 versions (V1–V4) and follow-ups, see which version books more demos, write personalized first lines from a signal or company facts, or prepare the Tier 1 queue for the user to review. Also use for "write a cold email", "new angle", "which angle is winning", "make this sound more human" or "set up an A/B test". LinkedIn notes and DMs are written in the separate LinkedIn repo (linkedin-messages). Rows arrive tiered from segment-and-prioritize; anything sent must pass sending-guardrails; results are read in weekly-review.
+description: When the user wants to write cold emails that book demos with the Constants CPO, build an A/B test's three email-1 versions (V1–V3) and follow-ups, see which version books more demos, write personalized first lines from a signal or company facts, or prepare the Tier 1 queue for the user to review. Also use for "write a cold email", "new angle", "which angle is winning", "make this sound more human" or "set up an A/B test". LinkedIn notes and DMs are written in the separate LinkedIn repo (linkedin-messages). Rows arrive tiered from segment-and-prioritize; anything sent must pass sending-guardrails; results are read in weekly-review.
 ---
 
 # Write outreach
@@ -10,9 +10,9 @@ Read first, every time:
 - The row's Tier, Test, V and Angle, set by `segment-and-prioritize`. This skill writes for that combination. It doesn't re-decide it.
 
 ## The goal
-**Book as many demos on our CPO's calendar as possible.** Every email ends in a step toward that demo. A trial signup is nice; a demo is the target.
+**Book as many demos on the CPO's calendar as possible.** Every email ends in a step toward that demo. A trial signup is nice; a demo is the target.
 
-What the demo is (say it this way): **20 minutes where our CPO runs a live Constants search for one of their real open roles (recruiters) or target lists (BD).** They leave with real results either way. That makes the demo worth their time, and it's why we can ask for it early.
+**Every email is sent from the CPO's own account, so it's written in the first person:** "I can run your search live with you", never the CPO in the third person. What the demo is (say it this way): **20 minutes where I run a live Constants search with them for one of their real open roles (recruiters) or target lists (BD).** They leave with real results either way. That makes the demo worth their time, and it's why we can ask for it early.
 
 ## Principles
 1. **Write to one person about one problem they have now.** The signal that put them on the list is the reason to write; use it.
@@ -20,15 +20,14 @@ What the demo is (say it this way): **20 minutes where our CPO runs a live Const
 3. **Every claim is true and in config.** No invented numbers, customers or `{{n}}`.
 4. **Short, plain, human.** 50–80 words, no links in E1, one ask, lowercase 2–4 word subject. Details in `references/copy-rules.md`.
 5. **Count demos booked, not replies.** A version that gets more "no thanks" isn't winning. See `references/ab-test.md`.
-6. **Test big things.** At our volume only big differences show up, so test the ask (V1–V4) and the source before wording.
+6. **Test big things.** At our volume only big differences show up, so test the ask (V1–V3) and the source before wording.
 
 ## Which ask goes where
 | Situation | Ask | V |
 |---|---|---|
-| Baseline | Direct: "Worth 20 minutes with our CPO to see it on your {{open_role}} search?" | V1 |
+| Baseline | Direct: "Worth 20 minutes? I can run your {{open_role}} search live with you." | V1 |
 | Has a signal we can search | Sample first: "Want me to send it?", then the demo invite with the list | V2 |
-| Ready to commit a time | Two real times from the CPO's calendar | V3 |
-| Low effort | Numbered menu: 1 demo · 2 list first · 3 not for us | V4 |
+| Lowest friction (Gong: best for a first cold touch) | Interest: "Would it be useful to see this on your {{open_role}} search?" On a yes: two real times + the booking link | V3 |
 | Tier 1, posted the pain or asked for a tool | Human-written; answer first, then the demo | T1 manual |
 | Unsure who owns it | Routing: "who handles sourcing there?" | E3 |
 
@@ -46,16 +45,16 @@ T1 people showed real buying intent, so they get a message that reads as persona
 
 Then set Status to `Draft ready`. You edit the draft (add something only you'd know, fix tone), send it yourself, and set Status to `In sequence`, V `T1 manual`. Follow-ups for T1 are drafted the same way, never sent automatically.
 
-**When they asked for a tool or stack recommendation** (angle R0/B0): answer the question first. Name 2–3 honest options for their situation, Constants among them, and say what each is good at. Reply in the thread or comment if the question was public, then follow up by DM or email offering a 20-minute session where our CPO runs their search live, so they can compare for real. Pitching hard at someone who asked for advice reads as spam; being the most useful answer wins.
+**When they asked for a tool or stack recommendation** (angle R0/B0): answer the question first. Name 2–3 honest options for their situation, Constants among them, and say what each is good at. Reply in the thread or comment if the question was public, then follow up by DM or email offering a 20-minute session where I run their search live with them, so they can compare for real. Pitching hard at someone who asked for advice reads as spam; being the most useful answer wins.
 
 ## Tier 2 and Tier 3: Claude personalizes every email, you approve the batch launch
 Every email, in every tier, reads like a person wrote it to this one person. The difference between T2 and T3 is only **what we personalize from**, not whether we do:
 - **T2** (has a signal): the first line comes from **their signal**: the open role, the post they engaged with, the new job.
 - **T3** (fits, no signal): the first line comes from **their company and role**: what the company sells and who it sells to, the roles it's hiring for, their team or title. Every company has this on its website or job page, so T3 is never a blank template.
 
-Steps, per test (`references/ab-test.md`: one source × one persona, ~80 people, named `{R|B}-{nn} {signal}`, V1–V4 split at random):
+Steps, per test (`references/ab-test.md`: one source × one persona, ~80 people, named `{R|B}-{nn} {signal}`, V1–V3 split at random):
 1. **Facts first:** for each person, write down the fact and its source (T2: the signal; T3: the company or role fact). Never invent one.
-2. **Write the first line** (under 25 words, about them, tied to the problem) and join it to the body of the row's V (V1–V4) from `references/angles.md`. Adjust the body's wording to fit the person where it helps; keep the V's **ask** exactly as written, so the test stays fair.
+2. **Write the first line** (under 25 words, about them, tied to the problem) and join it to the body of the row's V (V1–V3) from `references/angles.md`. Adjust the body's wording to fit the person where it helps; keep the V's **ask** exactly as written, so the test stays fair.
 3. **Make it sound human:** run a humanize pass (`humanize-writing` or `humanizer`) on every email, then re-check that no claim was added. Read the batch in groups of 20 that share a V: identical sentence shapes across the batch are a tell, so vary them.
 4. Fill every variable; use fallbacks. If not even a company-level fact can be found, mark the row `Needs data` and skip it rather than send a generic email.
 5. Score with the QA checklist in `copy-rules.md`. **Under 85 → rewrite once; still under 85 → drop the row from this batch** and note why.
@@ -63,23 +62,23 @@ Steps, per test (`references/ab-test.md`: one source × one persona, ~80 people,
 7. **Launch review:** give the human one summary per batch: test name, tier, row count, V split, 10 sample emails picked at random (5 T2 + 5 T3 if both are in the batch), and every row rewritten or skipped. They take a final look (any row in the **Ready to approve** view) and approve the launch once. Then all rows move to `Approved` and load into the sending tool with the personalized E1 per person. Random split, **auto-optimize off**, open + click tracking on.
 
 ## Reading results
-- Compare V1–V4 **added up across all tests**. One 80-person test is too small to pick a version.
+- Compare V1–V3 **added up across all tests**. One 80-person test is too small to pick a version.
 - The **angle** (how we frame the problem) mostly follows the source, so it isn't tested separately. To try two framings on one source, run `V2` against `V2b` and nothing else.
 - Wait for step 2, count demos booked (positives while demos are few), and apply keep / extend / kill from `references/ab-test.md`. Don't touch copy on fewer than ~3 positives.
 
 ## Building a new angle
 1. Start from a *situation* we can detect (a signal), not a feature.
 2. Decide the give first, then write the line that earns it.
-3. Write it as V1–V4 for its test. A rewrite of a running version is `V2b`, never `V5`.
+3. Write it as V1–V3 for its test. A rewrite of a running version is `V2b`, never a new number.
 4. Run the five tests from `copy-rules.md` and the QA score.
 5. Humanize pass (`humanize-writing` or `humanizer`), then re-check that no claims were added.
 6. Add it to `references/angles.md` marked `(testing)`, and remove the mark after human approval.
 
-## Follow-up sequence (shared across V1–V4)
+## Follow-up sequence (shared across V1–V3)
 | Step | Day | Thread | Job | Length |
 |---|---|---|---|---|
 | E1 | 0 | new | the version's ask, no link | 50–80 words (T1 up to 100) |
-| E2 | 3 | same thread | new reason + the demo with the CPO's booking link | 30–60 words |
+| E2 | 3 | same thread | new reason + the demo with my booking link | 30–60 words |
 | E3 | 7 | **new thread, new subject** | cost angle + routing question + booking link | 30–50 words |
 | E4 | 14 | new thread | close the file, no link | 1–2 sentences |
 
@@ -89,8 +88,8 @@ LinkedIn for T1/T2 runs alongside, through the LinkedIn repo ([outbound-linkedin
 | File | Use it for |
 |---|---|
 | [copy-rules.md](references/copy-rules.md) | Structure, length, voice, CTAs, subjects, banned words, the five tests, QA rubric |
-| [angles.md](references/angles.md) | Templates: V1–V4, angles by persona, follow-ups |
-| [ab-test.md](references/ab-test.md) | What a test is, V1–V4, what we count, open/click tracking, keep / extend / kill |
+| [angles.md](references/angles.md) | Templates: V1–V3, angles by persona, follow-ups |
+| [ab-test.md](references/ab-test.md) | What a test is, V1–V3, what we count, open/click tracking, keep / extend / kill |
 | [personalization.md](references/personalization.md) | Personalization levels, AI first-line rules, signal → line patterns |
 
 ## Output

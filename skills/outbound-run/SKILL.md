@@ -8,7 +8,7 @@ description: Start here. Orchestrates the whole Constants outbound workflow end 
 This skill doesn't do the work itself. It checks where things stand and runs the right step skill, in order, stopping for a human at the gates.
 
 ## 0. Pre-checks (every run)
-1. Read `config/outbound.config.yaml`. If `demo.booking_link`, `demo.host_name`, `sender.name` or `sender.physical_address` is still `TODO`, **stop before any copy or sending step** and ask for it. Sourcing and scoring can still run.
+1. Read `config/outbound.config.yaml`. If `demo.booking_link`, `sender.name` (the CPO) or `sender.physical_address` is still `TODO`, **stop before any copy or sending step** and ask for it. Sourcing and scoring can still run.
 2. Run `scripts/send_plan.py inboxes.csv`. If no inbox is `active` and past warmup, sending steps are off. Say how many days until the first inbox clears warmup.
 3. Read the latest Weekly review row and carry over any open decision.
 
@@ -29,7 +29,7 @@ This skill doesn't do the work itself. It checks where things stand and runs the
 | 2 | `source-prospects`: the daily Constants signal run (searches, evidence check, work emails, rows into Notion) + per-signal monitoring | Glance at the signal report; a signal with 0 new for 7 runs gets retuned |
 | 3 | `dedupe-enrich`: `dedupe.py`, then the email waterfall and verification | — |
 | 4 | `segment-and-prioritize`: `score.py`, then write rows to Email (and LinkedIn for T1/T2) as `Qualified` | Glance at the T1 list and its reasons |
-| 5 | `write-outreach`: a personalized E1 for every person; T1 also gets a brief; T2/T3 go into V1–V4 tests | **You review, edit and send each T1** · T2 and T3: **you approve the batch launch** (no per-email review) |
+| 5 | `write-outreach`: a personalized E1 for every person; T1 also gets a brief; T2/T3 go into V1–V3 tests | **You review, edit and send each T1** · T2 and T3: **you approve the batch launch** (no per-email review) |
 | 6 | `sending-guardrails`: pre-flight checklist, `send_plan.py` budget, staged launch | **The human launches** the test in the sending tool |
 | 7 | `tracker-sync`: rows → `Queued` / `In sequence` | — |
 

@@ -5,13 +5,13 @@ description: Classify every reply to outbound email or LinkedIn, turn positives 
 
 # Reply handling
 
-The goal of every positive reply is **a demo on our CPO's calendar**. Positive replies get an answer fast, in a human voice, with a way to book. Negative ones get a clean, polite exit.
+The goal of every positive reply is **a demo on the CPO's calendar**. Positive replies get an answer fast, in a human voice, with a way to book. Replies go out from the CPO's account in the first person ("Happy to, I'll run it live with you"). Negative ones get a clean, polite exit.
 
 ## Classify
 
 | Reply type | What it looks like | Response | Tracker update |
 |---|---|---|---|
-| **Positive** | "Sure", "send it", "1", "how does it work?", asks for access | **A person replies within 30 minutes during work hours.** Offer 2 specific times from the CPO's calendar **and** the booking link. If they asked for the list (V2), send it the same day with the same demo invite. | `Replied`, Reply type `Positive` → `Demo booked` when it's on the calendar |
+| **Positive** | "Sure", "send it", "how does it work?", asks for access | **A person replies within 30 minutes during work hours.** Offer 2 specific times from the CPO's calendar **and** the booking link. If they asked for the list (V2), send it the same day with the same demo invite. | `Replied`, Reply type `Positive` → `Demo booked` when it's on the calendar |
 | **Question** | "How is this different from X?", "where's the data from?" | Answer in 2–3 sentences using only facts from config, then offer the demo: "easiest to see on your own search, 20 min?" + 2 times | `Replied`, `Question` |
 | **Not now** | "Maybe next quarter", "no budget" | Thank them, set a date to check back, and don't pitch again | `Finished no reply`, Next touch +90 days, `Not now` |
 | **Negative** | "Not interested", "we use X and like it" | One polite line, no argument, no counter-pitch | `Disqualified`, `Negative` |
