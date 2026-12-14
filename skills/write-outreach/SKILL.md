@@ -20,7 +20,7 @@ Read first, every time:
 1. **Write to one person about one problem they have now.** The signal that put them on the list is the reason to write; use it.
 2. **Make the email about their work, not our product.** Open on them or their job; the ask is about their time and their way of working, never a promised result.
 3. **Every claim is true and in config.** No invented numbers or customers. No search is run per person before sending, so email 1 never quotes a result count.
-4. **Short, plain, human.** Three short paragraphs at most, 50–80 words, one ask plus the booking link (every email), a short lowercase subject, often a question (`copy-rules.md`). Details in `references/copy-rules.md`.
+4. **Short, plain, human.** Two short paragraphs, 50–80 words, one ask plus the booking link (every email), a short lowercase subject, often a question (`copy-rules.md`). Details in `references/copy-rules.md`.
 5. **Count demos booked, not replies.** A version that gets more "no thanks" isn't winning. See `references/ab-test.md`.
 6. **Test big things.** At our volume only big differences show up, so test the ask (V1–V3) and the source before wording.
 
@@ -33,7 +33,7 @@ Read first, every time:
 | Tier 1, posted the pain or asked for a tool | Human-written; answer first, then the demo | T1 manual |
 | Unsure who owns it | Routing: "who handles sourcing there?" | E2 or the breakup |
 
-**Every email carries the booking link, E1 included**, as its last line ("Or grab any time here: {{booking_link}}"), tagged with test + V. It's the only link in the email. Every reply to a positive gets it too, with two real times.
+**Every email carries the booking link, E1 included**, at the end of the last paragraph ("Grab any time here: {{booking_link}}"), tagged with test + V. It's the only link in the email. Every reply to a positive gets it too, with two real times.
 
 ## Tier 1: Claude drafts, you edit and send
 T1 people showed real buying intent, so they get a message that reads as personally written. Claude does the research and the first draft; you make it yours. For each T1 row in the Notion **T1 review queue** view, put a brief **and a full draft** in the row's page body:

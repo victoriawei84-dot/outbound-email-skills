@@ -5,11 +5,10 @@ These are starting drafts. They must pass `copy-rules.md` and be filled in from 
 Angle IDs match the `Angle` field in the Notion Email and LinkedIn databases. This file is the template library; Notion holds no copy.
 
 ## How an email is built
-Every E1 is **three short paragraphs, never more**:
+Every E1 is **two short paragraphs**, then the sign-off:
 
-1. **Them + what Constants is.** The first line (about them, or about their job: see "Three kinds of first line"), then the intro in the same paragraph: "I'm building Constants: you describe who you need in a sentence and get the people with contact info." (BD: "…and get the list with emails.") The same intro LinkedIn uses.
-2. **Demo line + the ask.** "We can run a search live together and find some hidden gems." (the same in every E1 and every V), then the row's V ask, word for word, so the test stays fair.
-3. **Booking line:** "Or grab any time here: {{booking_link}}", the only link.
+1. **Them + what Constants is + the demo line.** The first line (about them, or about their job: see "Three kinds of first line"), the intro ("I'm building Constants: you describe who you need in a sentence and get the people with contact info."; BD: "…and get the list with emails.", the same intro LinkedIn uses), then "We can run a search live together and find some hidden gems." (the same in every E1 and every V).
+2. **The ask + the booking link.** The row's V ask, word for word so the test stays fair, then "Grab any time here: {{booking_link}}", the only link.
 
 **Voice: first person.** Every email goes out from the CPO's own account, so the CPO is "I", never the CPO in the third person.
 
@@ -50,38 +49,30 @@ Rules in `copy-rules.md` → Subject lines. Each V has a default subject per kin
 **Recruiter · V1**
 > subject: less time sourcing?
 >
-> Hi {{first_name}}, sourcing is usually the slowest part of filling a role: hours of searching, then guessing at emails. I'm building Constants: you describe who you need in a sentence and get the people with contact info.
+> Hi {{first_name}}, sourcing is usually the slowest part of filling a role: hours of searching, then guessing at emails. I'm building Constants: you describe who you need in a sentence and get the people with contact info. We can run a search live together and find some hidden gems.
 >
-> We can run a search live together and find some hidden gems. Interested in cutting the time you spend sourcing? Happy to show you how it works in 20 minutes.
->
-> Or grab any time here: {{booking_link}}
+> Interested in cutting the time you spend sourcing? Happy to show you how it works in 20 minutes. Grab any time here: {{booking_link}}
 
 **Recruiter · V2**
 > subject: sourcing still manual?
 >
-> Hi {{first_name}}, sourcing is usually the slowest part of filling a role: hours of searching, then guessing at emails. I'm building Constants: you describe who you need in a sentence and get the people with contact info.
+> Hi {{first_name}}, sourcing is usually the slowest part of filling a role: hours of searching, then guessing at emails. I'm building Constants: you describe who you need in a sentence and get the people with contact info. We can run a search live together and find some hidden gems.
 >
-> We can run a search live together and find some hidden gems. How are you sourcing for hard-to-fill roles right now? If it's mostly manual searching, I'd like to show you a faster way. 20 minutes?
->
-> Or grab any time here: {{booking_link}}
+> How are you sourcing for hard-to-fill roles right now? If it's mostly manual searching, I'd like to show you a faster way. 20 minutes? Grab any time here: {{booking_link}}
 
 **Recruiter · V3**
 > subject: faster shortlists?
 >
-> Hi {{first_name}}, sourcing is usually the slowest part of filling a role: hours of searching, then guessing at emails. I'm building Constants: you describe who you need in a sentence and get the people with contact info.
+> Hi {{first_name}}, sourcing is usually the slowest part of filling a role: hours of searching, then guessing at emails. I'm building Constants: you describe who you need in a sentence and get the people with contact info. We can run a search live together and find some hidden gems.
 >
-> We can run a search live together and find some hidden gems. Would a 20-minute look be useful?
->
-> Or grab any time here: {{booking_link}}
+> Would a 20-minute look be useful? Grab any time here: {{booking_link}}
 
 **BD · V1**
 > subject: less time on lists?
 >
-> Hi {{first_name}}, building a prospect list usually means hours in a database, then emails that bounce. I'm building Constants: you describe who you need in a sentence and get the list with emails.
+> Hi {{first_name}}, building a prospect list usually means hours in a database, then emails that bounce. I'm building Constants: you describe who you need in a sentence and get the list with emails. We can run a search live together and find some hidden gems.
 >
-> We can run a search live together and find some hidden gems. Interested in cutting the time you spend building lists? Happy to show you how it works in 20 minutes.
->
-> Or grab any time here: {{booking_link}}
+> Interested in cutting the time you spend building lists? Happy to show you how it works in 20 minutes. Grab any time here: {{booking_link}}
 
 BD · V2 and V3 swap in the BD ask and subject from the tables above.
 
@@ -92,7 +83,7 @@ Other list-only first lines, to rotate so a batch isn't identical (pick one per 
 ---
 
 ## Signal angles (T1, T2, and T3 with a company fact)
-Each angle gives the **subject** and the **first line**. The body is then the same three paragraphs as above: first line + intro, demo line + the row's V ask, booking line.
+Each angle gives the **subject** and the **first line**. The body is then the same two paragraphs as above: first line + intro + demo line, then the row's V ask + booking line.
 
 ### R0 / B0 · Answer the question (T1 only: they asked which tool to use)
 Use when the signal is a question like "best sourcing tool?", "what's your recruiting/sales tech stack?", "alternative to {{competitor}}?". Always drafted for a human to edit; never mass-sent.
@@ -104,9 +95,7 @@ Use when the signal is a question like "best sourcing tool?", "what's your recru
 Subject: `your {{tool_type}} question`
 > Hi {{first_name}}, saw you asking about {{their_question_paraphrased}}. Short answer from someone who builds in the space: {{one_honest_line}}.
 >
-> If it helps, I'm happy to show you how Constants works in 20 minutes, so you have one more option to compare.
->
-> Or grab any time here: {{booking_link}}
+> If it helps, I'm happy to show you how Constants works in 20 minutes, so you have one more option to compare. Grab any time here: {{booking_link}}
 
 Rules: name real alternatives honestly (never trash a competitor); keep Constants one option among several; if Constants isn't a fit for what they asked, say so and stop.
 
