@@ -3,7 +3,7 @@
 The goal is **demos booked on the CPO's calendar** (emails go out from the CPO's account, in the first person). Everything here serves one question: **which email gets the most demos booked per 100 people contacted?**
 
 ## What a test is
-A **test** = about 80 people from **one source and one persona**, split at random across **three versions of email 1 (V1–V3)**. Steps 2–4 are the same for everyone in the test, so any difference comes from email 1.
+A **test** = about 80 people from **one source and one persona**, split at random across **three versions of email 1 (V1–V3)**. E2 and the E3 breakup are the same for everyone in the test, so any difference comes from email 1.
 
 - Name: `{R|B}-{nn} {signal}`, e.g. `R-03 open-roles`, `B-05 review-apollo`. R = recruiters, B = BD. A new batch of the same source gets the next number.
 - In the sending tool (Instantly / Smartlead) one test is one "campaign" with three step-1 variants. Turn **auto-optimize off**: at our volume it picks winners from noise.
@@ -28,7 +28,7 @@ Results are counted from the Notion **Email** rows (Test × V) and copied weekly
 |---|---|---|
 | Contacted | got email 1 | denominator |
 | Opened | opened at least once (tracking pixel) | deliverability check only |
-| Clicked | clicked the booking link (E2 onward) | interest check |
+| Clicked | clicked the booking link (any email) | interest check |
 | Replies | any human reply (no OOO, no bounce) | — |
 | **Positives** | wants the demo, wants the list, or asks a real question | early signal |
 | **Demos booked** | a demo is on the CPO's calendar | **the winner metric** |
@@ -41,7 +41,7 @@ Report every rate with its count: "2 demos of 80 contacted", never just "2.5%".
 The sending tool can track both: opens with an invisible pixel, clicks by rewriting the link.
 
 - **Opens are unreliable.** Apple Mail and some security filters "open" every email automatically, and some clients block the pixel, so open rates are inflated and noisy. Use them only to spot a deliverability problem: **a test under ~20% opens is probably landing in spam.** Pause it and check before blaming the copy. Never pick a winning V by opens.
-- **Clicks** only exist from E2 on, because email 1 has no link. The only link we send is the booking link to my (the CPO's) calendar.
+- **Clicks** count from E1 on: every email carries the booking link to my (the CPO's) calendar, and it's the only link we send.
 - **Use a custom tracking domain** (a CNAME on each sending domain, set up in the sending tool). The tool's shared tracking domain hurts deliverability.
 - **Tag the booking link** per test and V (e.g. `?utm_campaign=R-03&utm_content=V2`), so the booking tool tells us which email produced the demo even when click tracking misses it.
 - Each day `tracker-sync` copies Opened / Clicked from the sending tool onto the Email row.
@@ -62,7 +62,7 @@ The sending tool can track both: opens with an invisible pixel, clicks by rewrit
 
 ## New-test checklist
 - [ ] One source, one persona, ~80 verified people, deduped against Notion and the do-not-contact list
-- [ ] V1–V3 written for this test's signal; steps 2–4 shared; booking link tagged with test + V
+- [ ] V1–V3 written for this test's signal; E2 and the breakup shared; booking link tagged with test + V
 - [ ] Random split, auto-optimize off, open + click tracking on with the custom tracking domain
 - [ ] Every Email row has Test and V set; one Experiment row per V with `Source query`
 - [ ] The CPO's calendar has enough open demo slots for the week

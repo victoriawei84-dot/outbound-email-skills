@@ -18,7 +18,7 @@ Read first, every time:
 1. **Write to one person about one problem they have now.** The signal that put them on the list is the reason to write; use it.
 2. **Make the demo about their search, not our product.** "See it on your {{open_role}} role" beats "see a demo of Constants".
 3. **Every claim is true and in config.** No invented numbers or customers. No search is run per person before sending, so email 1 never quotes a result count.
-4. **Short, plain, human.** 50–80 words, no links in E1, one ask, lowercase 2–4 word subject. Details in `references/copy-rules.md`.
+4. **Short, plain, human.** 50–80 words, one ask plus the booking link (every email), lowercase 2–4 word subject. Details in `references/copy-rules.md`.
 5. **Count demos booked, not replies.** A version that gets more "no thanks" isn't winning. See `references/ab-test.md`.
 6. **Test big things.** At our volume only big differences show up, so test the ask (V1–V3) and the source before wording.
 
@@ -29,9 +29,9 @@ Read first, every time:
 | Offer, one-line reply | Your role: "Send me the role that's hardest to fill right now, and I'll run it live with you." On a reply: two real times + the booking link | V2 |
 | Lowest friction (Gong: best for a first cold touch) | Interest: "Would it be useful to see this on your {{open_role}} search?" On a yes: two real times + the booking link | V3 |
 | Tier 1, posted the pain or asked for a tool | Human-written; answer first, then the demo | T1 manual |
-| Unsure who owns it | Routing: "who handles sourcing there?" | E3 |
+| Unsure who owns it | Routing: "who handles sourcing there?" | E2 or the breakup |
 
-The booking link never goes in email 1. It goes in E2 onward and in every reply to a positive.
+**Every email carries the booking link, E1 included**, as its last line ("Or grab any time here: {{booking_link}}"), tagged with test + V. It's the only link in the email. Every reply to a positive gets it too, with two real times.
 
 ## Tier 1: Claude drafts, you edit and send
 T1 people showed real buying intent, so they get a message that reads as personally written. Claude does the research and the first draft; you make it yours. For each T1 row in the Notion **T1 review queue** view, put a brief **and a full draft** in the row's page body:
@@ -58,7 +58,7 @@ Steps, per test (`references/ab-test.md`: one source × one persona, ~80 people,
 3. **Make it sound human:** run a humanize pass (`humanize-writing` or `humanizer`) on every email, then re-check that no claim was added. Read the batch in groups of 20 that share a V: identical sentence shapes across the batch are a tell, so vary them.
 4. Fill every variable; use fallbacks. If not even a company-level fact can be found, mark the row `Needs data` and skip it rather than send a generic email.
 5. Score with the QA checklist in `copy-rules.md`. **Under 85 → rewrite once; still under 85 → drop the row from this batch** and note why.
-6. Put the E1 in the row's page body and set Status to `Draft ready`. Steps 2–4 are shared by all V's in the test; tag the booking link with test + V.
+6. Put the E1 in the row's page body and set Status to `Draft ready`. E2 and E3 are shared by all V's in the test; tag the booking link with test + V.
 7. **Launch review:** give the human one summary per batch: test name, tier, row count, V split, 10 sample emails picked at random (5 T2 + 5 T3 if both are in the batch), and every row rewritten or skipped. They take a final look (any row in the **Ready to approve** view) and approve the launch once. Then all rows move to `Approved` and load into the sending tool with the personalized E1 per person. Random split, **auto-optimize off**, open + click tracking on.
 
 ## Reading results
@@ -74,15 +74,16 @@ Steps, per test (`references/ab-test.md`: one source × one persona, ~80 people,
 5. Humanize pass (`humanize-writing` or `humanizer`), then re-check that no claims were added.
 6. Add it to `references/angles.md` marked `(testing)`, and remove the mark after human approval.
 
-## Follow-up sequence (shared across V1–V3)
-| Step | Day | Thread | Job | Length |
+## Sequence: 3 emails (shared across V1–V3)
+| Step | When | Thread | Job | Length |
 |---|---|---|---|---|
-| E1 | 0 | new | the version's ask, no link | 50–80 words (T1 up to 100) |
-| E2 | 3 | same thread | new reason + the demo with my booking link | 30–60 words |
-| E3 | 7 | **new thread, new subject** | cost angle + routing question + booking link | 30–50 words |
-| E4 | 14 | new thread | close the file, no link | 1–2 sentences |
+| E1 | day 0 | new | the version's ask + booking link | 50–80 words (T1 up to 100) |
+| E2 | +3 business days | same thread | one new reason + the demo + booking link | 30–60 words |
+| E3 breakup | +7 business days after E2 (about 2 weeks in) | new thread, short subject | says it's the last note; yes / not now / someone else; booking link | 2–3 sentences |
 
-LinkedIn for T1/T2 runs alongside, through the LinkedIn repo ([outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills)). Every follow-up brings something new; never "just bumping this".
+- **Already contacted on LinkedIn** (an InMail or DMs with no reply, see the LinkedIn repo): **2 emails only**, E1 making a different point from the LinkedIn message, then the E3 breakup 7 business days later. Never "I messaged you on LinkedIn".
+- **Any reply on any channel stops everything.** Out of office pauses it until they're back. "Not now" gets a check-back date; "no" means no further contact.
+- Every follow-up brings something new and stands alone; never "just bumping this".
 
 ## References
 | File | Use it for |

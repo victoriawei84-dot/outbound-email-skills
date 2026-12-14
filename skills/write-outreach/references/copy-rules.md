@@ -10,12 +10,13 @@ These rules came from reading 10+ published cold-email skill sets (see the READM
 ## Structure of a first email
 1. **Line 1: their situation.** A trigger or signal tied to the problem we solve. It should read as true about *them* and nobody else. It doubles as the inbox preview text.
 2. **Lines 2–3: the bridge.** What we do about that problem, in plain words, plus one specific proof point taken from `product.proof_points`. Never invent numbers, customer names or results.
-3. **Last line: one low-effort question.** Answerable in 5 words or fewer.
-4. **Footer** (added by the sending tool): name, company, address, and the opt-out line.
+3. **The ask: one low-effort question.** Answerable in 5 words or fewer.
+4. **Booking line** (every email): "Or grab any time here: {{booking_link}}". The only link in the email.
+5. **Footer** (added by the sending tool): name, company, address, and the opt-out line.
 
 ## Length
 - **E1:** 50–80 words for T2/T3, up to 100 for T1 when the personal detail earns it. Sources ranged from under 75 to 125; most landed at 50–90.
-- **Follow-ups:** each one shorter than the one before. E4 is 1–2 sentences.
+- **Follow-ups:** E2 is shorter than E1. The E3 breakup is 2–3 sentences.
 - **Reading level:** short words and short sentences, about grade 5–6. The email should read well on a phone without scrolling.
 
 ## Voice
@@ -32,13 +33,13 @@ These rules came from reading 10+ published cold-email skill sets (see the READM
 | Direct demo | "Worth 20 minutes? I can run your {{open_role}} search live with you." | V1 |
 | Your role (offer) | "Send me the role that's hardest to fill right now, and I'll run it live with you." | V2. An offer they can take with a one-line reply; nothing is searched before sending |
 | Interest | "Would it be useful to see this on your {{open_role}} search?" | V3. Gong Labs (304K emails): interest asks book the most meetings on a first cold touch |
-| Two times | "{{time_1}} or {{time_2}}, 20 minutes?" | Only after they show interest (replies, E2), never in E1. Real open slots on my calendar only |
-| Routing | "Is this you, or someone else on the team?" | BD lookalikes where ownership is unclear; E3 |
-| Booking link | "Grab any time here: {{booking_link}}" | E2 and E3, and every reply to a positive. Never E1. |
+| Two times | "{{time_1}} or {{time_2}}, 20 minutes?" | Only in replies, after they show interest. Real open slots on my calendar only |
+| Routing | "Is this you, or someone else on the team?" | BD lookalikes where ownership is unclear; E2 or the breakup |
+| Booking link | "Or grab any time here: {{booking_link}}" | **Every email (E1, E2, E3)**, after the ask, and every reply to a positive |
 
 Always frame the demo as **their** search, run live by me (first person: the email comes from the CPO's account), not a product tour. Never refer to the CPO in the third person. "A demo of Constants" is the weakest version of this ask.
 
-**Never in E1:** the booking link, any link at all, or an attachment.
+**Links:** the booking link is the only link in any email. No website link, no other links, no attachments.
 
 ## Subject lines
 - 2–4 words, all lowercase, written like an internal email. A colleague could plausibly have sent it.
@@ -60,11 +61,11 @@ Always frame the demo as **their** search, run live by me (first person: the ema
 - **Personalized first lines** (every tier) make every send unique by construction.
 - **Every merge variable needs a fallback** that still reads naturally, e.g. `{{open_role|the roles you're hiring for}}`. If a required variable is missing and has no fallback, skip the row. Never send a blank.
 
-## Follow-ups
-- Each one **stands alone** (a new reader should understand it) and adds something new: a different angle, a proof point, a resource or a question.
-- Rotate the offer: save time → make money → save money. Never repeat the E1 argument.
-- E2 goes in the same thread with no subject. E3 is a **new thread** with a new subject. E4 is a short close: "Should I close the file on this?" or a routing ask.
-- If they answer E4 with "no", honor it with no further contact.
+## Follow-ups (E2 and the E3 breakup)
+- Each one **stands alone** (a new reader should understand it) and adds something new: a different angle, a proof point, a resource or a question. Never repeat the E1 argument.
+- E2 goes in the same thread with no subject, 3 business days after E1.
+- E3 is the **breakup**: a new thread with a short subject, 7 business days after E2. It says plainly it's the last note, offers one-word replies (no / not now / someone else), and keeps the booking link for a late yes. No guilt, no fake deadline, no "close the file".
+- If they answer "no", no further contact. "Not now": ask when, set `Next touch` to that date.
 
 ## Tests before anything ships
 1. **Swap test:** put a different person's name and company in. If it still makes sense, the personalization isn't doing anything. Rewrite line 1.
@@ -81,7 +82,7 @@ Always frame the demo as **their** search, run live by me (first person: the ema
 | Proof is specific and real (from config) | 10 |
 | One CTA, answerable in 5 words or fewer | 15 |
 | Within the length limit; reads on a phone | 10 |
-| No banned words, no em dashes, no links in E1 | 10 |
+| No banned words, no em dashes, one link only (the booking link) | 10 |
 | Subject follows the rules and matches the body | 10 |
 | Passes the swap, deletion and claim tests | 10 |
 

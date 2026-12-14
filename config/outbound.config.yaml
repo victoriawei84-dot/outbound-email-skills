@@ -17,14 +17,14 @@ goal: demos_booked             # the winner metric in every A/B test
 
 demo:
   host: sender                 # the CPO sends every email from their own account and runs the demo; copy is first person ("I can run your search live with you")
-  booking_link: TODO           # Calendly / Cal.com link on the CPO's calendar; E2 onward and replies only
+  booking_link: TODO           # Calendly / Cal.com link on the CPO's calendar; in every email (E1, E2, E3) and replies
   length_min: 20
   what_they_see: "a live Constants search for one of their real open roles (recruiters) or target lists (BD)"
   weekly_capacity: TODO        # demo slots the CPO can hold per week; outbound volume is planned against it
 
 tracking:
   opens: true                  # diagnostic only: Apple Mail etc. inflate opens; never pick a winner by opens
-  clicks: true                 # only the booking link (E2 onward)
+  clicks: true                 # only the booking link (every email); use a custom tracking domain
   custom_tracking_domain: TODO # e.g. track.tryconstants.com, CNAME set in the sending tool
   low_open_alert_pct: 20       # a test under this open rate is probably in spam: pause and check
   utm_on_booking_link: true    # ?utm_campaign={test}&utm_content={V}

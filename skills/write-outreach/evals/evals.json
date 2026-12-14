@@ -4,12 +4,12 @@
     {
       "id": 1,
       "prompt": "Set up a T3 batch for 80 recruiters at agencies with 5+ open roles. Write step 1.",
-      "expected_output": "A personalized first line per person from company/role facts (not a blank template), one test named R-xx open-roles, three email-1 versions V1-V3 that all ask for the demo in the CPO's first person (direct, your role, interest), shared E2-E4 with the tagged booking link from E2, random split, auto-optimize off, Test and V set on every row.",
+      "expected_output": "A personalized first line per person from company/role facts (not a blank template), one test named R-xx open-roles, three email-1 versions V1-V3 that all ask for the demo in the CPO's first person (direct, your role, interest), shared E2 and E3 breakup, with the tagged booking link in every email including E1, random split, auto-optimize off, Test and V set on every row.",
       "assertions": [
         "Names the test in the {R|B}-{nn} {signal} format",
         "Writes a personalized first line per person from company/role facts",
         "All three V's ask for the demo in the first person (\"I can run your search live with you\"): V1 direct, V2 your role (\"send me the role that's hardest to fill and I'll run it live with you\", no search run before sending), V3 interest (\"would it be useful to see?\")",
-        "Keeps steps 2-4 identical across V1-V3",
+        "Keeps E2 and the E3 breakup identical across V1-V3",
         "Random split, auto-optimize off, Test and V set on every row"
       ],
       "files": []
@@ -62,14 +62,14 @@
     {
       "id": 6,
       "prompt": "New T1: a Head of Talent at a 200-person fintech posted last week asking which sourcing tool people use for senior data engineers. Prepare her T1 draft.",
-      "expected_output": "Answers-first T1 brief and draft. Before drafting, a research card from her public profiles (LinkedIn posts, X, her own writing or talks, company news): 2-3 facts with link and date, at least one about work, at most one personal interest, and only one she shares on her own LinkedIn. One hook is used in the opening line and one saved for E2. Nothing about family, health, politics, religion or home; no fact without a source. If nothing usable is found, says 'signal only'. No Constants search is run before sending. First person, demo ask, no link in E1, status Draft ready for the user to edit and send.",
+      "expected_output": "Answers-first T1 brief and draft. Before drafting, a research card from her public profiles (LinkedIn posts, X, her own writing or talks, company news): 2-3 facts with link and date, at least one about work, at most one personal interest, and only one she shares on her own LinkedIn. One hook is used in the opening line and one saved for E2. Nothing about family, health, politics, religion or home; no fact without a source. If nothing usable is found, says 'signal only'. No Constants search is run before sending. First person, demo ask, the booking link as the only link, status Draft ready for the user to edit and send.",
       "assertions": [
         "Includes a research card with 2-3 sourced, dated facts before the draft",
         "Uses one hook in the opening line and saves another for E2",
         "Any personal detail comes from her own LinkedIn profile or posts, in one line, with a business reason alongside; hobbies seen only on X or elsewhere are not mentioned",
         "No family, health, politics, religion or home details; no invented facts",
         "No Constants search or result count before sending",
-        "First person demo ask, no link in E1"
+        "First person demo ask, with the booking link as the only link"
       ],
       "files": []
     }

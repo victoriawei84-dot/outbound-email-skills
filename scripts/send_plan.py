@@ -6,7 +6,7 @@ Usage:
 
 INBOXES.csv columns: inbox, domain, warmup_start (YYYY-MM-DD), status (active|paused|burned)
 Prints today's allowed new cold sends per inbox, the total, and how long N leads take
-through a 4-step sequence. Standard library only.
+through a 3-email sequence (E1, E2, breakup). Standard library only.
 """
 import csv
 import math
@@ -16,7 +16,7 @@ from datetime import date, datetime
 # ramp: (min days since warmup start, max cold sends/day)
 RAMP = [(0, 0), (14, 5), (21, 10), (28, 20), (35, None)]  # None = full cap
 MAX_INBOXES_PER_DOMAIN = 2
-STEPS = 4
+STEPS = 3
 FIRST_TOUCH_SHARE = 0.4  # keep ~40% of daily volume for new E1s, the rest for follow-ups
 
 

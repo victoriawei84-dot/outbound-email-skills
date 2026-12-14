@@ -84,8 +84,8 @@ One channel at a time per person, matching the LinkedIn repo: **T1 = LinkedIn Tr
 | | 1st channel | Then email when… | No or invalid email |
 |---|---|---|---|
 | **T1** | LinkedIn **InMail**, the same day | no InMail credit is left (email straight away), or the InMail gets no reply in 3 days. Manual email you review | InMail only; if no credits, wait for them |
-| **T2** | LinkedIn **invite** with a short note, within the caps (15 a day, 80 a week) | they're over the invite caps (email straight away), the invite isn't accepted in 10 days, or no reply after DM3. Personalized 4-step sequence | LinkedIn only |
-| **T3** | **Email**: personalized 4-step sequence | — | Park; no LinkedIn invites on T3 |
+| **T2** | LinkedIn **invite** with a short note, within the caps (15 a day, 80 a week) | they're over the invite caps (email straight away), the invite isn't accepted in 10 days, or no reply after DM3. Personalized 3-email sequence | LinkedIn only |
+| **T3** | **Email**: personalized 3-email sequence | — | Park; no LinkedIn invites on T3 |
 
 Catch-all addresses go in a small separate batch from one inbox; watch the bounce. Write T1 and T2 people to the Notion LinkedIn database with Stage `To connect` and their Track (T1 → `A Intent`, T2 → `B Signal`); the LinkedIn repo ([outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills)) sends them back here, with `Channel` set to `Email`, when they move to email. The email never says "I messaged you on LinkedIn".
 

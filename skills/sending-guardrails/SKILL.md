@@ -56,7 +56,7 @@ Record each pause in the inbox's row in Notion, with the date and reason.
 ## 4. Content rules that protect deliverability
 
 - Plain text. No images, no attachments, no HTML templates.
-- **No links in email 1**, including the website. The CPO's booking link goes in E2 onward and in replies, one link per email at most.
+- **One link per email: the CPO's booking link**, in every email (E1 included) and in replies. No website or other links. Use a custom tracking domain for click tracking, or turn click tracking off and rely on the UTM tags on the booking link. If a new domain's placement drops during warmup, pull the link from E1 for that domain until it recovers.
 - **Open tracking off** (the tracking pixel hurts placement). Track replies, not opens.
 - **No identical bodies at scale:** each angle has 2–3 variants, spintax on the greeting, connector and sign-off, and a personalized first line on every email. No single variant goes above ~200 sends a day across all inboxes.
 - **Never write "free" in a subject or in E1.** Subjects contain no `$`, `%` or `!`, and no spam-tier words.
@@ -83,6 +83,6 @@ Record each pause in the inbox's row in Notion, with the date and reason.
 - [ ] Do-not-contact list and existing-customer list applied
 - [ ] 2+ angles × 2–3 variants loaded; spintax renders correctly in the preview
 - [ ] Test sends to a personal Gmail and an Outlook account land in Primary / Focused
-- [ ] Footer with address and opt-out present; no link in E1; open tracking off
+- [ ] Footer with address and opt-out present; one link per email (the booking link); open tracking off
 - [ ] Sending window set to the recipient's timezone, weekdays only
 - [ ] Unsubscribe and bounce handling wired to the do-not-contact list and the tracker
