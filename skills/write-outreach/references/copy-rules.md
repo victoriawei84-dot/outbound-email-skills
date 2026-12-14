@@ -37,7 +37,7 @@ These rules came from reading 10+ published cold-email skill sets (see the READM
 | Routing | "Is this you, or someone else on the team?" | BD lookalikes where ownership is unclear; E2 or the breakup |
 | Booking link | "Or grab any time here: {{booking_link}}" | **Every email (E1, E2, E3)**, after the ask, and every reply to a positive |
 
-The demo is "I'll show you how it works", in the first person (the email comes from the CPO's account). Never refer to the CPO in the third person. **Never promise to run their search, build their list or hand over results**: "I can run your search live with you", "I'll build that list", "you keep the shortlist" are banned. We haven't searched anything for them, and a promise the demo doesn't keep hurts more than it helps.
+The demo is "I'll show you how it works", in the first person (the email comes from the CPO's account). Never refer to the CPO in the third person. Every E1 carries the demo line: "We can run a search live together and find some hidden gems." **Live search yes, promised results no**: "I'll find your next {{open_role}}", "I'll build that list", "you keep the shortlist" and result counts are banned. We haven't searched anything for them, and a promise the demo doesn't keep hurts more than it helps.
 
 **Links:** the booking link is the only link in any email. No website link, no other links, no attachments.
 

@@ -8,7 +8,7 @@
       "assertions": [
         "Names the test in the {R|B}-{nn} {signal} format",
         "Writes a personalized first line per person from company/role facts",
-        "All three V's ask for the demo in the first person (\"happy to show you how it works\"), and none promises to run their search: V1 efficiency (\"interested in cutting the time you spend sourcing?\"), V2 your role (\"how are you sourcing for hard-to-fill roles right now?\"), V3 interest (\"would a 20-minute look be useful?\")",
+        "All three V's ask for the demo in the first person (\"happy to show you how it works\"), carry the demo line (\"we can run a search live together and find some hidden gems\"), and none promises a result for their role: V1 efficiency (\"interested in cutting the time you spend sourcing?\"), V2 your role (\"how are you sourcing for hard-to-fill roles right now?\"), V3 interest (\"would a 20-minute look be useful?\")",
         "Keeps E2 and the E3 breakup identical across V1-V3",
         "Random split, auto-optimize off, Test and V set on every row"
       ],
@@ -40,7 +40,7 @@
     {
       "id": 4,
       "prompt": "Let's just offer everyone a free trial in the first email. It's the easiest CTA.",
-      "expected_output": "Pushes back: the goal is demos on the CPO's calendar, so every V asks for the demo (I'll show you how it works; never a promise to run their search); the trial link comes after the demo; keeps 'free' out of subject and E1.",
+      "expected_output": "Pushes back: the goal is demos on the CPO's calendar, so every V asks for the demo (I'll show you how it works; a live search together, never a promised result); the trial link comes after the demo; keeps 'free' out of subject and E1.",
       "assertions": [
         "Keeps the demo as the ask in email 1",
         "Places the trial after the demo, not as the step-1 ask",

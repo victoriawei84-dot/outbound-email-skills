@@ -58,4 +58,4 @@ Credits are limited, so the signals marked `rotation` don't all run every week. 
 - **Add** a signal only with an ID, a query, a cadence and a source label. Scoring reads the label.
 
 ## No per-person searches
-We don't run a prospect's own search before writing to them, and emails never promise to run one. The demo shows how Constants works. Emails never quote a result count.
+We don't run a prospect's own search before writing to them, and emails never promise a result for them. In the demo we run a search live together. Emails never quote a result count.

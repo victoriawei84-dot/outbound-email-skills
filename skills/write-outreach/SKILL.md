@@ -12,9 +12,9 @@ Read first, every time:
 ## The goal
 **Book as many demos on the CPO's calendar as possible.** Every email ends in a step toward that demo. A trial signup is nice; a demo is the target.
 
-**Every email is sent from the CPO's own account, so it's written in the first person:** "Happy to show you how it works", never the CPO in the third person. What the demo is (say it this way): **20 minutes where I show them how Constants works.**
+**Every email is sent from the CPO's own account, so it's written in the first person:** "Happy to show you how it works", never the CPO in the third person. What the demo is (say it this way): **20 minutes where I show them how Constants works and we run a search live together** ("We can run a search live together and find some hidden gems.").
 
-**Never promise to run their search.** No "I can run your search live with you", "I'll build your list" or "you keep the shortlist". We haven't searched anything for them, and a result we promise but can't deliver in the demo does more harm than no promise.
+**Live search yes, promised results no.** Every E1 carries the demo line "We can run a search live together and find some hidden gems." It says what we'll do together, not what they'll get. Still banned: anything that promises a result for their specific role or list ("I'll find your next {{open_role}}", "I'll build your list", "you keep the shortlist", any result count). We haven't searched anything for them, and a result we promise but can't deliver does more harm than no promise.
 
 ## Principles
 1. **Write to one person about one problem they have now.** The signal that put them on the list is the reason to write; use it.
@@ -40,7 +40,7 @@ T1 people showed real buying intent, so they get a message that reads as persona
 1. **Signal:** what they said or did, a link, and the date. Quote it exactly, at most 2 sentences.
 2. **Research card** (about 5 minutes, [social-research.md](references/social-research.md)): look through their public LinkedIn, X, own writing, talks and company news for 2–3 facts, each with a link and date, at least one about work and optionally one personal interest, only if they share it on their own LinkedIn (never from X, Instagram or elsewhere). Pick the hook to use and keep the other for E2. If nothing usable turns up, write "signal only".
 3. **Read:** in one line, what problem the signal points to, and how sure we are.
-4. **Two opening-line options**, one built on the signal and one on the research hook, each passing the swap test. Nothing is searched in Constants before sending, and nothing is promised about their search.
+4. **Two opening-line options**, one built on the signal and one on the research hook, each passing the swap test. Nothing is searched in Constants before sending, and no result is promised for their role.
 5. **Suggested ask** from the table above (the V's ask, or for R0/B0 the "one more option to compare" line), plus whether they also go to LinkedIn (handled in the LinkedIn repo).
 6. **Watch-outs**, per `references/personalization.md`.
 7. **The draft:** a complete E1 (up to 100 words) built on the best opening line, Mark anything you're unsure of with `[check]`.

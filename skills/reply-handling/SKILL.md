@@ -11,7 +11,7 @@ The goal of every positive reply is **a demo on the CPO's calendar**. Positive r
 
 | Reply type | What it looks like | Response | Tracker update |
 |---|---|---|---|
-| **Positive** | "Sure", "send it", "how does it work?", asks for access | **A person replies within 30 minutes during work hours.** Offer 2 specific times from the CPO's calendar **and** the booking link. If they answered the V2 question (how they source or build lists today), thank them and say the demo will show how that would look in Constants, with the same times and link. Never promise to run their search. | `Replied`, Reply type `Positive` → `Demo booked` when it's on the calendar |
+| **Positive** | "Sure", "send it", "how does it work?", asks for access | **A person replies within 30 minutes during work hours.** Offer 2 specific times from the CPO's calendar **and** the booking link. If they answered the V2 question (how they source or build lists today), thank them and say the demo will show how that would look in Constants, with the same times and link. We can run a search live together, but never promise a result for their role. | `Replied`, Reply type `Positive` → `Demo booked` when it's on the calendar |
 | **Question** | "How is this different from X?", "where's the data from?" | Answer in 2–3 sentences using only facts from config, then offer the demo: "easiest to see on your own search, 20 min?" + 2 times | `Replied`, `Question` |
 | **Not now** | "Maybe next quarter", "no budget" | Thank them, set a date to check back, and don't pitch again | `Finished no reply`, Next touch +90 days, `Not now` |
 | **Negative** | "Not interested", "we use X and like it" | One polite line, no argument, no counter-pitch | `Disqualified`, `Negative` |

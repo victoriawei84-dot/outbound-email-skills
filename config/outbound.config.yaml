@@ -16,7 +16,7 @@ product:
 goal: demos_booked             # the winner metric in every A/B test
 
 demo:
-  host: sender                 # the CPO sends every email from their own account and runs the demo; copy is first person ("Happy to show you how it works"); never promise to run their search
+  host: sender                 # the CPO sends every email from their own account and runs the demo; copy is first person ("Happy to show you how it works"); we can run a search live together, but never promise a result for their role
   booking_link: TODO           # Calendly / Cal.com link on the CPO's calendar; in every email (E1, E2, E3) and replies
   length_min: 20
   what_they_see: "a live Constants search for one of their real open roles (recruiters) or target lists (BD)"

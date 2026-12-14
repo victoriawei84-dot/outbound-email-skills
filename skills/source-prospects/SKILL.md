@@ -43,7 +43,7 @@ Flag:
 `weekly-review` later shows which signals turn into demos; signals that feed ~300 contacted people with no demo get retired.
 
 ## No per-person searches
-Credits go to the daily signal searches and `find_contact`. No prospect's own search is run before the email, and emails never promise to run one (`references/signals.md`, last section).
+Credits go to the daily signal searches and `find_contact`. No prospect's own search is run before the email, and emails never promise a result for them (`references/signals.md`, last section).
 
 ## Don't
 - Don't pull personal data we don't need (home address, personal phone, family). `find_contact` returns work contacts only; keep it that way.
