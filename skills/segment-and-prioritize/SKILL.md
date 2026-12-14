@@ -36,11 +36,13 @@ Run `python3 scripts/score.py enriched.csv scored.csv`. The script and this tabl
 | Recruiter whose role has been open 60+ days or reposted ("failed hire") | +10 |
 | BD person who started the role in the last 90 days | +15 |
 | Company raised money in the last 180 days | +10 |
-| Company size inside the config range | +10 |
+| Solo (independent, freelance, fractional) or company with 50 or fewer employees (`company_size`) | +15 |
+| Company with 51–200 employees | 0 |
 | Verified email | +5 |
 
 **Disqualify or hold (overrides the score):**
 - Students, interns, "open to work" job seekers → `Disqualified`
+- Company over 200 employees (`too_big_above`) → `Disqualified`, reason "too big": they already have enterprise tools. Solo people and small teams are who we target
 - Employees of a competitor → `Disqualified`
 - EU/UK contacts → `Hold` until there's a GDPR decision (see `sending-guardrails`)
 - Anyone on the do-not-contact list (already removed by `dedupe-enrich`)
@@ -57,7 +59,7 @@ There is one ladder for every person, in both repos. Email calls the levels Tier
 | **Intent** | Buyer role and their own intent now: asked for a tool, complained about a competitor, posted their own sourcing or prospecting pain, or asked their network for referrals or intros, in the last 7 days | **T1 Intent** | **Track A Intent** |
 | **Signal** | Buyer role with a weaker signal: commentary or advice, an older post, hiring push, new in role, funding, a lookalike or rotation signal, or already happy with a competitor | **T2 Signal** | **Track B Signal** |
 | **Fit** | Fits the ICP, no signal | **T3 Fit** | Not added (no invites on fit alone) |
-| **Skip** | Vendor or competitor, consultant or influencer posting content, outside the ICP, a tiny team with no budget, or too technical to buy | `Disqualified` | Not added |
+| **Skip** | Vendor or competitor, consultant or influencer posting content, outside the ICP, a company over 200 employees, or too technical to buy | `Disqualified` | Not added |
 
 **Recruiters first.** Every row has a `Persona` (Recruiter or BD). Within the same tier, recruiters come before BD: in the T1 review queue, in batch launches, and whenever capacity runs out.
 

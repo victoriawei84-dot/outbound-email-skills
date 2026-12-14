@@ -20,7 +20,7 @@ Every E1 has four parts:
 | Kind | When | Where it comes from | Example |
 |---|---|---|---|
 | **Signal** | T1, T2 | Their post, question, open role, new job, competitor complaint | "Saw your post about sourcing for senior backend roles." |
-| **Company fact** | T3, only when the fact is already on the row (from the lead tool or the source search) | What the company sells, who to, its size, their title | "Guessing a lot of your week at a 300-person fintech goes into sourcing." |
+| **Company fact** | T3, only when the fact is already on the row (from the lead tool or the source search) | What the company sells, who to, its size, their title | "Guessing most of the sourcing at a 20-person agency lands on you." |
 | **List only** | T3 from a lead-gen list, nothing researched. **The default for bulk lists** | Their job, true for anyone in it. Never a fact about them or their company we haven't checked | "Sourcing is usually the slowest part of filling a role: hours of searching, then guessing at emails." |
 
 - Never look up open roles, posts or news for a list-only row. Don't spend the time; use a list-only line.

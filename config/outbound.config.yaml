@@ -31,14 +31,16 @@ tracking:
 
 personas:
   Recruiter:
-    titles: ["Technical Recruiter", "Talent Sourcer", "Recruiter", "Talent Acquisition Manager", "Head of Talent", "Agency Recruiter", "Recruitment Agency Owner"]
-    company_size: [11, 1000]
+    titles: ["Independent Recruiter", "Freelance Sourcer", "Fractional Recruiter", "Contract Recruiter", "Recruitment Agency Owner", "Agency Recruiter", "Technical Recruiter", "Talent Sourcer", "Recruiter", "Talent Acquisition Manager", "Head of Talent"]
+    company_size: [1, 50]         # solo and small teams first: bigger teams already have enterprise tools
+    too_big_above: 200            # over this: Disqualified, reason "too big"
     pains: ["hours spent sourcing per role", "outdated or missing contact info", "LinkedIn Recruiter seat cost", "low InMail response", "Boolean search fatigue"]
     triggers: ["5+ open roles", "new req posted in last 14 days", "recent funding", "posted about sourcing pain"]
     competitors: ["LinkedIn Recruiter", "hireEZ", "SeekOut", "Juicebox", "Gem", "ContactOut"]
   BD:
     titles: ["Business Development Representative", "BDR", "SDR", "Business Development Manager", "Head of Partnerships", "Head of Business Development", "Founder (sales-led)"]
-    company_size: [11, 1000]
+    company_size: [1, 50]         # solo and small teams first: bigger teams already have enterprise tools
+    too_big_above: 200            # over this: Disqualified, reason "too big"
     pains: ["building target lists by hand", "stale or bounced contact data", "data tool cost", "finding the actual decision-maker"]
     triggers: ["started role in last 90 days", "company hiring SDRs/BDRs", "recent funding", "new market or product launch", "posted about list-building pain"]
     competitors: ["Apollo", "ZoomInfo", "Lusha", "Seamless.ai", "RocketReach", "Clay"]
