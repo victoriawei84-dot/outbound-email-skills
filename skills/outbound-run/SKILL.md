@@ -29,11 +29,11 @@ This skill doesn't do the work itself. It checks where things stand and runs the
 | 2 | `source-prospects`: the daily Constants signal run (searches, evidence check, work emails, rows into Notion) + per-signal monitoring | Glance at the signal report; a signal with 0 new for 7 runs gets retuned |
 | 3 | `dedupe-enrich`: `dedupe.py`, then the email waterfall and verification | — |
 | 4 | `segment-and-prioritize`: `score.py`, then write rows to Email (and LinkedIn for T1/T2) as `Qualified` | Glance at the T1 list and its reasons |
-| 5 | `write-outreach`: a personalized E1 for every person; T1 also gets a 5-minute social research card and a brief; T2/T3 go into V1–V3 tests | **You review, edit and send each T1** · T2 and T3: **you approve the batch launch** (no per-email review) |
-| 6 | `sending-guardrails`: pre-flight checklist, `send_plan.py` budget, staged launch | **The human launches** the test in the sending tool |
+| 5 | `write-outreach`: a personalized E1 for every person; T1 also gets a 5-minute social research card and a brief; T2/T3 get the template for their signal, in batches | **You review, edit and send each T1** · T2 and T3: **you approve the batch launch** (no per-email review) |
+| 6 | `sending-guardrails`: pre-flight checklist, `send_plan.py` budget, staged launch | **The human launches** the batch in the sending tool |
 | 7 | `tracker-sync`: rows → `Queued` / `In sequence` | — |
 
-Never skip a gate, and never send on the user's behalf without an explicit go-ahead for that test.
+Never skip a gate, and never send on the user's behalf without an explicit go-ahead for that batch.
 
 ## Daily rhythm (about 90 minutes of human time)
 1. **Health (5 min):** inbox stats → apply the pause rules → `send_plan.py` for today's budget.

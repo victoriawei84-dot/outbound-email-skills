@@ -68,8 +68,8 @@ Skips found by a Constants search are saved to the Constants list `Outbound · S
 | Tier | Score | Who does the work | Daily cap |
 |---|---|---|---|
 | **T1 Intent** | 60+ (anyone asking for a tool recommendation lands here) | Claude writes a brief **and a full personalized draft**; **you review each one**, edit and send it yourself | `limits.t1_manual_per_day` (default 15) |
-| **T2 Signal** | 30–59 | Claude writes a personalized email per person, first line from **their signal**, in a V1–V3 test. **You approve the batch launch** | Inbox capacity |
-| **T3 Fit** | under 30 | Claude writes a personalized email per person, first line from **their company and role**, in a V1–V3 test. **You approve the batch launch** | Inbox capacity (`sending-guardrails`) |
+| **T2 Signal** | 30–59 | Claude writes a personalized email per person, first line from **their signal**, in the template for that signal. **You approve the batch launch** | Inbox capacity |
+| **T3 Fit** | under 30 | Claude writes a personalized email per person, first line from a company fact if one is on the row, otherwise the List only template. **You approve the batch launch** | Inbox capacity (`sending-guardrails`) |
 
 **Calibration check:** in a healthy batch, T1 is about the top 10–20% and T3 is the largest group. The bottom slice (score under 10, no signal and no buyer title) isn't worth a send at all: mark it `Disqualified` with reason "low fit" instead of spending inbox capacity. If T1 is above 25%, the rubric is too generous for this source; tighten the pain phrases.
 
@@ -91,27 +91,32 @@ One channel at a time per person, matching the LinkedIn repo: **T1 = LinkedIn Tr
 
 Catch-all addresses go in a small separate batch from one inbox; watch the bounce. Write T1 and T2 people to the Notion LinkedIn database with Stage `To connect` and their Track (T1 → `A Intent`, T2 → `B Signal`); the LinkedIn repo ([outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills)) sends them back here, with `Channel` set to `Email`, when they move to email. The email never says "I messaged you on LinkedIn".
 
-## 4. Pick the angle per person
+## 4. Pick the template per person
 
-Assign an `Angle` in the tracker now, so the copy step knows what to write:
+Assign a `Template` in the tracker now, so the copy step knows what to write (full templates in `write-outreach/references/templates.md`):
 
-| Situation | Recruiter angle | BD angle |
-|---|---|---|
-| Asked for a tool or stack recommendation | R0 Answer the question (T1) | B0 Answer the question (T1) |
-| Posted about the pain | R2 Post reply | B2-style post reply (write as Custom T1) |
-| Complaint about a competitor | R3 Competitor pain | B3 Data-quality pain |
-| Hiring trigger (open roles) / new in role | R1 Open role | B2 New role |
-| Fit only, no signal (incl. lead-gen lists, nothing researched) | R4 Fit only | B4 Fit only |
-| T1 with a strong signal | R1 Open role or Custom (T1) | B1 Their market or Custom (T1) |
+| What we know | Template |
+|---|---|
+| Asked for a tool or stack recommendation | Ask (T1) |
+| Complained about or compared a competitor | Competitor |
+| Posted about the pain | Post |
+| New role or promotion | New role |
+| Company just raised | Funding |
+| Company hiring, growing, or entering a new market | Hiring |
+| No signal (incl. lead-gen lists, nothing researched) | List only |
+| Senior or saturated buyer (founder, head, VP), instead of the signal template | Question or Short |
+| A real customer result exists in config | Case study |
+| T1 that fits none of these | Custom (T1) |
 
-Then assign the **Test** and **V** (see `write-outreach/references/ab-test.md`):
-- Test = ~80 people from one source × one persona: `{R|B}-{nn} {signal}`, e.g. `R-03 open-roles`. Split mixed lists; never mix two signals in one test.
-- V = V1–V3 assigned **at random** (shuffle, then deal evenly), never by hand. T1 rows get V `T1 manual`.
-- Don't add people to a test that is being read; start the next test instead.
+If two apply, take the first in this order: Ask, Competitor, Post, New role, Funding, Hiring, List only.
+
+Then assign the **Batch** (see `write-outreach/references/results.md`):
+- Batch = ~80 people from one source × one persona: `{R|B}-{nn} {signal}`, e.g. `R-03 funding`. Split mixed lists; never mix two signals in one batch.
+- Don't add people to a batch that is being read; start the next batch instead.
 
 ## 5. Write to the tracker
 
-For each row: Status `Qualified`, plus Tier, Fit score, Persona, Source, Signal, Signal link, Competitor, Location, Country, Timezone, Angle, Test and V. Put the `score_reasons` text in Notes, so a human can see *why* the person is in that tier. Use `tracker-sync` for the write.
+For each row: Status `Qualified`, plus Tier, Fit score, Persona, Source, Signal, Signal link, Competitor, Location, Country, Timezone, Template and Batch. Put the `score_reasons` text in Notes, so a human can see *why* the person is in that tier. Use `tracker-sync` for the write.
 
 ## Report back
 

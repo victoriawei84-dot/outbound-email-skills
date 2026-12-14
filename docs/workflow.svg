@@ -47,7 +47,7 @@
   <rect x="40" y="280" width="220" height="56" rx="8" fill="#fff5e1" stroke="#c77c0e" stroke-width="1.5"/>
   <text class="t" x="150" y="313" text-anchor="middle" style="fill:#8a5300">T2 · 30–59</text>
   <rect class="n" x="290" y="280" width="300" height="56" rx="8"/>
-  <text class="t" x="440" y="313" text-anchor="middle">4 · Personalized V1–V3</text>
+  <text class="t" x="440" y="313" text-anchor="middle">4 · Template per signal</text>
   <rect class="y" x="620" y="280" width="240" height="56" rx="8" stroke="#c77c0e"/>
   <text class="t" x="740" y="313" text-anchor="middle" style="fill:#8a5300">You approve batch</text>
   <rect class="n" x="890" y="280" width="270" height="56" rx="8"/>
@@ -57,7 +57,7 @@
   <rect x="40" y="370" width="220" height="56" rx="8" fill="#eaf2fc" stroke="#2e6db4" stroke-width="1.5"/>
   <text class="t" x="150" y="403" text-anchor="middle" style="fill:#1d4f8a">T3 · under 30</text>
   <rect class="n" x="290" y="370" width="300" height="56" rx="8"/>
-  <text class="t" x="440" y="403" text-anchor="middle">4 · Personalized V1–V3</text>
+  <text class="t" x="440" y="403" text-anchor="middle">4 · Template per signal</text>
   <rect class="y" x="620" y="370" width="240" height="56" rx="8" stroke="#2e6db4"/>
   <text class="t" x="740" y="403" text-anchor="middle" style="fill:#1d4f8a">You approve batch</text>
   <rect class="n" x="890" y="370" width="270" height="56" rx="8"/>

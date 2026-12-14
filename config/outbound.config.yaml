@@ -13,7 +13,7 @@ product:
     vs_recruiting_tools: TODO   # why switch from LinkedIn Recruiter / hireEZ / SeekOut / Juicebox
     vs_sales_data_tools: TODO   # why switch from Apollo / ZoomInfo / Lusha
 
-goal: demos_booked             # the winner metric in every A/B test
+goal: demos_booked             # the number every template and source is judged by
 
 demo:
   host: sender                 # the CPO sends every email from their own account and runs the demo; copy is first person ("Happy to show you how it works"); we can run a search live together, but never promise a result for their role
@@ -26,8 +26,8 @@ tracking:
   opens: true                  # diagnostic only: Apple Mail etc. inflate opens; never pick a winner by opens
   clicks: true                 # only the booking link (every email); use a custom tracking domain
   custom_tracking_domain: TODO # e.g. track.tryconstants.com, CNAME set in the sending tool
-  low_open_alert_pct: 20       # a test under this open rate is probably in spam: pause and check
-  utm_on_booking_link: true    # ?utm_campaign={test}&utm_content={V}
+  low_open_alert_pct: 20       # a batch under this open rate is probably in spam: pause and check
+  utm_on_booking_link: true    # ?utm_campaign={batch}&utm_content={template}
 
 personas:
   Recruiter:
@@ -53,7 +53,7 @@ sender:
   name: TODO                   # the CPO (we send from their account); CAN-SPAM requires truthful sender identity
   title: CPO
   physical_address: TODO       # required in every email footer
-  # Opt-out without asking for a reply (a "reply 'no'" line inflates reply rates; see ab-test.md)
+  # Opt-out without asking for a reply (a "reply 'no'" line inflates reply rates; see results.md)
   opt_out_line: "Not a fit? No worries, I won't keep emailing."
   # Unsubscribe link/footer is still added by the sending tool (CAN-SPAM)
 
@@ -76,16 +76,15 @@ limits:
   bounce_pause_pct: 3
   complaint_pause_pct: 0.1
 
-ab_test:
+batches:
   baseline_positive_rate: 0.004   # positives per contacted; replace with ours after ~300 contacted
-  size: 80                        # people per test (about 27 per V)
-  versions: [V1, V2, V3]          # V1 efficiency · V2 your role · V3 interest (two real times only after a yes)
-  auto_optimize: false
+  size: 80                        # people per batch (one source × one persona)
+  templates: [Ask, Post, Competitor, New role, Funding, Hiring, List only, Question, Short, Case study]   # one per signal + 3 shapes, see templates.md; T1 can be Custom (T1); Case study only with a real proof point
   first_read_business_days: 10
   final_read_weeks: 4
   deadline_weeks: 6
   keep_if: "1+ demo booked or 2+ positives"
-  default_v_if: "3+ demos booked and 2 more than every other V, across tests"
+  rewrite_template_if: "0 positives after ~150 contacted with it, across batches"
   stop_loss: {bounce_pct: 2, complaints: 1, warmup_score_min: 90}
 
 # LinkedIn settings live in the outbound-linkedin-skills repo (config/linkedin.config.yaml)

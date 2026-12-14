@@ -7,6 +7,10 @@ LinkedIn outreach has its own repo: [outbound-linkedin-skills](https://github.co
 
 ![How the skills fit together](docs/workflow.svg)
 
+## Email templates and follow-ups
+
+![Email templates and follow-ups](docs/email-sequence.svg)
+
 ## Repo structure
 
 ![Repo structure](docs/repo-structure.svg)
@@ -24,12 +28,12 @@ source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach
 | `outbound-run` | Start here: checks the state and runs the right step, stopping at human gates | — |
 | `source-prospects` | Daily Constants signal run per persona (tool askers, competitor complaints, pain posts, hiring, new in role, funding): new people with evidence and work emails into Notion, plus a per-signal report | `references/signals.md`, Constants MCP |
 | `dedupe-enrich` | One row per person; email waterfall; verification; do-not-contact filtering | `scripts/dedupe.py` |
-| `segment-and-prioritize` | Intent + fit score, then **T1 / T2 / T3**: everyone gets a personalized email; you review each T1 and approve T2/T3 per batch, then the channel and angle per person | `scripts/score.py` |
-| `write-outreach` | A personalized, human-sounding E1 for every person (T1 also gets a 5-minute research pass on their public social profiles and a brief); T2/T3 run in A/B tests with three versions of email 1 (V1 efficiency, V2 your role, V3 interest), all asking for the demo. Emails go out from the CPO's own account, in the first person ("Happy to show you how it works"), never promising to run their search | `copy-rules.md`, `angles.md`, `ab-test.md`, `personalization.md`, `social-research.md` |
+| `segment-and-prioritize` | Intent + fit score, then **T1 / T2 / T3**: everyone gets a personalized email; you review each T1 and approve T2/T3 per batch, then the channel and template per person | `scripts/score.py` |
+| `write-outreach` | A personalized, human-sounding E1 for every person (T1 also gets a 5-minute research pass on their public social profiles and a brief); T2/T3 get the template that matches their signal (new role, funding, hiring, post, competitor, asked for a tool, list only), in batches of ~80 | `copy-rules.md`, `templates.md`, `results.md`, `personalization.md`, `social-research.md` |
 | `sending-guardrails` | Domains, warmup, per-inbox daily caps, LinkedIn limits, pause triggers, compliance, pre-flight | `scripts/send_plan.py` |
 | `reply-handling` | Turns positive replies into CPO demos: two times + booking link, demo prep, reminder, no-show rebook; objections, suppression | — |
 | `tracker-sync` | Notion workbook IDs, the status machine, bulk writes, the end-of-day reconcile | — |
-| `weekly-review` | Counts demos booked/held, positives, opens and clicks per test and per V into the Experiment database; keep / extend / kill; recalibrate tiers; plan inbox and demo capacity | uses `ab-test.md` |
+| `weekly-review` | Counts demos booked/held, positives, opens and clicks per template and per source into the Experiment database; keep / extend / kill / rewrite; recalibrate tiers; plan inbox and demo capacity | uses `results.md` |
 
 ## How segmentation works (the short version)
 

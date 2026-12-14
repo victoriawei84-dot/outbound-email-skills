@@ -5,7 +5,7 @@ Personalization only works when it connects to the problem we solve. A personal 
 | Level | What it is | Where we use it |
 |---|---|---|
 | 1. Merge tags | Name, company, title | Every email. Table stakes, not a differentiator. |
-| 2. Segment | The body written for one persona × source (its problem, proof and ask) | Every test: V1–V3 bodies are written for that test's signal |
+| 2. Segment | The body written for one persona × source (its problem, proof and ask) | Every batch: each person's template matches their signal (`templates.md`) |
 | 3. Company + role | What their company sells or hires for, and the problems of their role and seniority | **T3** first line (and the T2 fallback) |
 | 4. Individual | A specific, timely observation about this person, tied to the problem | **T2** first line (from their signal) |
 | 5. Researched | Level 4 plus about 5 minutes on their public profiles: something they wrote or said, a work milestone, or a personal interest they share on LinkedIn ([social-research.md](social-research.md)) | **T1** (you review each) and LinkedIn Track A |
@@ -13,7 +13,7 @@ Personalization only works when it connects to the problem we solve. A personal 
 **Every tier gets at least level 3.** No email goes out with only merge tags.
 
 ## Rules for AI-written first lines (all tiers)
-1. **Facts first, angle second,** as two separate steps. Write down the fact with its source (post URL, job post, review page) before writing the line.
+1. **Facts first, wording second,** as two separate steps. Write down the fact with its source (post URL, job post, review page) before writing the line.
 2. **No personal hook? Step down, don't invent.** If there's no specific, recent (last 90 days) personal signal, write the line from their company and role (what they sell, who they hire). If even that can't be found, skip the row. Never manufacture a detail.
 3. **The "so what?" test:** read the line as the prospect would. If the answer to "why would I care?" is nothing, rewrite it.
 4. **The deletion test:** if the email still makes sense without the line, the line isn't doing its job.

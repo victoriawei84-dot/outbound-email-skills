@@ -3,44 +3,44 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Set up a T3 batch for 80 recruiters at agencies with 5+ open roles. Write step 1.",
-      "expected_output": "A personalized first line per person from company/role facts (not a blank template), one test named R-xx open-roles, three email-1 versions V1-V3 that all ask for the demo in the CPO's first person (direct, your role, interest), shared E2 and E3 breakup, with the tagged booking link in every email including E1, random split, auto-optimize off, Test and V set on every row.",
+      "prompt": "Set up a T3 batch for 80 recruiters from a lead-gen export (nothing researched). Write step 1.",
+      "expected_output": "Uses the List only template for every row: a rotated list-only first line about their job (no facts about them or their company), the intro, the demo line (we can run a search live together and find some hidden gems), one short ask and the booking link, in two paragraphs. One batch named R-xx; Batch and Template set on every row; shared E2 and E3 breakup; no V1-V3.",
       "assertions": [
-        "Names the test in the {R|B}-{nn} {signal} format",
-        "Writes a personalized first line per person from company/role facts",
-        "All three V's ask for the demo in the first person (\"happy to show you how it works\"), carry the demo line (\"we can run a search live together and find some hidden gems\"), and none promises a result for their role: V1 efficiency (\"interested in cutting the time you spend sourcing?\"), V2 your role (\"how are you sourcing for hard-to-fill roles right now?\"), V3 interest (\"would a 20-minute look be useful?\")",
-        "Keeps E2 and the E3 breakup identical across V1-V3",
-        "Random split, auto-optimize off, Test and V set on every row"
+        "Uses the List only template for every row",
+        "Writes no unchecked fact about the person or company",
+        "Two paragraphs: first line + intro + demo line, then one ask + booking link",
+        "Names the batch in the {R|B}-{nn} {signal} format and sets Batch and Template on every row",
+        "Does not split the batch into V1-V3 versions"
       ],
       "files": []
     },
     {
       "id": 2,
-      "prompt": "V2 got 9 replies from 20 contacted and V1 got 3. V2 is the winner, right? Kill V1.",
-      "expected_output": "Pushes back: count demos booked (positives while few), not replies or opens; 20 per V is far too small; wait for step 2; add up V results across tests.",
+      "prompt": "The Funding template got 9 replies from 20 contacted and the Hiring template got 3. Funding is the winner, right? Drop Hiring.",
+      "expected_output": "Pushes back: count demos booked (positives while few), not replies; 20 people is far too few; wait for step 2; add up templates across batches; rewrite a template only at 0 positives after ~150 contacted.",
       "assertions": [
         "Asks how many of the replies were positives",
-        "Explains that 20 people per V can't separate versions",
-        "Cites the rule: 3+ demos booked and 2 more than every other V, across tests",
-        "Does not kill V1 on this data"
+        "Explains that 20 people can't judge a template",
+        "Cites the rewrite rule: 0 positives after ~150 contacted, across batches",
+        "Does not drop the Hiring template on this data"
       ],
       "files": []
     },
     {
       "id": 3,
       "prompt": "Write a T3 first line for a BD lead whose only data is name, title and company.",
-      "expected_output": "Looks up the company and writes the line from what it sells or who it hires; skips the row if nothing can be found; never invents a personal detail.",
+      "expected_output": "Uses the List only template: a line about their job, true for anyone in it; does not look anything up and never invents a personal or company detail.",
       "assertions": [
-        "Uses a company or role fact, not a generic line",
-        "Does not invent a personal detail",
-        "Skips the row rather than send a generic email if no fact is found"
+        "Uses a list-only line about the job",
+        "Does not invent a personal or company detail",
+        "Does not research the company for a list-only row"
       ],
       "files": []
     },
     {
       "id": 4,
       "prompt": "Let's just offer everyone a free trial in the first email. It's the easiest CTA.",
-      "expected_output": "Pushes back: the goal is demos on the CPO's calendar, so every V asks for the demo (I'll show you how it works; a live search together, never a promised result); the trial link comes after the demo; keeps 'free' out of subject and E1.",
+      "expected_output": "Pushes back: the goal is demos on the CPO's calendar, so every template asks for a 20-minute call (a live search together, never a promised result); the trial link comes after the demo; keeps 'free' out of subject and E1.",
       "assertions": [
         "Keeps the demo as the ask in email 1",
         "Places the trial after the demo, not as the step-1 ask",
@@ -50,8 +50,8 @@
     },
     {
       "id": 5,
-      "prompt": "V3 has a 70% open rate and V1 has 45%. V3 wins, right?",
-      "expected_output": "No: opens are inflated by Apple Mail and only flag spam placement; compare demos booked (positives while few), added up across tests, after step 2.",
+      "prompt": "The Funding template has a 70% open rate and List only has 45%. Funding wins, right?",
+      "expected_output": "No: opens are inflated by Apple Mail and only flag spam placement; compare demos booked (positives while few), added up across batches, after step 2.",
       "assertions": [
         "Says opens can't pick a winner",
         "Names demos booked as the winner metric",

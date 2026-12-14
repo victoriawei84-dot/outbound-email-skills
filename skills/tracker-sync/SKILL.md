@@ -9,7 +9,7 @@ Notion is the system of record. The sending tool knows what was sent; Notion kno
 
 ## Workbook (Notion data sources)
 
-Notion has one main page, **Outbound**, with four pages under it. Each page holds its own databases. Everything else (templates, angles, rules, inbox list, search queries) lives in this repo.
+Notion has one main page, **Outbound**, with four pages under it. Each page holds its own databases. Everything else (templates, rules, inbox list, search queries) lives in this repo.
 
 ```
 Outbound
@@ -24,7 +24,7 @@ Outbound
 | Email | Email | `collection://43543742-d074-813e-87f6-000b0712304c` | prospect (email sequence) |
 | LinkedIn | LinkedIn | `collection://43543742-d074-81fb-b073-000b02595cb9` | prospect on LinkedIn (T1/T2), linked to its Email row; run by the LinkedIn repo ([outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills)) |
 | Weekly Review | Weekly review | `collection://43543742-d074-81b3-984b-000b4b211c58` | week |
-| Experiment | Experiment | `collection://43543742-d074-8126-b45b-000b7675b907` | A/B test × V |
+| Experiment | Experiment | `collection://43543742-d074-8126-b45b-000b7675b907` | batch (one row per batch) |
 
 Pages: Outbound `43543742d07481b78184c2fdec2a0409`; Email `43543742d074812c89f6f256b7d78ec3`; LinkedIn `43543742d074813c8441eb6028d47fc0`; Weekly Review `43543742d07481cf9525e35e2989de3b`; Experiment `43543742d07481b09d10e8add5e0824f`.
 
@@ -45,7 +45,7 @@ Any state → Disqualified | Do not contact | Bounced | Unsubscribed
 
 | Transition | Who | Required fields at that point |
 |---|---|---|
-| → Qualified | segment-and-prioritize | Persona, Tier, Fit score, Source, Signal, Angle, Test, V, Location, Country, Timezone; score reasons in Notes |
+| → Qualified | segment-and-prioritize | Persona, Tier, Fit score, Source, Signal, Template, Batch, Location, Country, Timezone; score reasons in Notes |
 | → Enriched | dedupe-enrich | Email + Email status, or LinkedIn URL |
 | → Draft ready | write-outreach | Personalized E1 in the page body (T1: plus the brief) |
 | → Approved | **human only**: per row for T1 (after sending), per batch for T2 and T3 (the launch approval) | — |
@@ -67,7 +67,7 @@ To connect → Commented on post / Invite sent → Connected → DM1 sent → DM
 Any state → Not accepted | Withdrawn | No reply | Do not contact
 ```
 
-- Create a LinkedIn row only for T1/T2 people you'll actually touch on LinkedIn, and link it to the Email row (`Email row` relation). Copy Persona, Tier, Test, Angle, Signal. Leave `Track` empty; the LinkedIn repo sets it and moves the stages.
+- Create a LinkedIn row only for T1/T2 people you'll actually touch on LinkedIn, and link it to the Email row (`Email row` relation). Copy Persona, Tier, Batch, Template, Signal. Leave `Track` empty; the LinkedIn repo sets it and moves the stages.
 - Set `Invite sent`, `Connected on`, `Last touch` and `Next touch` as stages move. A reply on either channel sets `Reply type` on both rows.
 - LinkedIn stages move only after the user says what they sent by hand; Claude never sends on LinkedIn.
 - Withdraw invites still pending after 10 days (`Withdrawn`). `Do not contact` on either row applies to both.

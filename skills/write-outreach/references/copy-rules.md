@@ -9,7 +9,7 @@ These rules came from reading 10+ published cold-email skill sets (see the READM
 
 ## Structure of a first email: two short paragraphs
 1. **Their situation + what Constants is + the demo line.** Line 1 is a trigger or signal tied to the problem we solve (or, for list-only rows, a line about their job); it doubles as the inbox preview text. Then the one-line intro, then "We can run a search live together and find some hidden gems." A proof point from `product.proof_points` can go here only if config has a true one; never invent numbers, customer names or results.
-2. **The ask + the booking link.** The V's ask (one low-effort question), then "Grab any time here: {{booking_link}}", the only link in the email.
+2. **The ask + the booking link.** The template's ask (one low-effort question), then "Grab any time here: {{booking_link}}", the only link in the email.
 
 Then the sign-off (first name). The footer (company, address, opt-out line) is added by the sending tool and doesn't count as a paragraph. Follow-ups (E2, the breakup) are two paragraphs at most.
 
@@ -29,9 +29,8 @@ Then the sign-off (first name). The footer (company, address, opt-out line) is a
 ## CTAs (pick one per email; every one leads to the demo)
 | Type | Example | When to use |
 |---|---|---|
-| Efficiency | "Interested in cutting the time you spend sourcing? Happy to show you how it works in 20 minutes." | V1 |
-| Your role (a question) | "How are you sourcing for hard-to-fill roles right now? If it's mostly manual searching, I'd like to show you a faster way. 20 minutes?" | V2. Answerable in one line |
-| Interest | "Would a 20-minute look be useful?" | V3. Gong Labs (304K emails): interest asks book the most meetings on a first cold touch |
+| A short call | "Open to a 20-minute call as you scale the team?" (fit the reason to the template) | New role, Funding, Hiring, List only |
+| Interest | "Worth a 20-minute look?" | Post, Competitor, Ask. Gong Labs (304K emails): interest asks book the most meetings on a first cold touch |
 | Two times | "{{time_1}} or {{time_2}}, 20 minutes?" | Only in replies, after they show interest. Real open slots on my calendar only |
 | Routing | "Is this you, or someone else on the team?" | BD lookalikes where ownership is unclear; E2 or the breakup |
 | Booking link | "Grab any time here: {{booking_link}}" | **Every email (E1, E2, E3)**, after the ask, and every reply to a positive |
@@ -55,7 +54,7 @@ Our rules:
 3. **The first line pays it off.** If the subject asks "less time sourcing?", the first line is about sourcing time.
 4. **Never a vague or bait subject:** no "your hardest role", "a thought", "idea for you", "this caught my eye".
 5. **Banned:** "quick question", "checking in", "following up", "touching base", a fake "re:" or "fwd:", the recipient's first name, numbers, `$ % !`, and spam-tier words such as "free", "guarantee" or "offer".
-6. **One subject per V within a test** (from `angles.md`), so the A/B result isn't muddied by subjects. Subjects get their own test later, once volume allows.
+6. **Each template has its subject** (`templates.md`). Congratulations are fine as a statement (`congrats on the raise`); the rest are usually a short question.
 
 ## Banned words and phrases (auto-reject)
 - **Openers:** "I hope this finds you well", "I came across your profile", "I wanted to reach out", "My name is…", "I know you're busy", "Quick question".
@@ -66,7 +65,7 @@ Our rules:
 - **Spam-tier words** in a subject or E1: free, guarantee, risk-free, act now, limited time, urgent, winner, $, 100%, no cost, credit card.
 
 ## Variation (so no two sends are identical)
-- **Angles:** at least 2 live per persona per week; each angle has variants A/B/C that differ in line 1 and the CTA.
+- **Templates:** each person's E1 is their template, personalized, so no two sends are the same.
 - **Spintax** only on the greeting, transitions and sign-off, with 3–5 options each: `{Hi|Hey|Hello} {{first_name}},`. Never spin the value line or the proof. Those words are the ones being tested.
 - **Personalized first lines** (every tier) make every send unique by construction.
 - **Every merge variable needs a fallback** that still reads naturally, e.g. `{{open_role|the roles you're hiring for}}`. If a required variable is missing and has no fallback, skip the row. Never send a blank.
