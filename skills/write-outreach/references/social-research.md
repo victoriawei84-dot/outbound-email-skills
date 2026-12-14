@@ -43,7 +43,7 @@ Every fact has a link and a date. If a link can't be shown, the fact can't be us
 
 ## Turning it into the message
 - **One hook per message.** The opening line uses it; the rest is the normal T1 / Track A message (answer their question or name their signal, then the demo ask).
-- **Tie it to the problem** where you can: "your post on writing JDs nobody reads" → hiring is hard → "I can run that role live with you". A personal hook can carry an analogy, as Gong's snowboard email did (the hobby came from his LinkedIn bio), but keep it to one sentence.
+- **Tie it to the problem** where you can: "your post on writing JDs nobody reads" → hiring is hard → "interested in cutting the time you spend sourcing?". A personal hook can carry an analogy, as Gong's snowboard email did (the hobby came from his LinkedIn bio), but keep it to one sentence.
 - **Pass the deletion test:** if the email reads the same without the hook, it isn't doing its job.
 - **Save the second hook** from the card for a follow-up (E2 or DM2) so it brings something new.
 - Mark anything uncertain `[check]` for the user. The user edits and sends every T1 / Track A message by hand, and can add what only they know.

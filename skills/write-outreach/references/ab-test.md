@@ -15,9 +15,9 @@ Every version asks for the demo. What changes is **how** we ask.
 
 | V | Email 1 does | Ask |
 |---|---|---|
-| **V1** direct | The segment's problem + what the demo shows | "Worth 20 minutes? I can run one of your {{open_roles_or_lists}} live with you." |
-| **V2** your role | The signal + what Constants does, in one line | "Send me the role that's hardest to fill right now, and I'll run it live with you." On a reply: two real times + the booking link. |
-| **V3** interest | The signal (+ a proof point if config has one) + what I'd run live | "Would it be useful to see this on your {{open_role}} search?" On a yes: two real times + the booking link |
+| **V1** efficiency | First line + what Constants is | "Interested in cutting the time you spend sourcing? Happy to show you how it works in 20 minutes." (BD: "…building lists?") |
+| **V2** your role | First line + what Constants is | "How are you sourcing for hard-to-fill roles right now? If it's mostly manual searching, I'd like to show you a faster way. 20 minutes?" (BD: "How are you building prospect lists right now?…") On a reply: two real times + the booking link |
+| **V3** interest | First line + what Constants is (+ a proof point if config has one) | "Would a 20-minute look be useful?" On a yes: two real times + the booking link |
 
 Templates are in [angles.md](angles.md). A rewrite of a running version is `V2b`, never a new number.
 

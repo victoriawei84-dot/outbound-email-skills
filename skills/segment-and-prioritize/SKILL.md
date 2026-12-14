@@ -99,7 +99,7 @@ Assign an `Angle` in the tracker now, so the copy step knows what to write:
 | Posted about the pain | R2 Post reply | B2-style post reply (write as Custom T1) |
 | Complaint about a competitor | R3 Competitor pain | B3 Data-quality pain |
 | Hiring trigger (open roles) / new in role | R1 Open role | B2 New role |
-| Fit only, no signal | R4 Billboard | B4 Billboard |
+| Fit only, no signal (incl. lead-gen lists, nothing researched) | R4 Fit only | B4 Fit only |
 | T1 with a strong signal | R1 Open role or Custom (T1) | B1 Their market or Custom (T1) |
 
 Then assign the **Test** and **V** (see `write-outreach/references/ab-test.md`):

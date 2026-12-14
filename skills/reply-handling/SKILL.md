@@ -5,13 +5,13 @@ description: Classify every reply to outbound email or LinkedIn, turn positives 
 
 # Reply handling
 
-The goal of every positive reply is **a demo on the CPO's calendar**. Positive replies get an answer fast, in a human voice, with a way to book. Replies go out from the CPO's account in the first person ("Happy to, I'll run it live with you"). Negative ones get a clean, polite exit.
+The goal of every positive reply is **a demo on the CPO's calendar**. Positive replies get an answer fast, in a human voice, with a way to book. Replies go out from the CPO's account in the first person ("Happy to, I'll show you how it works"). Negative ones get a clean, polite exit.
 
 ## Classify
 
 | Reply type | What it looks like | Response | Tracker update |
 |---|---|---|---|
-| **Positive** | "Sure", "send it", "how does it work?", asks for access | **A person replies within 30 minutes during work hours.** Offer 2 specific times from the CPO's calendar **and** the booking link. If they named a role or list (V2), confirm I'll run that one live, with the same times and link. | `Replied`, Reply type `Positive` → `Demo booked` when it's on the calendar |
+| **Positive** | "Sure", "send it", "how does it work?", asks for access | **A person replies within 30 minutes during work hours.** Offer 2 specific times from the CPO's calendar **and** the booking link. If they answered the V2 question (how they source or build lists today), thank them and say the demo will show how that would look in Constants, with the same times and link. Never promise to run their search. | `Replied`, Reply type `Positive` → `Demo booked` when it's on the calendar |
 | **Question** | "How is this different from X?", "where's the data from?" | Answer in 2–3 sentences using only facts from config, then offer the demo: "easiest to see on your own search, 20 min?" + 2 times | `Replied`, `Question` |
 | **Not now** | "Maybe next quarter", "no budget" | Thank them, set a date to check back, and don't pitch again | `Finished no reply`, Next touch +90 days, `Not now` |
 | **Negative** | "Not interested", "we use X and like it" | One polite line, no argument, no counter-pitch | `Disqualified`, `Negative` |
@@ -26,10 +26,10 @@ The goal of every positive reply is **a demo on the CPO's calendar**. Positive r
 - Answer what they asked first. Then give one next step: the link, the list, or two times to meet.
 - Only claim what `product.proof_points` and `product.differentiators` support. If we don't know, say we'll check.
 - **Price questions:** give the real number from config, or say exactly what the trial includes. Don't dodge.
-- Handle **competitor mentions** with respect: "Makes sense. Where Constants tends to differ is {differentiator}. Happy to run one search side by side." Then stop.
+- Handle **competitor mentions** with respect: "Makes sense. Where Constants tends to differ is {differentiator}. Happy to show you how it compares." Then stop.
 - **Objection patterns** (use the facts in config, not invented ones):
   - *"We already have LinkedIn Recruiter / Apollo"* → offer a side-by-side on one live role or list; no need to switch to test it.
-  - *"Data accuracy?"* → explain where the data comes from and that emails are verified; offer to run their hardest search.
+  - *"Data accuracy?"* → explain where the data comes from and that emails are verified; offer to show how it works in a demo.
   - *"Too busy"* → offer to do the first search for them and send the results.
 
 ## From yes to a held demo

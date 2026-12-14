@@ -12,22 +12,24 @@ Read first, every time:
 ## The goal
 **Book as many demos on the CPO's calendar as possible.** Every email ends in a step toward that demo. A trial signup is nice; a demo is the target.
 
-**Every email is sent from the CPO's own account, so it's written in the first person:** "I can run your search live with you", never the CPO in the third person. What the demo is (say it this way): **20 minutes where I run a live Constants search with them for one of their real open roles (recruiters) or target lists (BD).** They leave with real results either way. That makes the demo worth their time, and it's why we can ask for it early.
+**Every email is sent from the CPO's own account, so it's written in the first person:** "Happy to show you how it works", never the CPO in the third person. What the demo is (say it this way): **20 minutes where I show them how Constants works.**
+
+**Never promise to run their search.** No "I can run your search live with you", "I'll build your list" or "you keep the shortlist". We haven't searched anything for them, and a result we promise but can't deliver in the demo does more harm than no promise.
 
 ## Principles
 1. **Write to one person about one problem they have now.** The signal that put them on the list is the reason to write; use it.
-2. **Make the demo about their search, not our product.** "See it on your {{open_role}} role" beats "see a demo of Constants".
+2. **Make the email about their work, not our product.** Open on them or their job; the ask is about their time and their way of working, never a promised result.
 3. **Every claim is true and in config.** No invented numbers or customers. No search is run per person before sending, so email 1 never quotes a result count.
-4. **Short, plain, human.** 50–80 words, one ask plus the booking link (every email), lowercase 2–4 word subject. Details in `references/copy-rules.md`.
+4. **Short, plain, human.** 50–80 words, one ask plus the booking link (every email), a short lowercase subject, often a question (`copy-rules.md`). Details in `references/copy-rules.md`.
 5. **Count demos booked, not replies.** A version that gets more "no thanks" isn't winning. See `references/ab-test.md`.
 6. **Test big things.** At our volume only big differences show up, so test the ask (V1–V3) and the source before wording.
 
 ## Which ask goes where
 | Situation | Ask | V |
 |---|---|---|
-| Baseline | Direct: "Worth 20 minutes? I can run your {{open_role}} search live with you." | V1 |
-| Offer, one-line reply | Your role: "Send me the role that's hardest to fill right now, and I'll run it live with you." On a reply: two real times + the booking link | V2 |
-| Lowest friction (Gong: best for a first cold touch) | Interest: "Would it be useful to see this on your {{open_role}} search?" On a yes: two real times + the booking link | V3 |
+| Efficiency | "Interested in cutting the time you spend sourcing? Happy to show you how it works in 20 minutes." (BD: "…building lists?") | V1 |
+| A question about how they work | Your role: "How are you sourcing for hard-to-fill roles right now? If it's mostly manual searching, I'd like to show you a faster way. 20 minutes?" (BD: "How are you building prospect lists right now? If it's mostly manual…") On a reply: two real times + the booking link | V2 |
+| Lowest friction (Gong: best for a first cold touch) | Interest: "Would a 20-minute look be useful?" On a yes: two real times + the booking link | V3 |
 | Tier 1, posted the pain or asked for a tool | Human-written; answer first, then the demo | T1 manual |
 | Unsure who owns it | Routing: "who handles sourcing there?" | E2 or the breakup |
 
@@ -38,25 +40,26 @@ T1 people showed real buying intent, so they get a message that reads as persona
 1. **Signal:** what they said or did, a link, and the date. Quote it exactly, at most 2 sentences.
 2. **Research card** (about 5 minutes, [social-research.md](references/social-research.md)): look through their public LinkedIn, X, own writing, talks and company news for 2–3 facts, each with a link and date, at least one about work and optionally one personal interest, only if they share it on their own LinkedIn (never from X, Instagram or elsewhere). Pick the hook to use and keep the other for E2. If nothing usable turns up, write "signal only".
 3. **Read:** in one line, what problem the signal points to, and how sure we are.
-4. **Two opening-line options**, one built on the signal and one on the research hook, each passing the swap test. Nothing is searched in Constants before sending; the demo is where their search runs.
-5. **Suggested ask** from the table above (usually the demo framed on their own search), plus whether they also go to LinkedIn (handled in the LinkedIn repo).
+4. **Two opening-line options**, one built on the signal and one on the research hook, each passing the swap test. Nothing is searched in Constants before sending, and nothing is promised about their search.
+5. **Suggested ask** from the table above (the V's ask, or for R0/B0 the "one more option to compare" line), plus whether they also go to LinkedIn (handled in the LinkedIn repo).
 6. **Watch-outs**, per `references/personalization.md`.
 7. **The draft:** a complete E1 (up to 100 words) built on the best opening line, Mark anything you're unsure of with `[check]`.
 
 Then set Status to `Draft ready`. You edit the draft (add something only you'd know, fix tone), send it yourself, and set Status to `In sequence`, V `T1 manual`. Follow-ups for T1 are drafted the same way, never sent automatically.
 
-**When they asked for a tool or stack recommendation** (angle R0/B0): answer the question first. Name 2–3 honest options for their situation, Constants among them, and say what each is good at. Reply in the thread or comment if the question was public, then follow up by DM or email offering a 20-minute session where I run their search live with them, so they can compare for real. Pitching hard at someone who asked for advice reads as spam; being the most useful answer wins.
+**When they asked for a tool or stack recommendation** (angle R0/B0): answer the question first. Name 2–3 honest options for their situation, Constants among them, and say what each is good at. Reply in the thread or comment if the question was public, then follow up by DM or email offering 20 minutes to show how Constants works, so they have one more option to compare. Pitching hard at someone who asked for advice reads as spam; being the most useful answer wins.
 
 ## Tier 2 and Tier 3: Claude personalizes every email, you approve the batch launch
-Every email, in every tier, reads like a person wrote it to this one person. The difference between T2 and T3 is only **what we personalize from**, not whether we do:
-- **T2** (has a signal): the first line comes from **their signal**: the open role, the post they engaged with, the new job.
-- **T3** (fits, no signal): the first line comes from **their company and role**: what the company sells and who it sells to, the roles it's hiring for, their team or title. Every company has this on its website or job page, so T3 is never a blank template.
+Every email reads like a person wrote it. What the first line comes from depends on what we already know (`references/angles.md` → Three kinds of first line):
+- **T2** (has a signal): **their signal**: the open role, the post they engaged with, the new job.
+- **T3 with a company fact already on the row** (from the lead tool or the source search): **their company and role**.
+- **T3 from a lead-gen list, nothing researched** (the default for bulk lists): a **list-only line** about their job, true for anyone in it. Don't look up open roles, posts or news for these rows, and never state a fact about them or their company we haven't checked.
 
 Steps, per test (`references/ab-test.md`: one source × one persona, ~80 people, named `{R|B}-{nn} {signal}`, V1–V3 split at random):
-1. **Facts first:** for each person, write down the fact and its source (T2: the signal; T3: the company or role fact). Never invent one.
-2. **Write the first line** (under 25 words, about them, tied to the problem) and join it to the body of the row's V (V1–V3) from `references/angles.md`. Adjust the body's wording to fit the person where it helps; keep the V's **ask** exactly as written, so the test stays fair.
+1. **Facts first:** for each person, write down the fact and its source (T2: the signal; T3: the company fact if the row has one, otherwise "list only"). Never invent one.
+2. **Write the first line** (under 25 words, about them or their job, tied to the problem) and join it to the body of the row's V (V1–V3) from `references/angles.md`. Adjust the body's wording to fit the person where it helps; keep the V's **ask** exactly as written, so the test stays fair.
 3. **Make it sound human:** run a humanize pass (`humanize-writing` or `humanizer`) on every email, then re-check that no claim was added. Read the batch in groups of 20 that share a V: identical sentence shapes across the batch are a tell, so vary them.
-4. Fill every variable; use fallbacks. If not even a company-level fact can be found, mark the row `Needs data` and skip it rather than send a generic email.
+4. Fill every variable; use fallbacks. A row with no signal and no company fact gets a list-only line, rotated from `angles.md` so the batch isn't identical. If the row doesn't fit the ICP well either (score under 10, no buyer title), mark it `Disqualified` with reason "low fit" instead.
 5. Score with the QA checklist in `copy-rules.md`. **Under 85 → rewrite once; still under 85 → drop the row from this batch** and note why.
 6. Put the E1 in the row's page body and set Status to `Draft ready`. E2 and E3 are shared by all V's in the test; tag the booking link with test + V.
 7. **Launch review:** give the human one summary per batch: test name, tier, row count, V split, 10 sample emails picked at random (5 T2 + 5 T3 if both are in the batch), and every row rewritten or skipped. They take a final look (any row in the **Ready to approve** view) and approve the launch once. Then all rows move to `Approved` and load into the sending tool with the personalized E1 per person. Random split, **auto-optimize off**, open + click tracking on.

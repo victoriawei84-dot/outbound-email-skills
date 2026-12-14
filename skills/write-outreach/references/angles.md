@@ -1,187 +1,151 @@
-# Angle library (v1)
+# Angle library (v2)
 
 These are starting drafts. They must pass `copy-rules.md` and be filled in from `config/outbound.config.yaml` before use. Every claim placeholder (`{{proof_point}}`, `{{differentiator}}`) comes from config, never from imagination.
 
-Angle IDs match the `Angle` field in the Notion Email and LinkedIn databases. This file is the template library; Notion holds no copy. Each angle has two E1 drafts (A/B). Every email ends with the booking line, "Or grab any time here: {{booking_link}}", the only link in it. Follow-ups (E2 and the E3 breakup) are shared per persona.
+Angle IDs match the `Angle` field in the Notion Email and LinkedIn databases. This file is the template library; Notion holds no copy.
 
-## How angles fill V1–V3
-Each A/B test (one source × one persona, see `ab-test.md`) runs V1–V3 as email 1. The angle gives the *framing*; the V fixes the *ask*. Every V asks for the demo, in a different way.
+## How an email is built
+Every E1 has four parts:
 
-**Voice: first person.** Every email goes out from the CPO's own account, so the CPO is "I": "I can run your search live with you", never the CPO in the third person.
+1. **First line:** about them, or about their job (see "Three kinds of first line").
+2. **Intro:** one line saying what Constants is: "I'm building Constants: you describe who you need in a sentence and get the people with contact info." (BD: "…and get the list with emails.") The same line LinkedIn uses.
+3. **The ask:** from the row's V (V1–V3), word for word, so the test stays fair.
+4. **Booking line:** "Or grab any time here: {{booking_link}}", the only link.
 
-| Test source | Angle (framing) | V1 direct | V2 your role | V3 interest |
-|---|---|---|---|---|
-| Recruiter, open roles / lookalike | R1 Open role | R1-A | V2 template | V3 template |
-| Recruiter, posted pain | R2 Post reply | R2-A | V2 template | V3 template |
-| Recruiter, competitor review / engager | R3 Competitor pain | R3-A | V2 template | V3 template |
-| Recruiter, fit only | R4 Billboard | R4-A | V2 template | V3 template |
-| BD, hiring SDRs / lookalike | B1 Their market | B1-A | V2 template | V3 template |
-| BD, new in role | B2 New role | B2-A | V2 template | V3 template |
-| BD, competitor review / engager | B3 Data-quality pain | B3-A | V2 template | V3 template |
-| BD, fit only | B4 Billboard | B4-A | V2 template | V3 template |
+**Voice: first person.** Every email goes out from the CPO's own account, so the CPO is "I", never the CPO in the third person.
 
-A rewrite of a running version is `V2b`.
+**Never promise to run their search.** We don't say "I can run your search live with you", "I'll build your list", "you keep the shortlist" or anything that promises a result for their role. We haven't searched anything for them, and a promise we can't keep in the demo is worse than no promise. The demo is "I'll show you how it works", 20 minutes.
 
-**The demo, in one line** (reuse it): "20 minutes where I run your {{open_role}} search live with you" (BD: "build your {{icp}} list live with you").
+## Three kinds of first line
+| Kind | When | Where it comes from | Example |
+|---|---|---|---|
+| **Signal** | T1, T2 | Their post, question, open role, new job, competitor complaint | "Saw your post about sourcing for senior backend roles." |
+| **Company fact** | T3, only when the fact is already on the row (from the lead tool or the source search) | What the company sells, who to, its size, their title | "Guessing a lot of your week at a 300-person fintech goes into sourcing." |
+| **List only** | T3 from a lead-gen list, nothing researched. **The default for bulk lists** | Their job, true for anyone in it. Never a fact about them or their company we haven't checked | "Sourcing is usually the slowest part of filling a role: hours of searching, then guessing at emails." |
 
-### V1 template: direct demo ask
-Subject: `{{open_role}} search` (BD: `{{company_name}} list`)
+- Never look up open roles, posts or news for a list-only row. Don't spend the time; use a list-only line.
+- A list-only line makes no claim about the person ("you're hiring", "your team is growing"). It describes the job. The swap test doesn't apply to it.
+- If a list-only row also doesn't fit the ICP well (score under 10, no buyer title), don't send. Mark it `Disqualified` with reason "low fit".
 
-> Hi {{first_name}}, {{signal_line}}.
+## The three asks (V1–V3), same as LinkedIn
+| V | Recruiter | BD |
+|---|---|---|
+| **V1 efficiency** | "Interested in cutting the time you spend sourcing? Happy to show you how it works in 20 minutes." | "Interested in cutting the time you spend building lists? Happy to show you how it works in 20 minutes." |
+| **V2 your role** (a question about how they work today) | "How are you sourcing for hard-to-fill roles right now? If it's mostly manual searching, I'd like to show you a faster way. 20 minutes?" | "How are you building prospect lists right now? If it's mostly manual, I'd like to show you a faster way. 20 minutes?" |
+| **V3 interest** | "Would a 20-minute look be useful?" | "Would a 20-minute look be useful?" |
+
+V3 follows Gong Labs (304K emails): asking about interest books the most meetings on a first cold touch; times come in the reply. On any yes: two real open slots (`{{time_1}}`, `{{time_2}}`, never invented) plus the booking link.
+
+## Subject lines
+Rules in `copy-rules.md` → Subject lines. Each V has a default subject per kind of first line:
+
+| | Recruiter | BD |
+|---|---|---|
+| **V1, list only** | `less time sourcing?` | `less time on lists?` |
+| **V2, list only** | `sourcing still manual?` | `lists still manual?` |
+| **V3, list only** | `faster shortlists?` | `fresher prospect lists?` |
+| **Signal or company fact** | The angle's subject below (it names their thing) | The angle's subject below |
+
+## Full examples (list only, nothing researched: Angle R4 / B4)
+
+**Recruiter · V1**
+> subject: less time sourcing?
 >
-> Constants turns a plain-English description into a shortlist with contact info in about a minute. Worth 20 minutes? I can run your {{open_role}} search live with you.
+> Hi {{first_name}}, sourcing is usually the slowest part of filling a role: hours of searching, then guessing at emails.
 >
-> Or grab any time here: {{booking_link}}
-
-### V2 template: your role (offer)
-An offer they can take with a one-line reply: they name the role, I run it with them live. Nothing is searched before sending, so it costs no prep per person.
-
-Subject: `your hardest role` (BD: `your next list`)
-
-> Hi {{first_name}}, {{signal_line}}.
+> I'm building Constants: you describe who you need in a sentence and get the people with contact info.
 >
-> Constants turns one plain-English sentence into people who fit, with contact info, in about a minute. Send me the role that's hardest to fill right now, and I'll run it live with you. About 20 minutes.
->
-> Or grab any time here: {{booking_link}}
-
-*BD:* "…Tell me the buyer you most want to reach, and I'll build that list live with you, emails included. About 20 minutes."
-
-On a reply (they name the role): thank them, two real open slots (`{{time_1}}`, `{{time_2}}`) plus the booking link, and run exactly that search in the demo.
-
-### V3 template: interest
-Gong Labs (304K emails): asking about **interest** books the most meetings on a first cold touch; asking for a time works better only after they're interested. So V3 asks whether it's worth seeing, and the times come in the reply.
-
-Subject: `{{open_role}} search` (BD: `{{company_name}} pipeline`)
-
-> Hi {{first_name}}, {{signal_line}}.
->
-> {{proof_point|Constants finds people with contact info from one plain-English sentence}}. I could run your {{open_role}} search live with you, about 20 minutes.
->
-> Would it be useful to see?
+> Interested in cutting the time you spend sourcing? Happy to show you how it works in 20 minutes.
 >
 > Or grab any time here: {{booking_link}}
 
-On a yes: two real open slots on my calendar (`{{time_1}}`, `{{time_2}}`, never invented) plus the booking link. Use the proof point only if config has a true one.
+**Recruiter · V2**
+> subject: sourcing still manual?
+>
+> Hi {{first_name}}, sourcing is usually the slowest part of filling a role: hours of searching, then guessing at emails.
+>
+> I'm building Constants: you describe who you need in a sentence and get the people with contact info.
+>
+> How are you sourcing for hard-to-fill roles right now? If it's mostly manual searching, I'd like to show you a faster way. 20 minutes?
+>
+> Or grab any time here: {{booking_link}}
 
-Variables: `{{first_name}}`, `{{company_name}}`, `{{open_role}}`, `{{city}}`, `{{similar_company}}`, `{{post_topic}}`, `{{post_detail}}`, `{{competitor}}`, `{{pain_paraphrase}}`, `{{ai_customer_type}}`, `{{buyer_title}}`, `{{customer_example}}`, `{{role_title}}`, `{{sender_first}}`, `{{booking_link}}` (every email, as the last line), `{{time_1}}`, `{{time_2}}`.
+**Recruiter · V3**
+> subject: faster shortlists?
+>
+> Hi {{first_name}}, sourcing is usually the slowest part of filling a role: hours of searching, then guessing at emails.
+>
+> I'm building Constants: you describe who you need in a sentence and get the people with contact info.
+>
+> Would a 20-minute look be useful?
+>
+> Or grab any time here: {{booking_link}}
+
+**BD · V1**
+> subject: less time on lists?
+>
+> Hi {{first_name}}, building a prospect list usually means hours in a database, then emails that bounce.
+>
+> I'm building Constants: you describe who you need in a sentence and get the list with emails.
+>
+> Interested in cutting the time you spend building lists? Happy to show you how it works in 20 minutes.
+>
+> Or grab any time here: {{booking_link}}
+
+BD · V2 and V3 swap in the BD ask and subject from the tables above.
+
+Other list-only first lines, to rotate so a batch isn't identical (pick one per row; keep the V's ask unchanged):
+- Recruiter: "Most of a recruiter's week seems to go into finding people, not talking to them." · "Good candidates are easy to describe and slow to find."
+- BD: "Most of the time in outbound seems to go into deciding who to contact, not contacting them." · "A list of 50 real decision-makers usually takes longer to build than it should."
 
 ---
 
-## R0 / B0 · Answer the question (T1 only: they asked which tool to use)
+## Signal angles (T1, T2, and T3 with a company fact)
+Each angle gives the **subject** and the **first line**. The body is then the intro, the row's V ask and the booking line, exactly as above.
+
+### R0 / B0 · Answer the question (T1 only: they asked which tool to use)
 Use when the signal is a question like "best sourcing tool?", "what's your recruiting/sales tech stack?", "alternative to {{competitor}}?". Always drafted for a human to edit; never mass-sent.
 
 **Public reply (comment on their post), 2–4 sentences:**
-> Depends on {{the_thing_that_matters}}. For {{their_use_case}}: {{option_1}} if {{condition}}, {{option_2}} if {{condition}}. We built Constants for {{constants_fit}}, happy to run one of your {{open_roles_or_icp}} through it so you can compare.
+> Depends on {{the_thing_that_matters}}. For {{their_use_case}}: {{option_1}} if {{condition}}, {{option_2}} if {{condition}}. I'm building Constants for {{constants_fit}}, happy to show you how it works if that's useful.
 
 **Email (day 0–1), 40–70 words** (LinkedIn DMs are written in the LinkedIn repo, with no link):
 Subject: `your {{tool_type}} question`
 > Hi {{first_name}}, saw you asking about {{their_question_paraphrased}}. Short answer from someone who builds in the space: {{one_honest_line}}.
 >
-> If it helps, I can run your {{open_role_or_icp}} through Constants live with you in 20 minutes, so you have something real to compare. Want to?
+> If it helps, I'm happy to show you how Constants works in 20 minutes, so you have one more option to compare.
 >
 > Or grab any time here: {{booking_link}}
 
 Rules: name real alternatives honestly (never trash a competitor); keep Constants one option among several; if Constants isn't a fit for what they asked, say so and stop.
 
+### Recruiters
+| Angle | When | Subject | First line |
+|---|---|---|---|
+| **R1 · Open role** | They're hiring for a role (T1/T2) | `hiring a {{open_role}}?` | "Saw {{company_name}} is hiring a {{open_role}} in {{city}}." |
+| **R2 · Post reply** | They posted about sourcing pain (T1) | `your post on {{post_topic}}` | "Your post about {{post_topic}} stuck with me, especially {{post_detail}}." |
+| **R3 · Competitor pain** | A recent complaint about a recruiting tool. Paraphrase it as common in the market; **never quote or point to their review** | `{{competitor}} alternative?` | "A lot of recruiters say {{competitor}} {{pain_paraphrase}}." |
+| **R4 · Fit only** | T3. With a company fact on the row, use this; with nothing researched, use the list-only subject and first line above | `sourcing at {{company_name}}?` | "Guessing a lot of your week at {{company_name}} goes into sourcing {{role_family}} roles." |
+
+### Business development
+| Angle | When | Subject | First line |
+|---|---|---|---|
+| **B1 · Their market** | We know who they sell to (T1/T2) | `{{buyer_title}} lists?` | "Looks like {{company_name}} sells to {{ai_customer_type}}." |
+| **B2 · New role** | Started a BD/partnerships role in the last 90 days | `new territory?` | "Congrats on the {{role_title}} role at {{company_name}}. The first months usually mean building a target list from scratch." |
+| **B3 · Data-quality pain** | Complaint about a sales-data tool (bounces, stale contacts, cost) | `bounced emails?` | "A lot of BD teams say contacts from {{competitor}} are stale by the time they send." |
+| **B4 · Fit only** | T3. With a company fact on the row, use this; with nothing researched, use the list-only subject and first line above | `prospecting at {{company_name}}?` | "Guessing a lot of your week at {{company_name}} goes into building lists of {{buyer_title}}s." |
+
+Optional extra line after the intro, only with a true value in config: `{{proof_point}}` or `{{differentiator}}`.
+
 ---
 
-## Recruiters
+## Follow-ups (shared, every V)
 
-### R1 · Open role
-**When:** they're hiring for a role Constants can search (open role trigger), usually T1/T2. No search is run before sending; the role is run live in the demo.
-
-**A**
-> subject: {{open_role}} search
->
-> {Hi|Hey} {{first_name}}, saw {{company_name}} is hiring a {{open_role}} in {{city}}.
->
-> Constants takes a role like that, written in plain English, and returns people who fit with contact info in about a minute. Worth 20 minutes? I can run it live with you.
->
-> Or grab any time here: {{booking_link}}
-
-**B**
-> subject: {{open_role}} shortlist
->
-> {{first_name}}, your {{open_role}} req has been up a little while.
->
-> I could run it through Constants live with you, about 20 minutes, and you'd keep the shortlist. Would it be useful to see?
->
-> Or grab any time here: {{booking_link}}
-
-### R2 · Post reply
-**When:** they posted about sourcing pain. T1 only; Claude prepares a brief and the human writes the final version.
-
-**A**
-> subject: your post on sourcing
->
-> {{first_name}}, your post about {{post_topic}} stuck with me, especially {{post_detail}}.
->
-> That's the exact problem we built Constants for: you describe who you need in plain English and get matching people with contact info in about a minute.
->
-> Worth 20 minutes? I can run your next search live with you.
->
-> Or grab any time here: {{booking_link}}
-
-**B**
-> subject: your sourcing post
->
-> {Hi|Hey} {{first_name}}, read your take on {{post_topic}}. Agree on {{post_detail}}, and I might be off, but it sounds like most of the time goes into finding the people, not talking to them.
->
-> Send me the search that's eating the most time right now, and I'll run it live with you. About 20 minutes.
->
-> Or grab any time here: {{booking_link}}
-
-### R3 · Competitor pain
-**When:** a recent negative review or post about a recruiting tool. Paraphrase the complaint as something common in the market. **Never quote or reference their review directly.**
-
-**A**
-> subject: {{competitor}} alternative
->
-> {Hi|Hey} {{first_name}}, a lot of recruiters I talk to say {{competitor}} {{pain_paraphrase}}.
->
-> Constants takes a plain-English description and returns matching people with verified emails. {{differentiator}}.
->
-> Worth 20 minutes to compare them live on one of your open roles?
->
-> Or grab any time here: {{booking_link}}
-
-**B**
-> subject: stale contact data
->
-> {{first_name}}, if you're spending time on candidates whose emails bounce, that's the gap we focused on.
->
-> {{proof_point}}.
->
-> Send me your hardest open role, and I'll run it live with you. About 20 minutes.
->
-> Or grab any time here: {{booking_link}}
-
-### R4 · Billboard
-**When:** fit only, no signal (T3). Short enough that the offer filters for interest.
-
-**A**
-> subject: sourcing in one sentence
->
-> {Hi|Hey} {{first_name}}, what if you could type "senior backend engineers in Austin who've worked at a fintech" and get a shortlist with emails in a minute?
->
-> That's Constants. Worth 20 minutes? I can run one of your roles live with you.
->
-> Or grab any time here: {{booking_link}}
-
-**B**
-> subject: hours per req
->
-> {Hi|Hey} {{first_name}}, how many hours does sourcing take per open role for you right now?
->
-> Constants turns a plain-English description into a shortlist with contact info in about a minute. Send me your next req, and I'll run it live with you. About 20 minutes.
->
-> Or grab any time here: {{booking_link}}
-
-### Recruiter follow-ups (shared)
-- **E2 (+3 business days, same thread, no subject, a new reason):**
+### Recruiter
+- **E2 (+3 business days, same thread, no new subject, a new reason):**
   > {{first_name}}, one more reason it might be worth a look: filling roles faster without adding sourcer hours. {{proof_point}}.
   >
-  > I can run one of your open roles live with you in 20 minutes. Grab any time here: {{booking_link}}
+  > Happy to show you how it works in 20 minutes: {{booking_link}}
 - **E3 breakup (+7 business days after E2, new thread):**
   > subject: last note
   >
@@ -189,103 +153,11 @@ Rules: name real alternatives honestly (never trash a competitor); keep Constant
   >
   > If it's a yes after all: {{booking_link}}
 
----
-
-## Business development
-
-### B1 · Their market
-**When:** we can infer their ICP from their site or what they sell, usually T1/T2. No search is run before sending.
-
-**A**
-> subject: {{buyer_title}}s at {{ai_customer_type}}
->
-> {Hi|Hey} {{first_name}}, looks like {{company_name}} sells to {{ai_customer_type}}.
->
-> Constants turns "{{buyer_title}}s at companies like {{customer_example}}" into a list with emails in about a minute. Worth 20 minutes? I can build it live with you.
->
-> Or grab any time here: {{booking_link}}
-
-**B**
-> subject: list for {{company_name}}
->
-> {{first_name}}, guessing a big part of the week goes into building lists of {{buyer_title}}s.
->
-> I could build one for {{company_name}}'s market live with you, emails included, about 20 minutes. Would it be useful to see?
->
-> Or grab any time here: {{booking_link}}
-
-### B2 · New role
-**When:** started a BD/partnerships role within the last 90 days.
-
-**A**
-> subject: first 90 days
->
-> Congrats on the {{role_title}} role at {{company_name}}, {{first_name}}. The first few months usually mean building a target list from scratch.
->
-> Constants turns "VPs of Ops at Series B logistics companies" into a contact list in about a minute.
->
-> Worth 20 minutes? I can build your first list live with you.
->
-> Or grab any time here: {{booking_link}}
-
-**B**
-> subject: new territory
->
-> {Hi|Hey} {{first_name}}, saw you joined {{company_name}} recently. Guessing you're still mapping who to go after.
->
-> Tell me the buyer you most want to reach first, and I'll build that list live with you. About 20 minutes.
->
-> Or grab any time here: {{booking_link}}
-
-### B3 · Data-quality pain
-**When:** complaint about a sales-data tool (bounces, stale contacts, cost), or a post about it.
-
-**A**
-> subject: bounced lists
->
-> {{first_name}}, a lot of BD teams tell me half the contacts they pull from {{competitor}} are stale by the time they send.
->
-> Constants searches live, so you get people who are in the role today. {{differentiator}}.
->
-> Worth 20 minutes to compare them live on one of your lists?
->
-> Or grab any time here: {{booking_link}}
-
-**B**
-> subject: stale contacts
->
-> {Hi|Hey} {{first_name}}, how many of your last 100 prospects bounced or had moved on?
->
-> {{proof_point}}. Tell me who your next list is for, and I'll build it live with you. About 20 minutes.
->
-> Or grab any time here: {{booking_link}}
-
-### B4 · Billboard
-**When:** fit only (T3).
-
-**A**
-> subject: list building
->
-> {Hi|Hey} {{first_name}}, how long does it take you to build a list of 50 real decision-makers today?
->
-> With Constants it's one sentence and about a minute. Worth 20 minutes? I can run it on your market live with you.
->
-> Or grab any time here: {{booking_link}}
-
-**B**
-> subject: routing question
->
-> {Hi|Hey} {{first_name}}, who owns prospect lists at {{company_name}}, you or someone else on the team?
->
-> We help BD teams go from "who should we target" to a verified contact list in a minute, and I want to reach the right person.
->
-> Or grab any time here: {{booking_link}}
-
-### BD follow-ups (shared)
+### BD
 - **E2 (+3 business days, same thread, a new reason):**
   > {{first_name}}, one more reason it might be worth a look: more first conversations each week from the same hours. {{proof_point}}.
   >
-  > I can build one of your lists live with you in 20 minutes: {{booking_link}}
+  > Happy to show you how it works in 20 minutes: {{booking_link}}
 - **E3 breakup (+7 business days after E2, new thread):**
   > subject: last note
   >
@@ -293,8 +165,12 @@ Rules: name real alternatives honestly (never trash a competitor); keep Constant
   >
   > If it's a yes after all: {{booking_link}}
 
+If `{{proof_point}}` is still TODO in config, drop that sentence rather than invent one.
+
+Variables: `{{first_name}}`, `{{company_name}}`, `{{open_role}}`, `{{role_family}}`, `{{city}}`, `{{post_topic}}`, `{{post_detail}}`, `{{competitor}}`, `{{pain_paraphrase}}`, `{{ai_customer_type}}`, `{{buyer_title}}`, `{{role_title}}`, `{{tool_type}}`, `{{booking_link}}` (every email, as the last line), `{{time_1}}`, `{{time_2}}` (replies only).
+
 ---
 
 ## LinkedIn
 
-LinkedIn notes, DMs and comments live in the LinkedIn repo ([outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills)) (`linkedin-messages`): every DM asks for the demo, in the CPO's first person; people asking for a tool are flagged as hot leads (Track A · Intent), everyone else is Track B · Signal.
+LinkedIn notes, DMs and comments live in the LinkedIn repo ([outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills)) (`linkedin-messages`). It uses the same V1–V3 asks, the same intro line and the same rule: show how it works, never promise to run their search.

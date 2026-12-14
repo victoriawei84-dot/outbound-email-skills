@@ -16,7 +16,7 @@ product:
 goal: demos_booked             # the winner metric in every A/B test
 
 demo:
-  host: sender                 # the CPO sends every email from their own account and runs the demo; copy is first person ("I can run your search live with you")
+  host: sender                 # the CPO sends every email from their own account and runs the demo; copy is first person ("Happy to show you how it works"); never promise to run their search
   booking_link: TODO           # Calendly / Cal.com link on the CPO's calendar; in every email (E1, E2, E3) and replies
   length_min: 20
   what_they_see: "a live Constants search for one of their real open roles (recruiters) or target lists (BD)"
@@ -77,7 +77,7 @@ limits:
 ab_test:
   baseline_positive_rate: 0.004   # positives per contacted; replace with ours after ~300 contacted
   size: 80                        # people per test (about 27 per V)
-  versions: [V1, V2, V3]          # V1 direct · V2 your role · V3 interest (two real times only after a yes)
+  versions: [V1, V2, V3]          # V1 efficiency · V2 your role · V3 interest (two real times only after a yes)
   auto_optimize: false
   first_read_business_days: 10
   final_read_weeks: 4

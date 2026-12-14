@@ -30,22 +30,33 @@ These rules came from reading 10+ published cold-email skill sets (see the READM
 ## CTAs (pick one per email; every one leads to the demo)
 | Type | Example | When to use |
 |---|---|---|
-| Direct demo | "Worth 20 minutes? I can run your {{open_role}} search live with you." | V1 |
-| Your role (offer) | "Send me the role that's hardest to fill right now, and I'll run it live with you." | V2. An offer they can take with a one-line reply; nothing is searched before sending |
-| Interest | "Would it be useful to see this on your {{open_role}} search?" | V3. Gong Labs (304K emails): interest asks book the most meetings on a first cold touch |
+| Efficiency | "Interested in cutting the time you spend sourcing? Happy to show you how it works in 20 minutes." | V1 |
+| Your role (a question) | "How are you sourcing for hard-to-fill roles right now? If it's mostly manual searching, I'd like to show you a faster way. 20 minutes?" | V2. Answerable in one line |
+| Interest | "Would a 20-minute look be useful?" | V3. Gong Labs (304K emails): interest asks book the most meetings on a first cold touch |
 | Two times | "{{time_1}} or {{time_2}}, 20 minutes?" | Only in replies, after they show interest. Real open slots on my calendar only |
 | Routing | "Is this you, or someone else on the team?" | BD lookalikes where ownership is unclear; E2 or the breakup |
 | Booking link | "Or grab any time here: {{booking_link}}" | **Every email (E1, E2, E3)**, after the ask, and every reply to a positive |
 
-Always frame the demo as **their** search, run live by me (first person: the email comes from the CPO's account), not a product tour. Never refer to the CPO in the third person. "A demo of Constants" is the weakest version of this ask.
+The demo is "I'll show you how it works", in the first person (the email comes from the CPO's account). Never refer to the CPO in the third person. **Never promise to run their search, build their list or hand over results**: "I can run your search live with you", "I'll build that list", "you keep the shortlist" are banned. We haven't searched anything for them, and a promise the demo doesn't keep hurts more than it helps.
 
 **Links:** the booking link is the only link in any email. No website link, no other links, no attachments.
 
 ## Subject lines
-- 2–4 words, all lowercase, written like an internal email. A colleague could plausibly have sent it.
-- Must match what the body is about. No bait.
-- **Banned:** "quick question", "checking in", "following up", "touching base", a fake "re:" or "fwd:", the recipient's first name (fewer replies), numbers, `$ % !`, and any spam-tier word such as "free", "guarantee" or "offer".
-- Good: `{{open_role}} search`, `sourcing in austin`, `bounced lists`, `first 90 days`, `your post on sourcing`.
+Researched December 2026. Mostly vendor data, so read it as direction:
+- **Short wins.** Gong (85M emails): under 4 words did best. Belkins (5.5M B2B cold emails): 2–4 words opened at 46% vs 34% for 10 words. Lavender: going from 2 to 4 words cut replies about 17.5%.
+- **Questions work.** In Belkins' data, question subjects matched personalized ones (about 46% opens).
+- **A specific pain beats a vague one.** "struggling with growth?" gets deleted; a pain the reader recognizes for their role gets opened.
+- **Curiosity alone backfires.** One summary of Gong's data: curiosity-bait subjects raised opens about 30% but cut replies about 12%. The subject has to be paid off by the first line.
+- **Salesy wording costs opens** (Gong: about 18% fewer). "Quick question" is disputed: Hunter found it below average on opens and replies.
+- **Opens are a weak measure** (Apple Mail Privacy Protection inflates them), so subjects are judged by replies and demos, not opens.
+
+Our rules:
+1. **2–5 words, lowercase.** Six at most.
+2. **A question about a problem they'd recognize** is the default for list-only emails: `less time sourcing?`, `lists still manual?`. With a signal, name their thing: `your post on {{post_topic}}`, `hiring a {{open_role}}?`.
+3. **The first line pays it off.** If the subject asks "less time sourcing?", the first line is about sourcing time.
+4. **Never a vague or bait subject:** no "your hardest role", "a thought", "idea for you", "this caught my eye".
+5. **Banned:** "quick question", "checking in", "following up", "touching base", a fake "re:" or "fwd:", the recipient's first name, numbers, `$ % !`, and spam-tier words such as "free", "guarantee" or "offer".
+6. **One subject per V within a test** (from `angles.md`), so the A/B result isn't muddied by subjects. Subjects get their own test later, once volume allows.
 
 ## Banned words and phrases (auto-reject)
 - **Openers:** "I hope this finds you well", "I came across your profile", "I wanted to reach out", "My name is…", "I know you're busy", "Quick question".
@@ -68,7 +79,7 @@ Always frame the demo as **their** search, run live by me (first person: the ema
 - If they answer "no", no further contact. "Not now": ask when, set `Next touch` to that date.
 
 ## Tests before anything ships
-1. **Swap test:** put a different person's name and company in. If it still makes sense, the personalization isn't doing anything. Rewrite line 1.
+1. **Swap test:** put a different person's name and company in. If it still makes sense, the personalization isn't doing anything. Rewrite line 1. (Doesn't apply to list-only lines, which are about the job by design.)
 2. **Segment swap:** read the recruiter email as if a BD person received it. If it still fits, it's too generic.
 3. **Deletion test:** delete line 1. If nothing is lost, line 1 was filler.
 4. **Phone test:** it fits one phone screen, and the preview (first ~90 characters) makes sense on its own.
