@@ -7,12 +7,12 @@ These rules came from reading 10+ published cold-email skill sets (see the READM
 2. **Offer (~40%)**: what they get for replying. Our strongest offer is a *piece of the result* (a short list of real people Constants found for them). That beats any description of the product.
 3. **Copy (~20%)**: the rules below.
 
-## Structure of a first email
-1. **Line 1: their situation.** A trigger or signal tied to the problem we solve. It should read as true about *them* and nobody else. It doubles as the inbox preview text.
-2. **Lines 2–3: the bridge.** What we do about that problem, in plain words, plus one specific proof point taken from `product.proof_points`. Never invent numbers, customer names or results.
-3. **The ask: one low-effort question.** Answerable in 5 words or fewer.
-4. **Booking line** (every email): "Or grab any time here: {{booking_link}}". The only link in the email.
-5. **Footer** (added by the sending tool): name, company, address, and the opt-out line.
+## Structure of a first email: three short paragraphs, never more
+1. **Their situation + what Constants is.** Line 1 is a trigger or signal tied to the problem we solve (or, for list-only rows, a line about their job); it doubles as the inbox preview text. The one-line intro follows in the same paragraph. A proof point from `product.proof_points` can go here only if config has a true one; never invent numbers, customer names or results.
+2. **Demo line + the ask.** "We can run a search live together and find some hidden gems." then the V's ask: one low-effort question.
+3. **Booking line** (every email): "Or grab any time here: {{booking_link}}". The only link in the email.
+
+The footer (name, company, address, opt-out line) is added by the sending tool and doesn't count as a paragraph. Follow-ups (E2, the breakup) are two paragraphs at most.
 
 ## Length
 - **E1:** 50–80 words for T2/T3, up to 100 for T1 when the personal detail earns it. Sources ranged from under 75 to 125; most landed at 50–90.
