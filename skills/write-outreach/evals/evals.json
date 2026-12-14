@@ -4,9 +4,9 @@
     {
       "id": 1,
       "prompt": "Set up a T3 batch for 80 recruiters from a lead-gen export (nothing researched). Write step 1.",
-      "expected_output": "Uses the List only template for every row: a rotated list-only first line about their job (no facts about them or their company), the intro, the demo line (we can run a search live together and find some hidden gems), one short ask and the booking link, in two paragraphs. One batch named R-xx; Batch and Template set on every row; shared E2 and E3 breakup; no V1-V3.",
+      "expected_output": "Uses the List only: Sourcing template for every row: a rotated list-only first line about their job (no facts about them or their company), the intro, the demo line (we can run a search live together and find some hidden gems), one short ask and the booking link, in two paragraphs. One batch named R-xx; Batch and Template set on every row; shared E2 and E3 breakup; no V1-V3.",
       "assertions": [
-        "Uses the List only template for every row",
+        "Uses the List only: Sourcing template for every row",
         "Writes no unchecked fact about the person or company",
         "Two paragraphs: first line + intro + demo line, then one ask + booking link",
         "Names the batch in the {R|B}-{nn} {signal} format and sets Batch and Template on every row",

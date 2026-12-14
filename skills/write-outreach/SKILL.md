@@ -33,9 +33,7 @@ Read first, every time:
 | New role or promotion | **New role** |
 | Company just raised | **Funding** |
 | Company hiring, growing, or entering a new market | **Hiring** |
-| Nothing researched (lead-gen list, lookalike) | **List only** |
-| Senior or saturated buyer (founder, head, VP) | **Question** (no pitch, one question) or **Short** (three sentences) |
-| A real customer result exists in config | **Case study** |
+| Nothing researched (lead-gen list, lookalike) | **List only: Sourcing** (List only: Use case once it's filled in; then split the batch about half and half) |
 | T1 that fits none of these | **Custom (T1)** |
 
 Full templates, the order to use when two apply, and the shared follow-ups: `references/templates.md`. Unsure who owns it: use the routing question ("who handles sourcing there?") in E2 or the breakup.
@@ -66,7 +64,7 @@ Steps, per batch (`references/results.md`: one source × one persona, ~80 people
 1. **Facts first:** for each person, write down the fact and its source (T2: the signal; T3: the company fact if the row has one, otherwise "list only"). Never invent one.
 2. **Fill the row's template** from `references/templates.md`: the first line (under 25 words, about them or their job, tied to the problem), the intro, the demo line, the ask and the booking line. Adjust the wording to fit the person; keep the shape.
 3. **Make it sound human:** run a humanize pass (`humanize-writing` or `humanizer`) on every email, then re-check that no claim was added. Read the batch in groups of 20 that share a template: identical sentence shapes across the batch are a tell, so vary them.
-4. Fill every variable; use fallbacks. A row with no signal and no company fact gets a list-only line, rotated from `templates.md` so the batch isn't identical. If the row doesn't fit the ICP well either (score under 10, no buyer title), mark it `Disqualified` with reason "low fit" instead.
+4. Fill every variable; use fallbacks. A row with no signal and no company fact gets a List only: Sourcing line, rotated from `templates.md` so the batch isn't identical. If the row doesn't fit the ICP well either (score under 10, no buyer title), mark it `Disqualified` with reason "low fit" instead.
 5. Score with the QA checklist in `copy-rules.md`. **Under 85 → rewrite once; still under 85 → drop the row from this batch** and note why.
 6. Put the E1 in the row's page body and set Status to `Draft ready`. E2 and E3 are shared; tag the booking link with batch + template.
 7. **Launch review:** give the human one summary per batch: batch name, tier, row count, count per template, 10 sample emails picked at random (5 T2 + 5 T3 if both are in the batch), and every row rewritten or skipped. They take a final look (any row in the **Ready to approve** view) and approve the launch once. Then all rows move to `Approved` and load into the sending tool with the personalized E1 per person. Open + click tracking on.

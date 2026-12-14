@@ -13,16 +13,9 @@ Every claim comes from `config/outbound.config.yaml`, never from imagination. Ev
 | New role or promotion | **New role** | T2 | R-S14, B-S5 |
 | Company just raised | **Funding** | T2/T3 | R-S6, B-S6 |
 | Company is hiring (open roles; BD: hiring SDRs) or growing fast, or is entering a new market | **Hiring** | T2/T3 | R-S4, R-S5, B-S4, B-S8, B-S12 |
-| Nothing: a lead-gen list or a lookalike search, no research | **List only** | T3 | R-S7, R-S15, R-S16, B-S13, any bought or exported list |
+| Nothing: a lead-gen list or a lookalike search, no research | **List only: Sourcing** or **List only: Use case** | T3 | R-S7, R-S15, R-S16, B-S13, any bought or exported list |
 
 If two apply, use the stronger one, in this order: Ask, Competitor, Post, New role, Funding, Hiring, List only. Set it on the Notion row's `Template`. T1 rows can also be `Custom (T1)` when the draft doesn't fit any template.
-
-**Three extra shapes** (adapted from InvokeIQ's founder templates), used instead of the signal template when the person fits:
-| Who | Template |
-|---|---|
-| Senior or saturated buyers (founders, heads of talent or sales, VPs) who get many cold emails | **Question**: no pitch, one sharp question about how they work |
-| Busy founders and execs who read on their phone | **Short**: three sentences |
-| Anyone, once config has a real customer result (`product.proof_points`) | **Case study**: what a similar team got |
 
 ## Shape of every first email (E1)
 Two short paragraphs, then the sign-off. 50–80 words.
@@ -147,6 +140,11 @@ Always drafted for the user to edit; never mass-sent. Answer first, Constants as
 ## List only
 **When:** no signal and nothing researched: a lead-gen export, a bought list, or a lookalike search. **Don't look anything up for these rows.** The first line is about their job, true for anyone in it, and makes no claim about them or their company.
 
+There are two List only templates. Split a list-only batch between them, about half each, and set the row's `Template` to the one used, so `weekly-review` can compare them.
+
+### List only: Sourcing
+The problem everyone in the job has: finding the people takes too long.
+
 *Recruiter* · Subject: `less time sourcing?`
 > Hi {{first_name}}, sourcing is usually the slowest part of filling a role: hours of searching, then guessing at emails. I'm building Constants: you describe who you need in a sentence and get the people with contact info. We can run a search live together and find some hidden gems.
 >
@@ -165,38 +163,29 @@ Rotate the first line so a batch isn't identical (one per row):
 - Recruiter: "Most of a recruiter's week seems to go into finding people, not talking to them." · "Good candidates are easy to describe and slow to find."
 - BD: "Most of the time in outbound seems to go into deciding who to contact, not contacting them." · "A list of 50 real decision-makers usually takes longer to build than it should."
 
+### List only: Use case (framework, not ready to send)
+A new use case for Constants, shown as something they could do that they probably don't do today. **The use case itself is still TODO**: the user will supply it. Until `{{use_case}}` and the lines below are filled in here, don't assign this template; use List only: Sourcing.
+
+Subject: `{{use_case_subject}}` (2–5 words, lowercase, ideally a question about the outcome, e.g. `{{outcome}} faster?`)
+
+> Hi {{first_name}}, {{use_case_hook}}. I'm building Constants: you describe who you need in a sentence and get the people with contact info. {{use_case_line}}. We can run a search live together and find some hidden gems.
+>
+> Open to a 20-minute call to see it? Grab any time here: {{booking_link}}
+>
+> {{sender_first}}
+
+BD: "…and get the list with emails."
+
+What each slot needs:
+| Slot | What it is | Rule |
+|---|---|---|
+| `{{use_case_hook}}` | One line about a situation everyone in their job has, that the use case fixes | True for anyone in the job; no claim about them or their company |
+| `{{use_case_line}}` | One sentence: "Some {{persona}}s use it to {{use_case}}." | Only if it's true and the use case is in config; no invented customers or numbers |
+| `{{use_case_subject}}` | The subject | Subject rules in `copy-rules.md` |
+
+Once filled in: add a rotated second hook line, add it to config (`product.use_cases`), and start using it in batches.
+
 If a list-only row also doesn't fit the ICP well (score under 10, no buyer title), don't send. Mark it `Disqualified` with reason "low fit".
-
-## Question (no pitch)
-**When:** senior or saturated buyers who get many cold emails. The email is one honest question; the booking link stays as the last line for anyone already curious.
-
-*Recruiter* · Subject: `not another pitch`
-> Hi {{first_name}}, {{first_line}}. I'll skip the usual pitch. Small teams I look at seem to lose the most time between "I know who I need" and "I have their contact info". Is that where your hours go too, or is it somewhere else?
->
-> If it's worth a look anyway: {{booking_link}}
->
-> {{sender_first}}
-
-*BD*: "…between "I know who to target" and "I have a list I can send to"…"
-
-`{{first_line}}` is their signal, or a list-only line. The question must be one they can answer in a sentence.
-
-## Short (three sentences)
-**When:** busy founders and execs. Subject from the matching signal template, or `less time sourcing?` / `less time on lists?`.
-
-> Hi {{first_name}}, {{first_line}}. I'm building Constants: you describe who you need in a sentence and get the people with contact info, without the hours of searching. Worth a 20-minute look? {{booking_link}}
->
-> {{sender_first}}
-
-## Case study (only with a real result)
-**When:** config has a true customer result for a similar team (`product.proof_points`). **Until then, don't use it.** Never invent a customer, number or quote.
-
-Subject: `how {{similar_company}} {{result_short}}`
-> Hi {{first_name}}, {{first_line}}. {{similar_company}} had the same problem: {{before}}. With Constants they {{result}}. I think {{company_name}} might be in a similar spot because {{signal}}.
->
-> Want to see how they set it up? Grab 20 minutes here: {{booking_link}}
->
-> {{sender_first}}
 
 ---
 
@@ -234,7 +223,7 @@ A follow-up never repeats E1 and is never "just bumping this". It adds one of: a
 - **New template:** start from a signal we can detect, not a feature. Same shape as above. Add it to the "Which template" table and as a `Template` option in Notion.
 - **Changing one:** edit it here and note the date under its heading, so `weekly-review` compares before and after.
 
-Variables: `{{first_name}}`, `{{company_name}}`, `{{role_title}}`, `{{round}}`, `{{open_role}}`, `{{new_market}}`, `{{post_topic}}`, `{{post_detail}}`, `{{competitor}}`, `{{pain_paraphrase}}`, `{{tool_type}}`, `{{first_line}}`, `{{similar_company}}`, `{{result_short}}`, `{{before}}`, `{{result}}`, `{{signal}}`, `{{sender_first}}`, `{{booking_link}}` (every email), `{{time_1}}`, `{{time_2}}` (replies only). Every variable needs a fallback that still reads naturally, e.g. `{{round|new round}}`; a row missing a required variable with no fallback is skipped.
+Variables: `{{first_name}}`, `{{company_name}}`, `{{role_title}}`, `{{round}}`, `{{open_role}}`, `{{new_market}}`, `{{post_topic}}`, `{{post_detail}}`, `{{competitor}}`, `{{pain_paraphrase}}`, `{{tool_type}}`, `{{use_case_hook}}`, `{{use_case_line}}`, `{{use_case_subject}}`, `{{sender_first}}`, `{{booking_link}}` (every email), `{{time_1}}`, `{{time_2}}` (replies only). Every variable needs a fallback that still reads naturally, e.g. `{{round|new round}}`; a row missing a required variable with no fallback is skipped.
 
 ---
 

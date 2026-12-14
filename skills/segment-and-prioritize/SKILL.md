@@ -103,9 +103,7 @@ Assign a `Template` in the tracker now, so the copy step knows what to write (fu
 | New role or promotion | New role |
 | Company just raised | Funding |
 | Company hiring, growing, or entering a new market | Hiring |
-| No signal (incl. lead-gen lists, nothing researched) | List only |
-| Senior or saturated buyer (founder, head, VP), instead of the signal template | Question or Short |
-| A real customer result exists in config | Case study |
+| No signal (incl. lead-gen lists, nothing researched) | List only: Sourcing, or List only: Use case once it's ready (split about half and half) |
 | T1 that fits none of these | Custom (T1) |
 
 If two apply, take the first in this order: Ask, Competitor, Post, New role, Funding, Hiring, List only.

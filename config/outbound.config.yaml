@@ -7,6 +7,7 @@ product:
   site: constants.io
   one_liner: "Describe who you need in plain English and get matching people with contact info in about a minute."
   trial_link: TODO           # only after a demo, never in cold emails
+  use_cases: TODO             # the new use case for the "List only: Use case" template (user to supply)
   proof_points:              # only claims we can stand behind; skills quote nothing else
     - TODO                   # e.g. "recruiters at X cut sourcing time from 6h to 1h per role"
   differentiators:
@@ -79,7 +80,7 @@ limits:
 batches:
   baseline_positive_rate: 0.004   # positives per contacted; replace with ours after ~300 contacted
   size: 80                        # people per batch (one source × one persona)
-  templates: [Ask, Post, Competitor, New role, Funding, Hiring, List only, Question, Short, Case study]   # one per signal + 3 shapes, see templates.md; T1 can be Custom (T1); Case study only with a real proof point
+  templates: [Ask, Post, Competitor, New role, Funding, Hiring, "List only: Sourcing", "List only: Use case"]   # one per signal, see templates.md; T1 can be Custom (T1); Use case waits for product.use_cases
   first_read_business_days: 10
   final_read_weeks: 4
   deadline_weeks: 6

@@ -25,13 +25,12 @@
     <rect class="chip" x="460" y="48" width="128" height="34" rx="17"/><text class="c" x="524" y="70" text-anchor="middle">Post</text>
     <rect class="chip" x="600" y="48" width="128" height="34" rx="17"/><text class="c" x="664" y="70" text-anchor="middle">Competitor</text>
     <rect class="chip" x="740" y="48" width="128" height="34" rx="17"/><text class="c" x="804" y="70" text-anchor="middle">Ask (T1)</text>
-    <rect class="chip" x="880" y="48" width="128" height="34" rx="17"/><text class="c" x="944" y="70" text-anchor="middle">List only</text>
   </g>
   <g>
-    <rect class="shape" x="40"  y="94" width="128" height="34" rx="17"/><text class="c" x="104" y="116" text-anchor="middle">Question</text>
-    <rect class="shape" x="180" y="94" width="128" height="34" rx="17"/><text class="c" x="244" y="116" text-anchor="middle">Short</text>
-    <rect class="shape" x="320" y="94" width="128" height="34" rx="17"/><text class="c" x="384" y="116" text-anchor="middle">Case study</text>
-    <text class="s" x="464" y="116">senior buyers · real proof only</text>
+    <text class="s" x="40" y="116">No signal:</text>
+    <rect class="chip" x="120" y="94" width="188" height="34" rx="17"/><text class="c" x="214" y="116" text-anchor="middle">List only: Sourcing</text>
+    <rect class="shape" x="320" y="94" width="188" height="34" rx="17"/><text class="c" x="414" y="116" text-anchor="middle">List only: Use case</text>
+    <text class="s" x="522" y="116">use case coming · split the batch half and half</text>
   </g>
 
   <line class="ln" x1="160" y1="136" x2="160" y2="176" marker-end="url(#a)"/>
