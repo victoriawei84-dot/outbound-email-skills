@@ -35,8 +35,8 @@ source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach
 
 | Tier | Score | Who it is | Treatment |
 |---|---|---|---|
-| **T1 Intent** | 60+ | **Asked peers which tool or stack to use** (always T1), wrote about the pain, or recently complained about a competitor, and fits | Claude researches their public social profiles (posts, writing, talks), then writes a brief and a personalized draft; **you review each one**, edit and send it yourself + LinkedIn. About 10–20% of a batch, 15 a day at most. |
-| **T2 Signal** | 30–59 | Has a usable signal (engaged with a competitor, hiring trigger, new in role) | Claude personalizes each email from their signal + a LinkedIn connect. **You approve the batch launch.** |
+| **T1 Intent** | 60+ | **Asked peers which tool or stack to use** (always T1), wrote about the pain, or recently complained about a competitor, and fits | Claude researches their public social profiles (posts, writing, talks), then writes a brief and a personalized draft; **you review each one**, edit and send it yourself. LinkedIn InMail goes first; email when credits run out or the InMail gets no reply in 3 days. About 10–20% of a batch, 15 a day at most. |
+| **T2 Signal** | 30–59 | Has a usable signal (engaged with a competitor, hiring trigger, new in role) | A LinkedIn invite goes first; email when over the invite caps, not accepted in 10 days, or no reply after DM3. Claude personalizes each email from their signal. **You approve the batch launch.** |
 | **T3 Fit** | under 30 | Fits by title and company, with a weak or no signal | Claude personalizes each email from their company and role. **You approve the batch launch.** |
 | — | very low / DQ | Students, job seekers, competitor employees, EU/UK (on hold) | Not contacted |
 

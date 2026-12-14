@@ -79,13 +79,15 @@ Skips found by a Constants search are saved to the Constants list `Outbound · S
 
 ## 3. Route (which channel)
 
-| | Valid email | Catch-all email | No or invalid email |
-|---|---|---|---|
-| **T1** | Manual email + LinkedIn connect (day 1) | Manual email + LinkedIn; watch the bounce | LinkedIn only (connect, then message) |
-| **T2** | Personalized 4-step sequence + LinkedIn connect | Same, in the catch-all batch | LinkedIn only |
-| **T3** | Personalized 4-step sequence | Small separate catch-all batch, one inbox | Park; don't spend LinkedIn invites on T3 |
+One channel at a time per person, matching the LinkedIn repo: **T1 = LinkedIn Track A: InMail or email. T2 = Track B: invite or email. T3: email only.**
 
-LinkedIn invites are scarce (about 80 a week per account), so they go to T1 first, then T2. Write them to the Notion LinkedIn database with Stage `To connect` and no Track; the LinkedIn repo ([outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills)) takes it from there.
+| | 1st channel | Then email when… | No or invalid email |
+|---|---|---|---|
+| **T1** | LinkedIn **InMail**, the same day | no InMail credit is left (email straight away), or the InMail gets no reply in 3 days. Manual email you review | InMail only; if no credits, wait for them |
+| **T2** | LinkedIn **invite** with a short note, within the caps (15 a day, 80 a week) | they're over the invite caps (email straight away), the invite isn't accepted in 10 days, or no reply after DM3. Personalized 4-step sequence | LinkedIn only |
+| **T3** | **Email**: personalized 4-step sequence | — | Park; no LinkedIn invites on T3 |
+
+Catch-all addresses go in a small separate batch from one inbox; watch the bounce. Write T1 and T2 people to the Notion LinkedIn database with Stage `To connect` and their Track (T1 → `A Intent`, T2 → `B Signal`); the LinkedIn repo ([outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills)) sends them back here, with `Channel` set to `Email`, when they move to email. The email never says "I messaged you on LinkedIn".
 
 ## 4. Pick the angle per person
 
