@@ -17,6 +17,22 @@ Every claim comes from `config/outbound.config.yaml`, never from imagination. Ev
 
 If two apply, use the stronger one, in this order: Ask, Competitor, Post, New role, Funding, Hiring, List only. Set it on the Notion row's `Template`. T1 rows can also be `Custom (T1)` when the draft doesn't fit any template.
 
+## Subjects (one per template, plus a backup)
+2–5 words, lowercase, no first name, no "quick question", no fake "re:". The first line of the email must pay off the subject. Rules and research: `copy-rules.md`.
+
+| Template | Subject | Backup | Example, filled in |
+|---|---|---|---|
+| New role | `congrats on the new role` | `first 90 days?` | congrats on the new role |
+| Funding | `congrats on the raise` | `hiring after the {{round}}?` | hiring after the series a? |
+| Hiring (recruiter) | `hiring a {{open_role}}?` | `{{open_role}} search?` | hiring a backend engineer? |
+| Hiring (BD) | `new SDRs?` · new market: `new market?` | `lists for the new reps?` | new SDRs? |
+| Post | `your post on {{post_topic}}` | `{{post_topic}}?` | your post on sourcing |
+| Competitor | `{{competitor}} alternative?` | `after {{competitor}}?` | seekout alternative? |
+| Ask (T1) | `your {{tool_type}} question` | `on your {{tool_type}} question` | your sourcing tool question |
+| List only: Sourcing | Recruiter `less time sourcing?` · BD `less time on lists?` | Recruiter `finding people faster?` · BD `lists still manual?` | less time sourcing? |
+| List only: Use case | `{{use_case_subject}}` | (once the use case is in) | — |
+| Custom (T1) | Written per person, same rules | | |
+
 ## Shape of every first email (E1)
 Two short paragraphs, then the sign-off. 50–80 words.
 
@@ -39,14 +55,18 @@ Then the sender's first name.
 Subject: `congrats on the new role`
 
 *Recruiter*
-> Hi {{first_name}}, congrats on the {{role_title}} role at {{company_name}}. The first months usually mean filling roles fast before there's a pipeline. I'm building Constants: you describe who you need in a sentence and get the people with contact info. We can run a search live together and find some hidden gems.
+> Hi {{first_name}},
+>
+> Congrats on the {{role_title}} role at {{company_name}}. The first months usually mean filling roles fast before there's a pipeline. I'm building Constants: you describe who you need in a sentence and get the people with contact info. We can run a search live together and find some hidden gems.
 >
 > Open to a 20-minute call while you're setting things up? Grab any time here: {{booking_link}}
 >
 > {{sender_first}}
 
 *BD*
-> Hi {{first_name}}, congrats on the {{role_title}} role at {{company_name}}. The first months usually mean building a target list from scratch. I'm building Constants: you describe who you need in a sentence and get the list with emails. We can run a search live together and find some hidden gems.
+> Hi {{first_name}},
+>
+> Congrats on the {{role_title}} role at {{company_name}}. The first months usually mean building a target list from scratch. I'm building Constants: you describe who you need in a sentence and get the list with emails. We can run a search live together and find some hidden gems.
 >
 > Open to a 20-minute call while you're setting things up? Grab any time here: {{booking_link}}
 >
@@ -58,14 +78,18 @@ Subject: `congrats on the new role`
 Subject: `congrats on the raise`
 
 *Recruiter*
-> Hi {{first_name}}, saw {{company_name}} just closed its {{round}}. Growth usually means a lot of hiring at once, and sourcing becomes the bottleneck. I'm building Constants: you describe who you need in a sentence and get the people with contact info. We can run a search live together and find some hidden gems.
+> Hi {{first_name}},
+>
+> Saw {{company_name}} just closed its {{round}}. Growth usually means a lot of hiring at once, and sourcing becomes the bottleneck. I'm building Constants: you describe who you need in a sentence and get the people with contact info. We can run a search live together and find some hidden gems.
 >
 > Open to a 20-minute call as you scale the team? Grab any time here: {{booking_link}}
 >
 > {{sender_first}}
 
 *BD*
-> Hi {{first_name}}, saw {{company_name}} just closed its {{round}}. Growth usually means bigger pipeline targets before there's a list to work from. I'm building Constants: you describe who you need in a sentence and get the list with emails. We can run a search live together and find some hidden gems.
+> Hi {{first_name}},
+>
+> Saw {{company_name}} just closed its {{round}}. Growth usually means bigger pipeline targets before there's a list to work from. I'm building Constants: you describe who you need in a sentence and get the list with emails. We can run a search live together and find some hidden gems.
 >
 > Open to a 20-minute call as you scale outbound? Grab any time here: {{booking_link}}
 >
@@ -75,14 +99,18 @@ Subject: `congrats on the raise`
 **When:** recruiters: the company has open roles or is growing fast. BD: the company is hiring SDRs/BDRs, entering a new market, or looking for partners.
 
 *Recruiter* · Subject: `hiring a {{open_role}}?`
-> Hi {{first_name}}, saw {{company_name}} is hiring a {{open_role}}. Roles like that usually take hours of searching before the first good conversation. I'm building Constants: you describe who you need in a sentence and get the people with contact info. We can run a search live together and find some hidden gems.
+> Hi {{first_name}},
+>
+> Saw {{company_name}} is hiring a {{open_role}}. Roles like that usually take hours of searching before the first good conversation. I'm building Constants: you describe who you need in a sentence and get the people with contact info. We can run a search live together and find some hidden gems.
 >
 > Open to a 20-minute call while the role is open? Grab any time here: {{booking_link}}
 >
 > {{sender_first}}
 
 *BD* · Subject: `new SDRs?`
-> Hi {{first_name}}, saw {{company_name}} is hiring SDRs. New reps usually spend their first weeks building lists instead of selling. I'm building Constants: you describe who you need in a sentence and get the list with emails. We can run a search live together and find some hidden gems.
+> Hi {{first_name}},
+>
+> Saw {{company_name}} is hiring SDRs. New reps usually spend their first weeks building lists instead of selling. I'm building Constants: you describe who you need in a sentence and get the list with emails. We can run a search live together and find some hidden gems.
 >
 > Open to a 20-minute call before they start? Grab any time here: {{booking_link}}
 >
@@ -95,7 +123,9 @@ BD, new market: subject `new market?`, first line "Saw {{company_name}} is movin
 
 Subject: `your post on {{post_topic}}`
 
-> Hi {{first_name}}, your post about {{post_topic}} stuck with me, especially {{post_detail}}. I'm building Constants: you describe who you need in a sentence and get the people with contact info. We can run a search live together and find some hidden gems.
+> Hi {{first_name}},
+>
+> Your post about {{post_topic}} stuck with me, especially {{post_detail}}. I'm building Constants: you describe who you need in a sentence and get the people with contact info. We can run a search live together and find some hidden gems.
 >
 > Worth a 20-minute look? Grab any time here: {{booking_link}}
 >
@@ -109,14 +139,18 @@ BD: "…and get the list with emails."
 Subject: `{{competitor}} alternative?`
 
 *Recruiter*
-> Hi {{first_name}}, a lot of recruiters say {{competitor}} {{pain_paraphrase}}. I'm building Constants: you describe who you need in a sentence and get the people with contact info. We can run a search live together and find some hidden gems.
+> Hi {{first_name}},
+>
+> A lot of recruiters say {{competitor}} {{pain_paraphrase}}. I'm building Constants: you describe who you need in a sentence and get the people with contact info. We can run a search live together and find some hidden gems.
 >
 > Worth a 20-minute look next to {{competitor}}? Grab any time here: {{booking_link}}
 >
 > {{sender_first}}
 
 *BD*
-> Hi {{first_name}}, a lot of BD teams say contacts from {{competitor}} are stale by the time they send. I'm building Constants: you describe who you need in a sentence and get the list with emails. We can run a search live together and find some hidden gems.
+> Hi {{first_name}},
+>
+> A lot of BD teams say contacts from {{competitor}} are stale by the time they send. I'm building Constants: you describe who you need in a sentence and get the list with emails. We can run a search live together and find some hidden gems.
 >
 > Worth a 20-minute look next to {{competitor}}? Grab any time here: {{booking_link}}
 >
@@ -131,7 +165,9 @@ Always drafted for the user to edit; never mass-sent. Answer first, Constants as
 > Depends on {{the_thing_that_matters}}. For {{their_use_case}}: {{option_1}} if {{condition}}, {{option_2}} if {{condition}}. I'm building Constants for {{constants_fit}}, happy to show you how it works if that's useful.
 
 **Email (day 0–1).** Subject: `your {{tool_type}} question`
-> Hi {{first_name}}, saw you asking about {{their_question_paraphrased}}. Short answer from someone who builds in the space: {{one_honest_line}}. We can run a search live together and find some hidden gems, so you have one more option to compare.
+> Hi {{first_name}},
+>
+> Saw you asking about {{their_question_paraphrased}}. Short answer from someone who builds in the space: {{one_honest_line}}. We can run a search live together and find some hidden gems, so you have one more option to compare.
 >
 > Worth a 20-minute look? Grab any time here: {{booking_link}}
 >
@@ -146,14 +182,18 @@ There are two List only templates. Split a list-only batch between them, about h
 The problem everyone in the job has: finding the people takes too long.
 
 *Recruiter* · Subject: `less time sourcing?`
-> Hi {{first_name}}, sourcing is usually the slowest part of filling a role: hours of searching, then guessing at emails. I'm building Constants: you describe who you need in a sentence and get the people with contact info. We can run a search live together and find some hidden gems.
+> Hi {{first_name}},
+>
+> Sourcing is usually the slowest part of filling a role: hours of searching, then guessing at emails. I'm building Constants: you describe who you need in a sentence and get the people with contact info. We can run a search live together and find some hidden gems.
 >
 > Open to a 20-minute call to see it? Grab any time here: {{booking_link}}
 >
 > {{sender_first}}
 
 *BD* · Subject: `less time on lists?`
-> Hi {{first_name}}, building a prospect list usually means hours in a database, then emails that bounce. I'm building Constants: you describe who you need in a sentence and get the list with emails. We can run a search live together and find some hidden gems.
+> Hi {{first_name}},
+>
+> Building a prospect list usually means hours in a database, then emails that bounce. I'm building Constants: you describe who you need in a sentence and get the list with emails. We can run a search live together and find some hidden gems.
 >
 > Open to a 20-minute call to see it? Grab any time here: {{booking_link}}
 >
@@ -164,26 +204,29 @@ Rotate the first line so a batch isn't identical (one per row):
 - BD: "Most of the time in outbound seems to go into deciding who to contact, not contacting them." · "A list of 50 real decision-makers usually takes longer to build than it should."
 
 ### List only: Use case (framework, not ready to send)
-A new use case for Constants, shown as something they could do that they probably don't do today. **The use case itself is still TODO**: the user will supply it. Until `{{use_case}}` and the lines below are filled in here, don't assign this template; use List only: Sourcing.
+A different angle from Sourcing: it doesn't open on a pain. It opens on **one specific thing they could do with Constants** that they probably don't do today, then shows how in one line. **The use case itself is still TODO**: the user will supply it. Until the slots below are filled in here, don't assign this template; use List only: Sourcing.
 
-Subject: `{{use_case_subject}}` (2–5 words, lowercase, ideally a question about the outcome, e.g. `{{outcome}} faster?`)
+Subject: `{{use_case_subject}}` (2–5 words, lowercase, names the outcome, e.g. `{{outcome}} in one search?`)
 
-> Hi {{first_name}}, {{use_case_hook}}. I'm building Constants: you describe who you need in a sentence and get the people with contact info. {{use_case_line}}. We can run a search live together and find some hidden gems.
+> Hi {{first_name}},
 >
-> Open to a 20-minute call to see it? Grab any time here: {{booking_link}}
+> One thing {{persona_plural}} can do with Constants that a database can't: {{use_case}}. {{use_case_how}}
+>
+> I'm building it, and I'd like to show you on a real example; we can run it live together and find some hidden gems. Worth 20 minutes? Grab any time here: {{booking_link}}
 >
 > {{sender_first}}
 
-BD: "…and get the list with emails."
+How it differs from Sourcing: no pain line, the use case comes first, the intro moves to paragraph 2, and the ask is about seeing the use case.
 
 What each slot needs:
 | Slot | What it is | Rule |
 |---|---|---|
-| `{{use_case_hook}}` | One line about a situation everyone in their job has, that the use case fixes | True for anyone in the job; no claim about them or their company |
-| `{{use_case_line}}` | One sentence: "Some {{persona}}s use it to {{use_case}}." | Only if it's true and the use case is in config; no invented customers or numbers |
+| `{{persona_plural}}` | "recruiters" or "BD teams" | From the row's Persona |
+| `{{use_case}}` | The use case in a few words | Must be in config `product.use_cases`; no invented customers or numbers |
+| `{{use_case_how}}` | One sentence: what they type and what they get back | Concrete, e.g. the actual sentence they'd describe; no result counts |
 | `{{use_case_subject}}` | The subject | Subject rules in `copy-rules.md` |
 
-Once filled in: add a rotated second hook line, add it to config (`product.use_cases`), and start using it in batches.
+Once filled in: add a second wording of the first line to rotate, add the use case to config (`product.use_cases`), and start splitting list-only batches about half and half.
 
 If a list-only row also doesn't fit the ICP well (score under 10, no buyer title), don't send. Mark it `Disqualified` with reason "low fit".
 
@@ -193,25 +236,33 @@ If a list-only row also doesn't fit the ICP well (score under 10, no buyer title
 
 ### Recruiter
 - **E2 (+3 business days, same thread, no new subject, a new reason):**
-  > {{first_name}}, one more reason it might be worth a look: filling roles faster without adding sourcer hours. {{proof_point}}.
+  > Hi {{first_name}},
+  >
+  > One more reason it might be worth a look: filling roles faster without adding sourcer hours. {{proof_point}}.
   >
   > Happy to show you how it works in 20 minutes: {{booking_link}}
 - **E3 breakup (+7 business days after E2, new thread):**
   > subject: last note
   >
-  > {{first_name}}, last note from me. Is this a no, a not-now, or should I talk to someone else about sourcing?
+  > Hi {{first_name}},
+  >
+  > Last note from me. Is this a no, a not-now, or should I talk to someone else about sourcing?
   >
   > If it's a yes after all: {{booking_link}}
 
 ### BD
 - **E2 (+3 business days, same thread, a new reason):**
-  > {{first_name}}, one more reason it might be worth a look: more first conversations each week from the same hours. {{proof_point}}.
+  > Hi {{first_name}},
+  >
+  > One more reason it might be worth a look: more first conversations each week from the same hours. {{proof_point}}.
   >
   > Happy to show you how it works in 20 minutes: {{booking_link}}
 - **E3 breakup (+7 business days after E2, new thread):**
   > subject: last note
   >
-  > {{first_name}}, last note from me. Is this a no, a not-now, or should I talk to someone else about prospect lists?
+  > Hi {{first_name}},
+  >
+  > Last note from me. Is this a no, a not-now, or should I talk to someone else about prospect lists?
   >
   > If it's a yes after all: {{booking_link}}
 
