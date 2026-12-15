@@ -73,7 +73,7 @@ Log each pause in the tracker's Runs tab with the date and reason.
 - **Two links in the body, both in E1's last paragraph:** the tracked free-to-try link (`?r=ID`) and the demo link (`?utm_content=ID`). E2 has none; E3 has the demo link once. The footer's unsubscribe link is the only other link; none in the signature.
 - **Open tracking on, through a custom tracking domain** (config `tracking`). The tool's shared tracking domain hurts deliverability. Opens are directional only (see section 9).
 - **No identical bodies:** formats rotate, wordings rotate, and every E1 has a personal first line. No single body text more than once a day.
-- **Subjects:** no "free", `$ % !`, numbers, first names, fake "re:". "Free to try" appears once in the body only.
+- **Subjects:** sentence case, clear about what the email is, never the same subject twice in a day, never a bare company name; no "free", `$ % !`, numbers, first names, fake "re:" (rules in `write-outreach/references/copy-rules.md`). "Free to try" appears once in the body only.
 - No unfilled merge fields: a row with a missing required variable is skipped.
 - **No em dashes.**
 

@@ -17,11 +17,12 @@
     {
       "id": 2,
       "prompt": "Draft the email for Dana Lee, Princeton '12, founder of a 9-person AI startup, who posted 3 days ago that they're hiring a founding ML engineer in NYC.",
-      "expected_output": "T1 (Princeton and posted a role): subject names Princeton and the role 'Hi Dana, fellow Princeton alum here.', Hiring template naming the role and city, one format, the tracked link and the demo link, no promised results, shown to the user for approval.",
+      "expected_output": "T1 (Princeton and posted a role): greeting 'Hi Dana, fellow Princeton alum here.', a clear sentence-case subject about the role (e.g. 'Hiring an ML engineer?'), an opener that names the role only, one format, the tracked link and the demo link, no promised results, shown to the user for approval.",
       "assertions": [
         "Marks the row T1 and shows the draft for the user's review instead of scheduling it",
-        "Uses 'Hi Dana, fellow Princeton alum here.' and a subject that says Princeton plainly with her role (never 'tiger')",
-        "Names the founding ML engineer role in NYC from the signal",
+        "Uses 'Hi Dana, fellow Princeton alum here.' (never 'tiger')",
+        "Subject is sentence case, says what the email is about at a glance, and is not a bare company name or fragment",
+        "Opening names the role only (no city, seniority detail or stack)",
         "Offers to run it live together but promises no result",
         "No em dashes; links only in paragraph 3 (tracked ?r=ID and demo link)"
       ],

@@ -15,6 +15,14 @@ Greeting on its own line (`Hi {{first_name}},`, or `Hi {{first_name}}, fellow Pr
 
 Then the signature (`Best,` / `Artur Filipowicz` / `Co-founder & CPO, Constants`) and the footer the sending tool adds (address · Unsubscribe). Formats F1 to F3 (`templates.md`) arrange these three paragraphs differently.
 
+## Names and capitalization
+- **Greeting:** `Hi {{first_name}},` with the first name as the person writes it on LinkedIn, capitalized normally (`Hi Patti,` not `Hi Patti Shumay, J.D.,` and not `Hi patti,`). No credentials, suffixes, emoji or pronouns from their headline. Never guess a nickname.
+- **Company names:** exactly as the company writes them (`Two Chairs`, `JetBridge`). Drop "LLC", "Inc." and similar.
+- **Roles in the body:** lowercase in a sentence (`Saw you're looking for an account executive.`). Name the role only: no seniority detail, stack, client type, city or "urgent".
+- **Acronyms keep their capitals** everywhere: SDR, BDR, COO, VP, RIA, CRM, AI, SAP, HR, PE, IB.
+- **Subjects are sentence case:** capital first letter, the rest lowercase except names and acronyms (`Hiring a Java developer?`, `Searching for a VP, Controller?`).
+- **Princeton:** always "Princeton", never "Tiger"; "fellow Princeton alum here" in the greeting.
+
 ## Length
 - **E1:** 60–100 words before the signature (3 short paragraphs).
 - **Follow-ups:** E2 is shorter than E1. The E3 breakup is 2–3 sentences.
@@ -41,12 +49,13 @@ Artur's voice (his account): "we're building Constants". **Live search yes, prom
 **Links:** two in the body, both in paragraph 3: the tracked free-to-try link (`?r=ID`) and the demo link (`?utm_content=ID`). The footer adds the unsubscribe link. No website link, no links in the signature, no attachments.
 
 ## Subject lines
-Researched December 2026. Mostly vendor data, so read it as direction:
-- **Short wins.** Gong (85M emails): under 4 words did best. Belkins (5.5M B2B cold emails): 2–4 words opened at 46% vs 34% for 10 words. Lavender: going from 2 to 4 words cut replies about 17.5%.
-- **Questions work.** In Belkins' data, question subjects matched personalized ones (about 46% opens).
-- **A specific pain beats a vague one.** "struggling with growth?" gets deleted; a pain the reader recognizes for their role gets opened.
-- **Curiosity alone backfires.** One summary of Gong's data: curiosity-bait subjects raised opens about 30% but cut replies about 12%. The subject has to be paid off by the first line.
-- **Salesy wording costs opens** (Gong: about 18% fewer). "Quick question" is disputed: Hunter found it below average on opens and replies.
+Researched December 2026. Mostly vendor data, so read it as direction, not law:
+- **Short wins, but clear beats short.** Reply.io (712K first emails): replies fall once a subject has 5+ words. Gong: 1–4 words open best. Belkins (5.5M B2B cold emails): 2–4 words opened at 46%.
+- **Say what the email is about.** Lavender: describe the topic; vague or salesy subjects lose. A recruiter should see "this is about finding candidates for my role faster" in one glance.
+- **Personalize on their situation, not their name.** Subjects that name their role or signal beat generic ones (Belkins: 46% vs 35% opens, replies 3% to 7%); a first name in the subject is banned here anyway.
+- **Don't sell, don't bait.** Gong: buzzwords and numbers cut opens (up to about 18%), and curiosity-bait raised opens but cut replies. The first line has to pay the subject off.
+- **Questions are mixed.** Some data favors them, Gong advises against relying on them. Mix questions and plain statements.
+- **Variety.** Many emails with the same subject and body look like a blast to filters (content fingerprinting); Google's bulk-sender rules ban deceptive subjects. Every subject in a day is different.
 - **Opens are a weak measure** (Apple Mail Privacy Protection inflates them), so subjects are judged by replies and demos, not opens.
 
 Our rules:
@@ -84,7 +93,7 @@ Our rules:
 ## Follow-ups (E2 and the E3 breakup)
 - Each one **stands alone** (a new reader should understand it) and adds something new: a different angle, a proof point, a resource or a question. Never repeat the E1 argument.
 - E2 goes in the same thread, 3 business days after E1, with no link (it's already in the thread). After a click with no signup, E2 offers a sample instead (`templates.md`).
-- E3 is the **breakup**: a new thread, subject `last note`, 7 business days after E2. It says plainly it's the last note, offers one-word replies (no / not now / someone else), and has the tracked link once for a late yes. No guilt, no fake deadline.
+- E3 is the **breakup**: a new thread, subject `Last note`, 7 business days after E2. It says plainly it's the last note, offers one-word replies (no / not now / someone else), and has the tracked link once for a late yes. No guilt, no fake deadline.
 - Any reply, decline, signup or booked demo stops the sequence. "Not now": ask when, set `Next send` to that date.
 
 ## Tests before anything ships
@@ -103,7 +112,7 @@ Our rules:
 | One clear ask (link and/or live run) | 15 |
 | Within the length limit; reads on a phone | 10 |
 | No banned words, no em dashes, only the two links in paragraph 3 | 10 |
-| Subject follows the rules and matches the body | 10 |
+| Subject: sentence case, clear at a glance, worth opening, passes the self-check, unique today, paid off by line 1 | 10 |
 | Passes the swap, deletion and claim tests | 10 |
 
 Finally, run it through the `humanize-writing` (or `humanizer`) skill and re-check the score. Humanizing must not add claims.

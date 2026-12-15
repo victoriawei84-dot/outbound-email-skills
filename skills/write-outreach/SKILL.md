@@ -33,13 +33,14 @@ Read first, every time:
 1. **Read the rows** with Status `Qualified`: Tier, Template, Format, Princeton, Signal, Persona, ID.
 2. **Build the two links:** the tracked link = `cta.landing_pages[Persona]` (or `cta.default_landing`) + `?r={ID}`, written to the row's `Tracked link`; the demo link = `demo.booking_link` + `?utm_content={ID}`.
 3. **Draft E1** from template × format, with the Princeton overlay if the row says Princeton. Fill every slot from the row; use the fallbacks; skip a row with a missing required slot.
-4. **Run the tests** in `copy-rules.md` (swap, phone, claim, banned words, no em dashes). Then a humanize pass (`humanize-writing` or `humanizer`) that adds nothing.
-5. **Check the day's set:** no two bodies identical; F1, F2 and F3 roughly a third each within every template.
-6. **Write to the tracker** (`tracker-sync`): Subject and Status `Draft ready`; the full draft in the row (or the batch's draft file the sending tool imports).
-7. **Hand off for approval:**
+4. **Write the subject** (`copy-rules.md`, Subject lines): sentence case; says what the email is about (their role, or finding candidates faster); passes the self-check (clear? want to open? human? no promise?); never a bare company name; unique across the day; Princeton in the subject for only about 1 in 10 alumni.
+5. **Run the tests** in `copy-rules.md` (swap, phone, claim, banned words, no em dashes). Then a humanize pass (`humanize-writing` or `humanizer`) that adds nothing.
+6. **Check the day's set:** no two bodies or subjects identical; F1, F2 and F3 roughly a third each within every template.
+7. **Write to the tracker** (`tracker-sync`): Subject and Status `Draft ready`; the full draft in the row (or the batch's draft file the sending tool imports).
+8. **Hand off for approval:**
    - **T1** (Princeton or posted a role): show each draft with its reason and the signal link. The user approves or edits each; Status `Approved`.
    - **T2:** one batch summary (count, audiences, templates × formats, 5 sample emails, the send dates the ramp allows). One approval covers the batch; then the sending tool sends automatically within the window. Status `Approved` for every row.
-8. **Follow-ups** are loaded with E1 as the sequence (E2b, E3). E2a (sample search after a click) is drafted only when the tracker shows a click and no signup, and only for T1, with the user's OK.
+9. **Follow-ups** are loaded with E1 as the sequence (E2b, E3). E2a (sample search after a click) is drafted only when the tracker shows a click and no signup, and only for T1, with the user's OK.
 
 Claude never sends anything without the user's approval for that specific batch or that T1 email.
 

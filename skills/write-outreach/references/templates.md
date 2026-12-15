@@ -37,7 +37,7 @@ The first three lines are the signature (plain text, no logo, no extra links; `s
 ## Princeton overlay
 Only when the profile's education says Princeton University.
 - Greeting: `Hi {{first_name}}, fellow Princeton alum here.` Always say "Princeton"; never "tiger" (too vague to a stranger).
-- Subject: no fixed Princeton subject. Write it like any other subject (their role, niche or company, or a benefit question). Only about 1 in 10 Princeton rows say "Princeton alum" in the subject (e.g. `Princeton alum building for recruiters`); the greeting already carries it. Never the same subject twice in a day (`copy-rules.md`).
+- Subject: no fixed Princeton subject. Write it like any other subject: their role, or a benefit like finding candidates faster (never a bare company name). Only about 1 in 10 Princeton rows say "Princeton alum" in the subject (e.g. `Princeton alum building for recruiters`); the greeting already carries it. Never the same subject twice in a day (`copy-rules.md`).
 - Nothing else changes: never invent a shared class, dorm, club or professor.
 
 ## Formats
@@ -209,7 +209,7 @@ E2b wording:
 - BD: "One more thought: it works best when your buyers post about the problem you solve. Is that true in your market?"
 
 E3:
-> subject: last note
+> Subject: Last note
 >
 > Hi {{first_name}},
 >
