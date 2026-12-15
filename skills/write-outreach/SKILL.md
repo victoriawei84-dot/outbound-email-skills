@@ -5,8 +5,10 @@ description: Write the cold emails for Constants mass email outbound. Builds eac
 
 # Write outreach
 
-Current first email: three short paragraphs. First personalize from the verified hiring post or alumni background. Second explain Constants with one plain-English example relevant to the role. E1 CTA test: assign a permanent arm before drafting. A uses zero links. Its third paragraph is “If this is something that interests you, respond to this email. I will be more than happy to arrange a demo call to show you the process.” B uses the tracked free trial and booking links. All two-link E1 examples apply to B only. Balance new assignments within audience and sender using shuffled pairs; preserve the assignment on retries.
+Current first email: three short paragraphs. First personalize from the verified hiring post or alumni background. Second explain Constants with one plain-English example relevant to the role. E1 CTA test: assign a permanent arm before drafting. A uses zero links. Its third paragraph is “If this is something that interests you, respond to this email. We will be more than happy to arrange a demo call to show you the process.” B uses the tracked free trial and booking links. All two-link E1 examples apply to B only. Balance new assignments within audience and sender using shuffled pairs; preserve the assignment on retries.
 
+
+Use first-person plural for the team (we, our, us), with Artur's individual signature. Follow the greeting with three short paragraphs: the recipient's sourcing situation, a plain-English example tailored to their search and what they get back, then the assigned CTA. Use clickable anchor text for B. Include the configured physical address below the signature. Use the alumni greeting only with verified education. Check the previous sending day's drafts and vary the opening, question and search example while preserving factual claims and the assigned CTA across days.
 
 ## Current direct Gmail workflow
 
