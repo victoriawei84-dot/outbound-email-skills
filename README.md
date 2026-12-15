@@ -1,7 +1,6 @@
 # Outbound-email-skills
 Claude Code skills for Constants' **mass cold email**: people who fit by background and title, most of whom haven't posted anything. We start with **Princeton alumni** (the sender, Artur, is one), then the rest of the ICP: recruiters first, then BD. Emails go out from Artur's account in the first person. The goal is positive replies, signups through a tracked free-to-try link, and live runs booked.
 
-LinkedIn outreach has its own repo: [outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills) (it still uses Notion). Email uses a Google Sheet tracker.
 
 ## How the skills fit together
 
