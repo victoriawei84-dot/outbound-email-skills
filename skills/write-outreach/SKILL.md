@@ -5,6 +5,9 @@ description: Write the cold emails for Constants mass email outbound. Builds eac
 
 # Write outreach
 
+Use dedicated Contacts columns Planned E1 CTA and Sent E1 CTA. Assign A (reply only), B (trial + demo), or C (demo only) before drafting. Use Unassigned until a decision is made. Populate only links actually planned: A neither, B both, C demo only. When a draft changes, update its plan and remove unused draft links. On confirmed send, record the actual variant from the sent message and preserve it. Leave inapplicable visit metrics blank; report N/A rather than zero. Track confirmed signups and bookings for all variants, including bookings arranged by reply.
+
+
 Current first email: three short paragraphs. First personalize from the verified hiring post or alumni background. Second explain Constants with one plain-English example relevant to the role. E1 has three CTA variants. A (Gary) has no links: “If this is something that interests you, respond to this email. We will be more than happy to run a live search to show you the process.” B (Erin) has two links: “Interested? It’s [free to try]. We’re also happy to run a live demo. [Book a time here].” C (Jon) has one booking link: “Interested? [Grab a time here] and we can run a live demo using your search.” Hyperlink the bracketed phrases using that contact’s tracked URLs. Keep Artur’s signature as the last line of the draft; omit the address and its placeholder. Record the variant and keep it stable across retries. Balance new assignments in shuffled groups of three within audience and sender.
 
 

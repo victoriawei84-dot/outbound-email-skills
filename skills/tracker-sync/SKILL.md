@@ -5,6 +5,9 @@ description: Read and write the Constants Email Tracker (a Google Sheet with Con
 
 # Tracker sync
 
+Use dedicated Contacts columns Planned E1 CTA and Sent E1 CTA. Assign A (reply only), B (trial + demo), or C (demo only) before drafting. Use Unassigned until a decision is made. Populate only links actually planned: A neither, B both, C demo only. When a draft changes, update its plan and remove unused draft links. On confirmed send, record the actual variant from the sent message and preserve it. Leave inapplicable visit metrics blank; report N/A rather than zero. Track confirmed signups and bookings for all variants, including bookings arranged by reply.
+
+
 Use the single permanent email tracker in Victoria’s Drive at config tracker.url for every outbound email run. Keep the initial 56 contacts and append new unique prospects to Contacts. Before enrichment or adding a new prospect, compare against Contacts, Unsubscribe, and the separate LinkedIn/X Contacts history. Exclude anyone previously contacted on LinkedIn at any date. Match normalized profile URL or work email, then full name plus company; hold ambiguous identities. Keep historical records in their source tracker. Recheck exclusions before sending.
 
 
