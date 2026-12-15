@@ -1,6 +1,5 @@
 # Outbound-email-skills
 
-Skills for mass cold email to recruiters and business development teams. Start with US independent recruiters, headhunters and agency recruiters who personally posted a hiring opportunity in the past 30 days. Smaller agencies come first, mid-size agencies are fine, and recruiters inside large corporations are out. Record each post's link and date and the evidence of agency size. Then add verified Princeton alumni, undergrad or grad, with or without a recent post: either one qualifies, and nobody needs both. After that, the rest of the recruiter and BD audience. Deduplicate before looking up emails. Every email goes out from the sender's own inbox in the first person, and the goal is positive replies, free-trial signups through a tracked link, and booked demos.
 
 
 ## How the skills fit together
