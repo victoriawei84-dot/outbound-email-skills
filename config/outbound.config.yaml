@@ -105,10 +105,14 @@ tracking:
   low_open_alert_pct: 20       # under this after 50 sends: probably spam, pause and check placement
 
 unsubscribe:
-  footer_link: false
-  one_click_header: false
+  footer_link: true            # a link they click to unsubscribe themselves; no reply needed
+  link: TODO                   # the unsubscribe page, e.g. https://www.constants.io/unsubscribe (does not exist yet: 404 on 2026-12-15)
+  per_person: '{link}?r={{id}}'  # same r= code as the tracked link, so we know who left
+  page_must: "record r on page load (PostHog event 'unsubscribe' with r), say 'You're unsubscribed', no login, no extra click"
+  one_click_header: false      # plain Gmail can't set List-Unsubscribe; Gmail and Yahoo require it only above 5,000 a day
+  also_honor_replies: true     # someone who replies "unsubscribe" or "remove me" is still stopped the same day
   honor_within: same day       # law allows 10 business days (CAN-SPAM), Gmail/Yahoo 2 days; we do it the same day
-  footer: '{physical_address} · To opt out, reply "unsubscribe".'
+  footer: '{physical_address} · [Unsubscribe]({{unsubscribe_link}})'
 
 formats: [F1 Pain, F2 Question, F3 Example]   # rotated so no two emails in a day are the same; reply rate read per format (templates.md)
 

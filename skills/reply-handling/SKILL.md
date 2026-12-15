@@ -7,7 +7,7 @@ description: Classify every reply to Constants cold email, stop the sequence the
 
 ## Current direct Gmail workflow
 
-Apply the direct Gmail pre-send check and tracking rules in sending-guardrails. Use the configured physical-address and reply-to-opt-out footer on every email. Record opens as unknown. Keep trial visits, demo-link visits and confirmed bookings separate; missing telemetry stays unknown. Report unique booked demos per 100 sent and show the underlying counts. Apply these rules whenever legacy examples assume an add-on.
+Apply the direct Gmail pre-send check and tracking rules in sending-guardrails. Use the configured physical-address and unsubscribe-link footer on every email. Record opens as unknown. Keep trial visits, demo-link visits and confirmed bookings separate; missing telemetry stays unknown. Report unique booked demos per 100 sent and show the underlying counts. Apply these rules whenever legacy examples assume an add-on.
 
 ## Constants workspace
 

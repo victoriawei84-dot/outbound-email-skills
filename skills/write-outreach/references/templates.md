@@ -15,6 +15,7 @@ Every claim comes from `config/outbound.config.yaml`. Every email passes `copy-r
 - **Artur's voice.** He sends from his own account: "we're building Constants", "happy to run it with you". Never Artur in the third person.
 - **Say plainly it's a tool they run themselves.** They still do the outreach. Several early declines read our notes as a service that supplies people.
 - **Two links, both in paragraph 3:** the tracked free-to-try link (`{{tracked_link}}` = landing page + `?r={{id}}`) and the demo link (`{{booking_link}}`, tagged `?utm_content={{id}}`). The footer's unsubscribe link is the only other link. No website link.
+- **Name the role, nothing more.** The opening says only the role title, lowercase: "Saw you're looking for an account executive." No seniority details, stack, client type, city, "urgent" or what the post said about it.
 - **Live search yes, promised results no.** "We can run it live together and find some hidden gems" is fine. "I'll find your next {{open_role}}", "I'll build your list" and result counts are not.
 - **No em dashes.** Plain text.
 
@@ -90,7 +91,7 @@ Subject: recruiter `hiring a {{open_role}}?` (backup `{{open_role}} search?`); B
 
 | Slot | Recruiter | BD (hiring SDRs) |
 |---|---|---|
-| opening | Saw you're hiring a {{open_role}}{{ in city}}. | Saw {{company_name}} is hiring SDRs. |
+| opening | Saw you're hiring a {{open_role}}. | Saw {{company_name}} is hiring SDRs. |
 | pain | Roles like that usually mean hours of searching before the first good conversation. | New reps usually spend their first weeks building lists instead of selling. |
 | question | How are you finding people for it, mostly LinkedIn search? | Who builds their lists, the reps or you? |
 | example_query | {{open_role}}s in {{city}} who've {{what_they_build}} | heads of ops at 20 to 200 person {{their_market}} companies posting about {{problem_they_solve}} |
@@ -176,7 +177,7 @@ Subject: `{{use_case_subject}}` (2 to 5 words, lowercase, names the outcome)
 >
 > Hi Dana, fellow Tiger here.
 >
-> Saw you're hiring a founding ML engineer in NYC. How are you finding people for it, mostly LinkedIn search?
+> Saw you're hiring an ML engineer. How are you finding people for it, mostly LinkedIn search?
 >
 > Asking because we're building Constants. You describe who you need in plain English, for example "ML engineers in NYC who've shipped an LLM product", and it finds the people by what they post and build, with contact info. It's a tool you run yourself, so you still do the outreach.
 >
@@ -227,14 +228,14 @@ Never "just bumping this". Don't repeat the credits or the link inside a thread 
 - **New format:** replace the worst format only after each has 100+ sends (`results.md`); keep at most 3 running.
 - **Changing one:** edit it here and note the date under its heading, so `weekly-review` compares before and after.
 
-Variables: `{{first_name}}`, `{{company_name}}`, `{{open_role}}`, `{{city}}`, `{{role_title}}`, `{{round}}`, `{{post_topic}}`, `{{their_niche}}`, `{{competitor}}`, `{{pain_paraphrase}}`, `{{example_query}}`, `{{tracked_link}}`, `{{booking_link}}`, `Filipowicz`, `{{id}}`. Every one needs a fallback that still reads naturally (`{{ in city}}` disappears when blank); a row missing a required one with no fallback is skipped, never sent with a blank.
+Variables: `{{first_name}}`, `{{company_name}}`, `{{open_role}}`, `{{city}}`, `{{role_title}}`, `{{round}}`, `{{post_topic}}`, `{{their_niche}}`, `{{competitor}}`, `{{pain_paraphrase}}`, `{{example_query}}`, `{{tracked_link}}`, `{{booking_link}}`, `{{unsubscribe_link}}`, `Filipowicz`, `{{id}}`. Every one needs a fallback that still reads naturally (`{{ in city}}` disappears when blank); a row missing a required one with no fallback is skipped, never sent with a blank.
 
 ---
 
 ## Technical: footer, tracking and unsubscribe
 We send from Gmail (arturf@tryconstants.io) through a mail-merge add-on run from the Google Sheet; full setup in `sending-guardrails` sections 9 and 10.
 
-- **Footer** on every email (E1, E2, E3, welcome), added by the add-on under the signature: `{physical address} · Unsubscribe` (with plain Gmail and no add-on: `{physical address} · Reply "unsubscribe" to opt out`). Anyone who unsubscribes is stopped and put on do-not-contact the same day.
+- **Footer** on every email (E1, E2, E3, welcome), under the signature: `{physical address} · Unsubscribe`, where "Unsubscribe" is a link they click themselves (`{{unsubscribe_link}}` = config `unsubscribe.link` + `?r={{id}}`). Never ask them to reply to opt out. Anyone who unsubscribes (link, or a reply asking to stop) is stopped and put on do-not-contact the same day.
 - **Open rate** = opened / sent (the add-on's pixel; plain Gmail has no open tracking). A deliverability check only; Apple Mail inflates it.
 - **Reply rate** = human replies / sent. With positive replies, signups and demos, it decides which format and template win.
 - **Clicks** = people who opened the tracked link (`?r=ID`) or the demo link.

@@ -24,7 +24,7 @@ No email goes out with only merge tags.
 ## Signal → line patterns (Constants)
 | Signal | Pattern | Example |
 |---|---|---|
-| Open role (recruiter) | role + where + implied difficulty | "saw {{company_name}} is hiring a {{open_role}} in {{city}}" |
+| Open role (recruiter) | the role title only, no details | "saw you're hiring a {{open_role}}" |
 | Role open 60+ days or reposted | the hard-to-fill observation, hedged | "guessing the {{open_role}} req has been a tough one" |
 | Posted about sourcing or list pain | their words, one detail | "your post about {{post_topic}}, especially {{post_detail}}" |
 | Engaged with a competitor post | the topic, never the fact of the engagement | "a lot of {{persona}}s are comparing {{category}} tools right now" |

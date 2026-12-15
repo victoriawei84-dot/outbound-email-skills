@@ -14,9 +14,9 @@ These rules aren't optional, and no outreach goal overrides them. A burned domai
 
 ## Direct Gmail pre-send check
 
-Before each first email or follow-up, review new replies in both sender inboxes. If either inbox cannot be checked, hold the send. Record opt-outs from either inbox in the shared local `data/do_not_contact.csv` (columns `email,domain`). Enter the address for a personal opt-out. Enter a domain-only row for an explicit company-wide request. Reconcile existing tracker opt-outs before first use. If replies or the tracker have not been reconciled, hold the send.
+Before each first email or follow-up, review new replies in both sender inboxes. If either inbox cannot be checked, hold the send. Also check the unsubscribe page's events since the last check (PostHog `unsubscribe` events, by `r`). Record unsubscribes from the page, and opt-out replies from either inbox, in the shared local `data/do_not_contact.csv` (columns `email,domain`). Enter the address for a personal opt-out. Enter a domain-only row for an explicit company-wide request. Reconcile existing tracker opt-outs before first use. If replies, unsubscribe events or the tracker have not been reconciled, hold the send. If `unsubscribe.link` is TODO or the page does not load, hold the send.
 
-Run `python3 scripts/dedupe.py eligible.csv queued.csv` from the repository with the current recipients, including previously drafted follow-ups. Only send recipients from the freshly generated eligible file, with the reply-to-opt-out footer in config. Do not schedule unattended sends through this manual process.
+Run `python3 scripts/dedupe.py eligible.csv queued.csv` from the repository with the current recipients, including previously drafted follow-ups. Only send recipients from the freshly generated eligible file, with the unsubscribe-link footer in config. Do not schedule unattended sends through this manual process.
 
 ## 1. Infrastructure (once, then weekly)
 - **Never send cold email from `constants.io`.** Use lookalike domains whose root redirects to constants.io. Inbox 1 is `arturf@tryconstants.io` (Google Workspace).
@@ -89,7 +89,7 @@ Log each pause in the tracker's Runs tab with the date and reason.
 - [ ] Deduped against the email tracker, Artur's tracker, the CRM sheet, users and do-not-contact
 - [ ] Formats rotated; no identical bodies; tracked link and demo link with the right ID on every row; signature has Artur's full name and title
 - [ ] Stop on reply on; demo-booked and signup stops wired (or the daily check scheduled)
-- [ ] Verify the reply-to-opt-out footer, physical address and shared suppression check.
+- [ ] Verify the unsubscribe-link footer (each email's link carries its own `?r=ID` and the page loads), physical address and shared suppression check.
 - [ ] Open tracking on through the custom tracking domain
 - [ ] The user approved this batch (T2) or each email (T1) in chat
 
