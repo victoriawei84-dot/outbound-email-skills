@@ -37,7 +37,7 @@ The first three lines are the signature (plain text, no logo, no extra links; `s
 ## Princeton overlay
 Only when the profile's education says Princeton University.
 - Greeting: `Hi {{first_name}}, fellow Princeton alum here.` Always say "Princeton"; never "tiger" (too vague to a stranger).
-- Subject: no fixed Princeton subject. Write it like any other subject (their role, their niche, their company), and in about half of Princeton rows say "Princeton alum" in it, e.g. `Princeton alum, psychiatry search`, `fellow Princeton alum at {{company_name}}`, `Princeton alum in executive search`. The other half use the template subject. Never the same subject twice in a day (`copy-rules.md`).
+- Subject: no fixed Princeton subject. Write it like any other subject (their role, niche or company, or a benefit question). Only about 1 in 10 Princeton rows say "Princeton alum" in the subject (e.g. `Princeton alum, psychiatry search`); the greeting already carries it. Never the same subject twice in a day (`copy-rules.md`).
 - Nothing else changes: never invent a shared class, dorm, club or professor.
 
 ## Formats

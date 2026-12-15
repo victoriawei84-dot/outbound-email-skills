@@ -56,14 +56,14 @@ Our rules:
 3. **The first line pays it off.** If the subject asks "less time sourcing?", the first line is about sourcing time.
 4. **Never a vague or bait subject:** no "your hardest role", "a thought", "idea for you", "this caught my eye".
 5. **Banned:** "quick question", "checking in", "following up", "touching base", a fake "re:" or "fwd:", the recipient's first name, numbers, `$ % !`, and spam-tier words such as "free", "guarantee" or "offer".
-6. **Princeton alumni:** say "Princeton" plainly, never "tiger". About half the Princeton rows put "Princeton alum" in the subject next to their thing (`Princeton alum, psychiatry search`); the rest use the template subject. The greeting always says it: `Hi {{first_name}}, fellow Princeton alum here.`
+6. **Princeton alumni:** say "Princeton" plainly, never "tiger". Only about 1 in 10 Princeton rows put "Princeton alum" in the subject (`Princeton alum, psychiatry search`); the rest use a their-thing or benefit subject. The greeting carries Princeton. The greeting always says it: `Hi {{first_name}}, fellow Princeton alum here.`
 7. **Each template has its subject** (`templates.md`). Congratulations are fine as a statement (`congrats on the raise`); the rest are usually a short question.
 8. **No two subjects alike in a day.** Gmail filters notice many emails with one subject. Rotate the subject patterns in each template, and put something specific to the person in it (their role, niche or company) whenever we know it. No subject text more than once a day.
 9. **Mix three kinds of subject** across a day, so the inbox never sees a pattern:
    - **Their thing:** role, niche or company (`hiring a data engineer?`, `controls engineer search?`, `sourcing at {{company_name}}?`).
    - **The benefit, as a question:** `improving search efficiency?`, `cutting sourcing time?`, `faster candidate searches?`, `finding passive candidates?`, `better candidate lists?`, `searching beyond job titles?`, `fewer hours on LinkedIn?`, `sharper shortlists?`, `less time on boolean strings?`. Write new ones in the same spirit; each one is used once a day at most.
-   - **Princeton** (alumni only): `Princeton alum, {{their thing}}`.
-   Roughly half their thing, a third benefit, the rest Princeton where it applies. The first line still pays the subject off: a benefit subject opens on that benefit.
+   - **Princeton** (alumni only, rare: about 1 in 10 alumni): `Princeton alum, {{their thing}}`.
+   Roughly 60% their thing and 40% benefit; Princeton subjects are rare (about 1 in 10 alumni). The first line still pays the subject off: a benefit subject opens on that benefit.
 
 ## Banned words and phrases (auto-reject)
 - **Openers:** "I hope this finds you well", "I came across your profile", "I wanted to reach out", "My name is…", "I know you're busy", "Quick question".
