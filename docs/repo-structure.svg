@@ -3,7 +3,7 @@
   <rect width="1100" height="660" fill="#ffffff"/>
   <text class="f" x="40" y="40">outbound-email-skills/</text>
   <text class="f" x="68" y="70">├─ config/outbound.config.yaml</text>
-  <text class="d" x="560" y="70">Sender, CTA, audiences, ramp, tracking, unsubscribe</text>
+  <text class="d" x="560" y="70">Sender, CTA, audiences, ramp, tracking, opt-outs</text>
   <text class="f" x="68" y="100">├─ skills/</text>
   <text class="f" x="96" y="130">├─ outbound-run/</text>
   <text class="d" x="560" y="130">Start here: runs the steps, stops at your approvals</text>
@@ -26,7 +26,7 @@
   <text class="f" x="124" y="400">├─ references/results.md</text>
   <text class="d" x="560" y="400">Open rate, reply rate, winners</text>
   <text class="f" x="96" y="430">├─ sending-guardrails/</text>
-  <text class="d" x="560" y="430">Ramp, 9–2 window, stops, unsubscribe</text>
+  <text class="d" x="560" y="430">Ramp, 9–2 window, stops, opt-outs</text>
   <text class="f" x="96" y="460">├─ reply-handling/</text>
   <text class="d" x="560" y="460">Replies → live runs; do not contact</text>
   <text class="f" x="96" y="490">├─ tracker-sync/</text>

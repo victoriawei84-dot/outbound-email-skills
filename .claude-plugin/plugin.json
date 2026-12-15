@@ -1,7 +1,7 @@
 {
   "name": "constants-outbound",
-  "version": "0.21.0",
-  "description": "Mass cold email for Constants people search: recruiters who posted a hiring post in the last 30 days first, then Princeton alumni (either one qualifies), dedupe against every tracker, T1 review and T2 batch approval, 3-paragraph emails from template x rotated format with clear sentence-case subjects, the tracked free-to-try link and a demo link, a clickable unsubscribe link, a 10-a-day ramp, auto-stop on reply, signup or booked demo, and a Google Sheet tracker.",
+  "version": "0.22.0",
+  "description": "Mass cold email for Constants people search: recruiters who posted a hiring post in the last 30 days first, then Princeton alumni (either one qualifies), dedupe against every tracker, T1 review and T2 batch approval, 3-paragraph emails from template x rotated format with clear sentence-case subjects, the tracked free-to-try link and a demo link, a 10-a-day ramp, auto-stop on reply, signup or booked demo, and a Google Sheet tracker.",
   "author": {
     "name": "Constants.io growth"
   },

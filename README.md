@@ -46,7 +46,7 @@ source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach
 Create a Google Sheet "Constants Email Tracker" with four tabs, importing the CSVs in `examples/tracker/` (Contacts, Runs, Search quality, Learnings), and paste its link into `config tracker.url`. Until a Google Sheets connector is connected, Claude keeps the tabs as CSVs in `data/email-tracker/` (not committed) for you to import.
 
 ## Tech stack and where to see the numbers
-Use direct Gmail for both sender inboxes. Track replies by thread, trial visits in PostHog and confirmed demos from booking records. Email opens and uninstrumented demo visits remain unknown. Use the unsubscribe-link footer and reconcile both inboxes before sending. See the [sending workflow](skills/sending-guardrails/SKILL.md). On a new checkout initialize the private suppression file with `mkdir -p data && cp -n examples/do_not_contact.csv data/do_not_contact.csv`, then reconcile historical opt-outs before sending.
+Use direct Gmail for both sender inboxes. Track replies by thread, trial visits in PostHog and confirmed demos from booking records. Email opens and uninstrumented demo visits remain unknown. Use the physical-address footer and reconcile both inboxes before sending. See the [sending workflow](skills/sending-guardrails/SKILL.md). On a new checkout initialize the private suppression file with `mkdir -p data && cp -n examples/do_not_contact.csv data/do_not_contact.csv`, then reconcile historical opt-outs before sending.
 
 ## Install
 

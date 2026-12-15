@@ -9,7 +9,7 @@
         "Uses List only: Sourcing for every row and states no fact about the person or company",
         "Rotates F1, F2, F3 and the opening lines so no two emails are identical",
         "Greeting on its own line, then 3 paragraphs (personal; what Constants is and why it's better with an example sentence; free to try + demo link), then the signature",
-        "Paragraph 3 has the tracked link with ?r=<ID> and the demo link; no other links except the footer's unsubscribe",
+        "Paragraph 3 has the tracked link with ?r=<ID> and the demo link; no other links",
         "Asks for one batch approval and sends nothing before it"
       ],
       "files": []

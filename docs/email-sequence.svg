@@ -42,7 +42,7 @@
   <text class="c" x="920" y="236">Artur Filipowicz</text>
   <text class="s" x="920" y="256">Co-founder &amp; CPO, Constants</text>
   <line x1="920" y1="270" x2="1160" y2="270" stroke="#d0d7de"/>
-  <text class="s" x="920" y="292">Footer: address · Unsubscribe</text>
+  <text class="s" x="920" y="292">Footer: address</text>
 
   <!-- 2 · sequence -->
   <line class="ln" x1="160" y1="170" x2="160" y2="216" marker-end="url(#a)"/>

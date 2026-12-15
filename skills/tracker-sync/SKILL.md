@@ -7,7 +7,7 @@ description: Read and write the Constants Email Tracker (a Google Sheet with Con
 
 ## Current direct Gmail workflow
 
-Apply the direct Gmail pre-send check and tracking rules in sending-guardrails. Use the configured physical-address and unsubscribe-link footer on every email. Record opens as unknown. Keep trial visits, demo-link visits and confirmed bookings separate; missing telemetry stays unknown. Report unique booked demos per 100 sent and show the underlying counts. Apply these rules whenever legacy examples assume an add-on.
+Apply the direct Gmail pre-send check and tracking rules in sending-guardrails. Use the configured physical-address footer on every email. Record opens as unknown. Keep trial visits, demo-link visits and confirmed bookings separate; missing telemetry stays unknown. Report unique booked demos per 100 sent and show the underlying counts. Apply these rules whenever legacy examples assume an add-on.
 
 ## Constants workspace
 
@@ -41,7 +41,7 @@ Any → Declined | Not now | Bounced | Unsubscribed | Do not contact | Disqualif
 - Never delete rows. Use a status with a reason in Notes.
 
 ## Daily sync (end of every sending day)
-1. **From the sending tool:** sends (E1/E2/E3 dates, inbox), opens, replies, bounces, unsubscribes (link, header or reply: Status `Unsubscribed` + do-not-contact the same day), OOO.
+1. **From the sending tool:** sends (E1/E2/E3 dates, inbox), opens, replies, bounces, opt-out replies (Status `Unsubscribed` + do-not-contact the same day), OOO.
 2. **Clicks and signups:** clicks on the tracked link; signups matched by `r=` code (from the team's PostHog matching in Artur's tracker) or by name/email. Set `Clicked link`, `Signed up`, `Active`, `Paid`.
 3. **Demos:** read the calendar (config `demo.calendar_tool`) for bookings by these people; set `Demo booked` and Demo date.
 4. **Stop what must stop:** anyone replied, declined, booked or signed up and still active in the sending tool → stop them there, and say so.

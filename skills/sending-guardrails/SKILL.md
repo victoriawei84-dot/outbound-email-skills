@@ -14,9 +14,9 @@ These rules aren't optional, and no outreach goal overrides them. A burned domai
 
 ## Direct Gmail pre-send check
 
-Before each first email or follow-up, review new replies in both sender inboxes. If either inbox cannot be checked, hold the send. Also check the unsubscribe page's events since the last check (PostHog `unsubscribe` events, by `r`). Record unsubscribes from the page, and opt-out replies from either inbox, in the shared local `data/do_not_contact.csv` (columns `email,domain`). Enter the address for a personal opt-out. Enter a domain-only row for an explicit company-wide request. Reconcile existing tracker opt-outs before first use. If replies, unsubscribe events or the tracker have not been reconciled, hold the send. If `unsubscribe.link` is TODO or the page does not load, hold the send.
+Before each first email or follow-up, review new replies in both sender inboxes. If either inbox cannot be checked, hold the send. Record opt-out replies from either inbox in the shared local `data/do_not_contact.csv` (columns `email,domain`). Enter the address for a personal opt-out. Enter a domain-only row for an explicit company-wide request. Reconcile existing tracker opt-outs before first use. If replies or the tracker have not been reconciled, hold the send.
 
-Run `python3 scripts/dedupe.py eligible.csv queued.csv` from the repository with the current recipients, including previously drafted follow-ups. Only send recipients from the freshly generated eligible file, with the unsubscribe-link footer in config. Do not schedule unattended sends through this manual process.
+Run `python3 scripts/dedupe.py eligible.csv queued.csv` from the repository with the current recipients, including previously drafted follow-ups. Only send recipients from the freshly generated eligible file, with the footer in config. Do not schedule unattended sends through this manual process.
 
 ## 1. Infrastructure (once, then weekly)
 - **Never send cold email from `constants.io`.** Use lookalike domains whose root redirects to constants.io. Inbox 1 is `arturf@tryconstants.io` (Google Workspace).
@@ -70,7 +70,7 @@ Log each pause in the tracker's Runs tab with the date and reason.
 
 ## 6. Content rules
 - Plain text. No images, attachments or HTML templates.
-- **Two links in the body, both in E1's last paragraph:** the tracked free-to-try link (`?r=ID`) and the demo link (`?utm_content=ID`). E2 has none; E3 has the demo link once. The footer's unsubscribe link is the only other link; none in the signature.
+- **Two links in the body, both in E1's last paragraph:** the tracked free-to-try link (`?r=ID`) and the demo link (`?utm_content=ID`). E2 has none; E3 has the demo link once. No other links; none in the signature or footer.
 - **Open tracking on, through a custom tracking domain** (config `tracking`). The tool's shared tracking domain hurts deliverability. Opens are directional only (see section 9).
 - **No identical bodies:** formats rotate, wordings rotate, and every E1 has a personal first line. No single body text more than once a day.
 - **Subjects:** sentence case, clear about what the email is, never the same subject twice in a day, never a bare company name; no "free", `$ % !`, numbers, first names, fake "re:" (rules in `write-outreach/references/copy-rules.md`). "Free to try" appears once in the body only.
@@ -78,7 +78,7 @@ Log each pause in the tracker's Runs tab with the date and reason.
 - **No em dashes.**
 
 ## 7. Legal (not legal advice)
-- **CAN-SPAM (US):** truthful From name (Artur), a non-deceptive subject, the **physical address** in the footer (`sender.physical_address`; a PO box or virtual mailbox works), and a **working unsubscribe** honored the same day (the law allows 10 business days).
+- **CAN-SPAM (US):** truthful From name (Artur), a non-deceptive subject, the **physical address** in the footer (`sender.physical_address`; a PO box or virtual mailbox works), and opt-out requests honored the same day (the law allows 10 business days).
 - **Canada (CASL):** skip until reviewed. **EU/UK:** held.
 - Every email ends with the sender's name, company, address and `sender.opt_out_line` (the sending tool adds the footer).
 
@@ -89,7 +89,7 @@ Log each pause in the tracker's Runs tab with the date and reason.
 - [ ] Deduped against the email tracker, Artur's tracker, the CRM sheet, users and do-not-contact
 - [ ] Formats rotated; no identical bodies; tracked link and demo link with the right ID on every row; signature has Artur's full name and title
 - [ ] Stop on reply on; demo-booked and signup stops wired (or the daily check scheduled)
-- [ ] Verify the unsubscribe-link footer (each email's link carries its own `?r=ID` and the page loads), physical address and shared suppression check.
+- [ ] Verify the footer (physical address) and shared suppression check.
 - [ ] Open tracking on through the custom tracking domain
 - [ ] The user approved this batch (T2) or each email (T1) in chat
 

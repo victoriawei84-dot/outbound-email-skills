@@ -14,7 +14,7 @@ Every claim comes from `config/outbound.config.yaml`. Every email passes `copy-r
 - **Greeting on its own line**, then **3 short paragraphs**, then the signature. 60–100 words before the signature.
 - **Artur's voice.** He sends from his own account: "we're building Constants", "happy to run it with you". Never Artur in the third person.
 - **Say plainly it's a tool they run themselves.** They still do the outreach. Several early declines read our notes as a service that supplies people.
-- **Two links, both in paragraph 3:** the tracked free-to-try link (`{{tracked_link}}` = landing page + `?r={{id}}`) and the demo link (`{{booking_link}}`, tagged `?utm_content={{id}}`). The footer's unsubscribe link is the only other link. No website link.
+- **Two links, both in paragraph 3:** the tracked free-to-try link (`{{tracked_link}}` = landing page + `?r={{id}}`) and the demo link (`{{booking_link}}`, tagged `?utm_content={{id}}`). No other links: no website link, nothing in the footer.
 - **Name the role, nothing more.** The opening says only the role title, lowercase: "Saw you're looking for an account executive." No seniority details, stack, client type, city, "urgent" or what the post said about it.
 - **Live search yes, promised results no.** "We can run it live together and find some hidden gems" is fine. "I'll find your next {{open_role}}", "I'll build your list" and result counts are not.
 - **No em dashes.** Plain text.
@@ -30,9 +30,9 @@ Best,
 Artur Filipowicz
 Co-founder & CPO, Constants
 
-{physical address} · Unsubscribe
+{physical address}
 ```
-The first three lines are the signature (plain text, no logo, no extra links; `sender.signature` in config). The last line is the footer the sending tool adds to every email, with its one-click unsubscribe link.
+The first three lines are the signature (plain text, no logo, no extra links; `sender.signature` in config). The last line is the footer: the physical address, on every email.
 
 ## Princeton overlay
 Only when the profile's education says Princeton University.
@@ -187,7 +187,7 @@ Subject: `{{use_case_subject}}` (3 to 5 words, sentence case, names the outcome)
 > Artur Filipowicz
 > Co-founder & CPO, Constants
 >
-> {physical address} · Unsubscribe
+> {physical address}
 
 ---
 
@@ -228,14 +228,14 @@ Never "just bumping this". Don't repeat the credits or the link inside a thread 
 - **New format:** replace the worst format only after each has 100+ sends (`results.md`); keep at most 3 running.
 - **Changing one:** edit it here and note the date under its heading, so `weekly-review` compares before and after.
 
-Variables: `{{first_name}}`, `{{company_name}}`, `{{open_role}}`, `{{city}}`, `{{role_title}}`, `{{round}}`, `{{post_topic}}`, `{{their_niche}}`, `{{competitor}}`, `{{pain_paraphrase}}`, `{{example_query}}`, `{{tracked_link}}`, `{{booking_link}}`, `{{unsubscribe_link}}`, `Filipowicz`, `{{id}}`. Every one needs a fallback that still reads naturally (`{{ in city}}` disappears when blank); a row missing a required one with no fallback is skipped, never sent with a blank.
+Variables: `{{first_name}}`, `{{company_name}}`, `{{open_role}}`, `{{city}}`, `{{role_title}}`, `{{round}}`, `{{post_topic}}`, `{{their_niche}}`, `{{competitor}}`, `{{pain_paraphrase}}`, `{{example_query}}`, `{{tracked_link}}`, `{{booking_link}}`, `Filipowicz`, `{{id}}`. Every one needs a fallback that still reads naturally (`{{ in city}}` disappears when blank); a row missing a required one with no fallback is skipped, never sent with a blank.
 
 ---
 
-## Technical: footer, tracking and unsubscribe
+## Technical: footer and tracking
 We send from Gmail (arturf@tryconstants.io) through a mail-merge add-on run from the Google Sheet; full setup in `sending-guardrails` sections 9 and 10.
 
-- **Footer** on every email (E1, E2, E3, welcome), under the signature: `{physical address} · Unsubscribe`, where "Unsubscribe" is a link they click themselves (`{{unsubscribe_link}}` = config `unsubscribe.link` + `?r={{id}}`). Never ask them to reply to opt out. Anyone who unsubscribes (link, or a reply asking to stop) is stopped and put on do-not-contact the same day.
+- **Footer** on every email (E1, E2, E3, welcome), under the signature: `{physical address}`. Anyone who replies asking to stop is stopped and put on do-not-contact the same day.
 - **Open rate** = opened / sent (the add-on's pixel; plain Gmail has no open tracking). A deliverability check only; Apple Mail inflates it.
 - **Reply rate** = human replies / sent. With positive replies, signups and demos, it decides which format and template win.
 - **Clicks** = people who opened the tracked link (`?r=ID`) or the demo link.

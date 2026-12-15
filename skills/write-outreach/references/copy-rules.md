@@ -13,7 +13,7 @@ Greeting on its own line (`Hi {{first_name}},`, or `Hi {{first_name}}, fellow Pr
 2. **What Constants is and why it's better:** we're building Constants; you describe who you need in one sentence of plain English (with an example) and get the people with contact info, found by what they post and build. A tool they run themselves.
 3. **Free to try + a demo:** the tracked free-to-try link and the demo link.
 
-Then the signature (`Best,` / `Artur Filipowicz` / `Co-founder & CPO, Constants`) and the footer the sending tool adds (address · Unsubscribe). Formats F1 to F3 (`templates.md`) arrange these three paragraphs differently.
+Then the signature (`Best,` / `Artur Filipowicz` / `Co-founder & CPO, Constants`) and the footer (the physical address). Formats F1 to F3 (`templates.md`) arrange these three paragraphs differently.
 
 ## Names and capitalization
 - **Greeting:** `Hi {{first_name}},` with the first name as the person writes it on LinkedIn, capitalized normally (`Hi Patti,` not `Hi Patti Shumay, J.D.,` and not `Hi patti,`). No credentials, suffixes, emoji or pronouns from their headline. Never guess a nickname.
@@ -46,7 +46,7 @@ Then the signature (`Best,` / `Artur Filipowicz` / `Co-founder & CPO, Constants`
 
 Artur's voice (his account): "we're building Constants". **Live search yes, promised results no**: "I'll find your next {{open_role}}", "I'll build that list", "you keep the shortlist" and result counts are banned.
 
-**Links:** two in the body, both in paragraph 3: the tracked free-to-try link (`?r=ID`) and the demo link (`?utm_content=ID`). The footer adds the unsubscribe link. No website link, no links in the signature, no attachments.
+**Links:** two in the body, both in paragraph 3: the tracked free-to-try link (`?r=ID`) and the demo link (`?utm_content=ID`). No website link, nothing in the footer, no links in the signature, no attachments.
 
 ## Subject lines
 Researched December 2026. Mostly vendor data, so read it as direction, not law:
