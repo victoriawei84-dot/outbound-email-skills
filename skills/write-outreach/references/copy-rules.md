@@ -7,39 +7,38 @@ These rules came from reading 10+ published cold-email skill sets (see the READM
 2. **Offer (~40%)**: something for them, not a pitch. Ours: a live run on their real search, and a free account (1,000 credits, no card).
 3. **Copy (~20%)**: the rules below.
 
-## Structure of a first email: greeting + 4 short paragraphs
+## Structure of a first email: greeting + 3 short paragraphs + signature
 Greeting on its own line (`Hi {{first_name}},`, or `Hi {{first_name}}, fellow Tiger here.` for Princeton alumni). Then:
 1. **Personal:** their signal, or a true line about their job. It doubles as the inbox preview text.
-2. **What Constants is:** describe who you need in a sentence, get the people with contact info, found by what they post and build. A tool they run themselves.
-3. **Why it's worth a look, or the offer back:** better than what they do now (`product.better_than`), or "send me the role and we can run it live together".
-4. **The ask:** free to try, with the tracked link (the only link), and/or the live run.
+2. **What Constants is and why it's better:** we're building Constants; you describe who you need in one sentence of plain English (with an example) and get the people with contact info, found by what they post and build. A tool they run themselves.
+3. **Free to try + a demo:** the tracked free-to-try link and the demo link.
 
-Then `Best,` and `Artur` on separate lines. The footer (company, address, opt-out line) is added by the sending tool. Formats F1 to F3 (`templates.md`) arrange these four paragraphs differently.
+Then the signature (`Best,` / `Artur {last name}` / `Co-founder & CPO, Constants`) and the footer the sending tool adds (address · Unsubscribe). Formats F1 to F3 (`templates.md`) arrange these three paragraphs differently.
 
 ## Length
-- **E1:** 70–110 words (4 short paragraphs).
+- **E1:** 60–100 words before the signature (3 short paragraphs).
 - **Follow-ups:** E2 is shorter than E1. The E3 breakup is 2–3 sentences.
 - **Reading level:** short words and short sentences, about grade 5–6. The email should read well on a phone without scrolling.
 
 ## Voice
-- Write from a named person (`sender.name`) in the first person singular: "I", not "we at Constants".
-- Don't start the email with "I". Start with them.
+- Write as Artur (`sender.name`), from his own account: "we're building Constants", "happy to run it with you". Never Artur in the third person.
+- Don't start the email with "I" or "We". Start with them.
 - "You/your" should outnumber "I/we".
 - Use hedged wording, which reads as human and honest: "looks like", "guessing", "might be off here".
 - A peer talking to a peer. No fake enthusiasm, no flattery, no "loved your post!".
 - Personalize only on signals that relate to the problem. Never on hobbies, sports teams or location small talk. One exception: Princeton alumni get "fellow Tiger here", because the sender really is one.
 
-## The ask (paragraph 4)
+## The ask (paragraph 3)
 | Ask | Example | Where |
 |---|---|---|
-| Free to try + link | "It's free to try, 1,000 credits and no card: {{tracked_link}}" | Every E1 (the only link) |
-| Live run | "Reply with the role and we can run it live together and find some hidden gems." | E1 (F1, F2, F3), E2 |
+| Free to try + link | "It's free to try, 1,000 credits and no card: {{tracked_link}}" | Every E1 |
+| Demo / live run + link | "Or grab 20 minutes and we'll run your search live together: {{booking_link}}" | Every E1, and E3 |
 | Sample after a click | "Happy to run a quick search for your {{open_role}} and send you 2 or 3 people." | E2a only, T1, with the user's OK |
-| Two times + booking link | "{{time_1}} or {{time_2}}, 20 minutes? Or grab any time: {{booking_link}}" | Only in replies |
+| Two times + demo link | "{{time_1}} or {{time_2}}, 20 minutes? Or grab any time: {{booking_link}}" | Replies to a positive |
 
-First person (Artur's account). **Live search yes, promised results no**: "I'll find your next {{open_role}}", "I'll build that list", "you keep the shortlist" and result counts are banned.
+Artur's voice (his account): "we're building Constants". **Live search yes, promised results no**: "I'll find your next {{open_role}}", "I'll build that list", "you keep the shortlist" and result counts are banned.
 
-**Links:** one link in the body: the tracked free-to-try link (`?r=ID`). The footer adds the unsubscribe link. No booking link in cold emails (it goes in replies), no website link, no attachments.
+**Links:** two in the body, both in paragraph 3: the tracked free-to-try link (`?r=ID`) and the demo link (`?utm_content=ID`). The footer adds the unsubscribe link. No website link, no links in the signature, no attachments.
 
 ## Subject lines
 Researched December 2026. Mostly vendor data, so read it as direction:
@@ -64,7 +63,7 @@ Our rules:
 - **Follow-up openers:** "Just following up", "Bumping this", "Circling back", "Checking in", "Did you see my last email", "I never heard back", "As per my last email".
 - **Buzzwords:** leverage, synergy, seamless, robust, cutting-edge, revolutionary, game-changer, best-in-class, innovative, unlock, empower, supercharge, streamline, holistic, solutions.
 - **AI tells:** em or en dashes (use a period or a comma), "It's not X, it's Y", colon reveals ("The result: …"), a question the email then answers itself, three-item lists in sentences, "In today's fast-paced world".
-- **Sign-offs:** "Best regards", "Warm regards", "Cheers!". Use `Best,` then `Artur` on its own line.
+- **Sign-offs:** "Best regards", "Warm regards", "Cheers!". Use the signature: `Best,` / `Artur {last name}` / `Co-founder & CPO, Constants`.
 - **Spam-tier words:** never in a subject: free, guarantee, risk-free, act now, limited time, urgent, winner, $, 100%, no cost, credit card. In the body, "free to try" appears once (paragraph 4) and nowhere else; no other word from this list.
 
 ## Variation (so no two sends are identical)
@@ -94,7 +93,7 @@ Our rules:
 | Proof is specific and real (from config) | 10 |
 | One clear ask (link and/or live run) | 15 |
 | Within the length limit; reads on a phone | 10 |
-| No banned words, no em dashes, one link only (the tracked link) | 10 |
+| No banned words, no em dashes, only the two links in paragraph 3 | 10 |
 | Subject follows the rules and matches the body | 10 |
 | Passes the swap, deletion and claim tests | 10 |
 

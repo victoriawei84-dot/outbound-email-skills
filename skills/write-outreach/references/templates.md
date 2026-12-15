@@ -8,18 +8,27 @@ Every first email (E1) is built from three choices on the row:
 Every claim comes from `config/outbound.config.yaml`. Every email passes `copy-rules.md`.
 
 ## Rules for every E1
-- **Greeting on its own line**, then **4 short paragraphs**, then `Best,` and `Artur` on separate lines. 70–110 words.
-- **First person.** Artur sends from his own account: "I built", never "we at Constants" or Artur in the third person.
+- **Greeting on its own line**, then **3 short paragraphs**, then the signature. 60–100 words before the signature.
+- **Artur's voice.** He sends from his own account: "we're building Constants", "happy to run it with you". Never Artur in the third person.
 - **Say plainly it's a tool they run themselves.** They still do the outreach. Several early declines read our notes as a service that supplies people.
-- **One link in the body: the tracked free-to-try link** (`{{tracked_link}}` = landing page + `?r={{id}}`). No booking link in a cold email; a live run is booked from their reply. The footer's unsubscribe link is the only other link.
+- **Two links, both in paragraph 3:** the tracked free-to-try link (`{{tracked_link}}` = landing page + `?r={{id}}`) and the demo link (`{{booking_link}}`, tagged `?utm_content={{id}}`). The footer's unsubscribe link is the only other link. No website link.
 - **Live search yes, promised results no.** "We can run it live together and find some hidden gems" is fine. "I'll find your next {{open_role}}", "I'll build your list" and result counts are not.
 - **No em dashes.** Plain text.
 
-## The 4 paragraphs
+## The 3 paragraphs
 1. **Personal:** their signal (posted role, post, competitor, new role, funding) or, with no signal, a line about their job.
-2. **What Constants is:** you describe who you need in a sentence and get the people with contact info, found by what they post and build.
-3. **Why it's worth a look, or what we offer back:** better than what they do now, or "send me the role and we'll run it live together".
-4. **The ask:** free to try, 1,000 credits, no card, with the link; and/or the live run.
+2. **What Constants is and why it's better:** we're building Constants; you describe who you need in one sentence of plain English, for example "{{example_query}}", and get the people with contact info, found by what they post and build, not just their title.
+3. **Free to try + a demo:** 1,000 free credits, no card, with the tracked link; or 20 minutes to run their search live together, with the demo link.
+
+## Signature and footer
+```
+Best,
+Artur {{sender_last_name}}
+Co-founder & CPO, Constants
+
+{physical address} · Unsubscribe
+```
+The first three lines are the signature (plain text, no logo, no extra links; `sender.signature` in config). The last line is the footer the sending tool adds to every email, with its one-click unsubscribe link.
 
 ## Princeton overlay
 Only when the profile's education says Princeton University.
@@ -28,51 +37,48 @@ Only when the profile's education says Princeton University.
 - Nothing else changes: never invent a shared class, dorm, club or professor.
 
 ## Formats
-`{{opening}}`, `{{pain}}`, `{{question}}`, `{{example_query}}` and `{{better_than}}` come from the template (next section).
+Each format arranges the same 3 paragraphs differently. `{{opening}}`, `{{pain}}`, `{{question}}`, `{{example_query}}` and `{{better_than}}` come from the template (next section).
 
-### F1 Pain (signal, the pain it brings, what it is, why it's better, ask)
+### F1 Pain (signal + the pain it brings)
 > Hi {{first_name}},
 >
 > {{opening}} {{pain}}
 >
-> I built Constants: you describe who you need in a sentence and get the people with contact info. It finds them by what they post and build, not just their title. You still do the outreach.
+> We're building Constants: you describe who you need in one sentence, like "{{example_query}}", and get the people with contact info. {{better_than}}
 >
-> {{better_than}}
->
-> It's free to try, 1,000 credits and no card: {{tracked_link}}. Or reply with the role and we can run it live together and find some hidden gems.
+> It's free to try, 1,000 credits and no card: {{tracked_link}}. Or grab 20 minutes and we'll run your search live together: {{booking_link}}
 >
 > Best,
-> Artur
+> Artur {{sender_last_name}}
+> Co-founder & CPO, Constants
 
-### F2 Question (signal, a question, what it is, offer back, ask)
+### F2 Question (signal + one question)
 > Hi {{first_name}},
 >
 > {{opening}} {{question}}
 >
-> Asking because I built Constants. You describe who you need in a sentence, like "{{example_query}}", and get the people with contact info, found by what they post and build.
+> Asking because we're building Constants. You describe who you need in plain English, for example "{{example_query}}", and it finds the people by what they post and build, with contact info. It's a tool you run yourself, so you still do the outreach.
 >
-> If you send me the role, we can run it live together and find some hidden gems. It's a tool you run yourself, so you still do the outreach.
->
-> Or try it on your own, it's free (1,000 credits, no card): {{tracked_link}}
+> Free to try, 1,000 credits and no card: {{tracked_link}}. Happy to run it live with you too and find some hidden gems: {{booking_link}}
 >
 > Best,
-> Artur
+> Artur {{sender_last_name}}
+> Co-founder & CPO, Constants
 
-### F3 Example (signal, the search they'd type, what comes back, ask)
+### F3 Example (signal, then the search they'd type)
 > Hi {{first_name}},
 >
 > {{opening}}
 >
-> I built Constants for searches like that. You'd type something like "{{example_query}}" and get the people back with contact info.
+> We're building Constants for searches like that. You'd type something like "{{example_query}}" and get the people back with contact info, found by what they post and build, not just their title.
 >
-> It finds them by what they post and build, not just their title, so you see who's actually doing the work. You still do the outreach.
->
-> Free to try, 1,000 credits and no card: {{tracked_link}}. Happy to run one live with you too if you'd rather see it first.
+> Try it free (1,000 credits, no card): {{tracked_link}}. Or if you'd rather see it first, pick a time and we'll run one live: {{booking_link}}
 >
 > Best,
-> Artur
+> Artur {{sender_last_name}}
+> Co-founder & CPO, Constants
 
-**Rotation:** assign F1, F2, F3 in turn across the day's sends (`segment-and-prioritize`), and also rotate the wording of paragraph 2 and the ask line between the options under each format, so no two emails of the day are identical. Never rotate the facts.
+**Rotation:** assign F1, F2, F3 in turn across the day's sends (`segment-and-prioritize`), and also rotate the wording of paragraphs 2 and 3 between the formats' versions, so no two emails of the day are identical. Never rotate the facts.
 
 ## Templates (what fills the slots)
 
@@ -148,14 +154,13 @@ Subject: `{{use_case_subject}}` (2 to 5 words, lowercase, names the outcome)
 >
 > One thing {{persona_plural}} can do with Constants that a database can't: {{use_case}}.
 >
-> {{use_case_how}}
+> {{use_case_how}} It's a tool you run yourself, so you still do the outreach.
 >
-> It's a tool you run yourself, and we can run it live together on a real example and find some hidden gems.
->
-> Free to try, 1,000 credits and no card: {{tracked_link}}
+> Free to try, 1,000 credits and no card: {{tracked_link}}. Or grab 20 minutes and we'll run it live on a real example: {{booking_link}}
 >
 > Best,
-> Artur
+> Artur {{sender_last_name}}
+> Co-founder & CPO, Constants
 
 | Slot | What it is |
 |---|---|
@@ -170,18 +175,15 @@ Subject: `{{use_case_subject}}` (2 to 5 words, lowercase, names the outcome)
 >
 > Saw you're hiring a founding ML engineer in NYC. How are you finding people for it, mostly LinkedIn search?
 >
-> Asking because I built Constants. You describe who you need in a sentence, like "ML engineers in NYC who've shipped an LLM product", and get the people with contact info, found by what they post and build.
+> Asking because we're building Constants. You describe who you need in plain English, for example "ML engineers in NYC who've shipped an LLM product", and it finds the people by what they post and build, with contact info. It's a tool you run yourself, so you still do the outreach.
 >
-> If you send me the role, we can run it live together and find some hidden gems. It's a tool you run yourself, so you still do the outreach.
->
-> Or try it on your own, it's free (1,000 credits, no card): constants.io/people-search?r=e12
+> Free to try, 1,000 credits and no card: constants.io/people-search?r=e12. Happy to run it live with you too and find some hidden gems: {booking link}
 >
 > Best,
-> Artur
+> Artur {last name}
+> Co-founder & CPO, Constants
 >
-> ---
-> Artur · Constants · {physical address}
-> Don't want these emails? Unsubscribe
+> {physical address} · Unsubscribe
 
 ---
 
@@ -194,7 +196,7 @@ A sequence stops **the moment** any of these happens: a reply (any kind), a decl
 | **E1** | Day 0, 9 AM to 2 PM their time | Everyone | Template × format (above) |
 | **E2a · Clicked, no signup** | +3 business days, same thread | Opened the tracked link, didn't sign up | Offer a sample: "Saw you had a look. Happy to run a quick search for your {{open_role\|current role}} and send you 2 or 3 people, so you can judge the results." T1 only, and only with your OK (it spends credits) |
 | **E2b · No click** | +3 business days, same thread | Everyone else | A new angle, no link (it's already in the thread): a short question or the other format's paragraph 3 |
-| **E3 · Breakup** | +7 business days after E2, new thread, subject `last note` | No reply yet | "Last note from me. Is this a no, a not-now, or is someone else the right person for sourcing / lists?" Then the link once, for a late yes |
+| **E3 · Breakup** | +7 business days after E2, new thread, subject `last note` | No reply yet | "Last note from me. Is this a no, a not-now, or is someone else the right person for sourcing / lists?" Then the demo link once, for a late yes |
 | **Welcome** | Next business day after a signup | Signed up | "Saw you signed up. If you want, send me the role and I'll run it with you live." No pitch, no more emails after |
 | **Demo booked** | — | Booked | Stop. The calendar tool sends the reminder |
 
@@ -209,10 +211,11 @@ E3:
 >
 > Last note from me. Is this a no, a not-now, or should I talk to someone else about {{sourcing|prospect lists}}?
 >
-> If it's a yes after all: {{tracked_link}}
+> If it's a yes after all: {{booking_link}}
 >
 > Best,
-> Artur
+> Artur {{sender_last_name}}
+> Co-founder & CPO, Constants
 
 Never "just bumping this". Don't repeat the credits or the link inside a thread where they already are.
 
@@ -221,21 +224,14 @@ Never "just bumping this". Don't repeat the credits or the link inside a thread 
 - **New format:** replace the worst format only after each has 100+ sends (`results.md`); keep at most 3 running.
 - **Changing one:** edit it here and note the date under its heading, so `weekly-review` compares before and after.
 
-Variables: `{{first_name}}`, `{{company_name}}`, `{{open_role}}`, `{{city}}`, `{{role_title}}`, `{{round}}`, `{{post_topic}}`, `{{their_niche}}`, `{{competitor}}`, `{{pain_paraphrase}}`, `{{example_query}}`, `{{tracked_link}}`, `{{id}}`. Every one needs a fallback that still reads naturally (`{{ in city}}` disappears when blank); a row missing a required one with no fallback is skipped, never sent with a blank.
+Variables: `{{first_name}}`, `{{company_name}}`, `{{open_role}}`, `{{city}}`, `{{role_title}}`, `{{round}}`, `{{post_topic}}`, `{{their_niche}}`, `{{competitor}}`, `{{pain_paraphrase}}`, `{{example_query}}`, `{{tracked_link}}`, `{{booking_link}}`, `{{sender_last_name}}`, `{{id}}`. Every one needs a fallback that still reads naturally (`{{ in city}}` disappears when blank); a row missing a required one with no fallback is skipped, never sent with a blank.
 
 ---
 
 ## Technical: footer, tracking and unsubscribe
-Set once in the sending tool; full rules in `sending-guardrails` section 9.
+Set once in the sending tool; full setup in `sending-guardrails` section 9.
 
-**Footer (every email: E1, E2, E3, welcome), added by the sending tool under the signature:**
-```
-Artur · Constants · {physical address}
-Don't want these emails? Unsubscribe
-```
-"Unsubscribe" is the tool's one-click unsubscribe link, plus the one-click `List-Unsubscribe` headers. Anyone who unsubscribes is stopped and put on do-not-contact the same day.
-
-**Tracking:**
-- **Open rate** = opened / sent, from the open pixel on our custom tracking domain. A deliverability check only (Apple Mail inflates it).
-- **Reply rate** = human replies / sent. With positive replies, signups and demos, this is what decides which format and template win.
-- **Clicks** = people who opened the tracked link (`?r=ID`).
+- **Footer** on every email (E1, E2, E3, welcome), added by the sending tool under the signature: `{physical address} · Unsubscribe`, plus the one-click `List-Unsubscribe` headers. Anyone who unsubscribes is stopped and put on do-not-contact the same day.
+- **Open rate** = opened / sent (pixel on our custom tracking domain). A deliverability check only; Apple Mail inflates it.
+- **Reply rate** = human replies / sent. With positive replies, signups and demos, it decides which format and template win.
+- **Clicks** = people who opened the tracked link (`?r=ID`) or the demo link.

@@ -26,7 +26,7 @@ source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach
 | `source-prospects` | Constants searches by audience (Princeton recruiters → Princeton BD → recruiters → BD), plus a signal check: who posted a role, is hiring, or complained. Work emails; rows into the tracker | `references/audiences.md` |
 | `dedupe-enrich` | Nobody twice: against the email tracker, Artur's LinkedIn/X tracker, the CRM sheet, Constants users and do-not-contact; verify emails | `scripts/dedupe.py` |
 | `segment-and-prioritize` | **T1** = Princeton or posted a role (you read each email); **T2** = everyone else (you approve the batch, then it sends automatically). Template, format and batch per person | `scripts/score.py` |
-| `write-outreach` | Greeting + 4 short paragraphs from template × format (F1 Pain, F2 Question, F3 Example, rotated so no two emails of a day match), "fellow Tiger here" for alumni, the tracked free-to-try link, and the follow-up lifecycle | `templates.md`, `copy-rules.md`, `personalization.md`, `results.md` |
+| `write-outreach` | Greeting + 3 short paragraphs (personal; what Constants is and why it's better; free to try + demo link) + Artur's signature, from template × format (F1 Pain, F2 Question, F3 Example, rotated so no two emails of a day match), "fellow Tiger here" for alumni, the tracked free-to-try link, and the follow-up lifecycle | `templates.md`, `copy-rules.md`, `personalization.md`, `results.md` |
 | `sending-guardrails` | 2 inboxes, 9 AM to 2 PM recipient time, 10 a day in weeks 1–2 then 25, 50, 60; auto-stop on reply, decline, signup or booked demo; open-rate and reply-rate tracking; unsubscribe link and one-click header; pause triggers | `scripts/send_plan.py` |
 | `reply-handling` | Classify replies, stop sequences, turn positives into live runs, keep do-not-contact current | — |
 | `tracker-sync` | The Google Sheet (Contacts, Runs, Search quality, Learnings), status moves, the daily sync of opens, replies, clicks, signups and demos | `examples/tracker/` |
@@ -41,6 +41,9 @@ source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach
 
 ## Set up the tracker
 Create a Google Sheet "Constants Email Tracker" with four tabs, importing the CSVs in `examples/tracker/` (Contacts, Runs, Search quality, Learnings), and paste its link into `config tracker.url`. Until a Google Sheets connector is connected, Claude keeps the tabs as CSVs in `data/email-tracker/` (not committed) for you to import.
+
+## Tech stack and where to see the numbers
+Google Workspace inboxes send; **Smartlead** handles warmup, the window, opens, replies, stop-on-reply and unsubscribe, and its campaign dashboard shows **open rate and reply rate** per step and per format (variants A/B/C = F1/F2/F3). Calendly/Cal.com books demos (`utm_content=ID`), PostHog counts clicks and signups (`r=ID`), and the Google Sheet joins it all; `weekly-review` reads it on Mondays. Details: `sending-guardrails` section 10.
 
 ## Install
 

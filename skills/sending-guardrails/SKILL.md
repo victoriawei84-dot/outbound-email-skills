@@ -59,7 +59,7 @@ Log each pause in the tracker's Runs tab with the date and reason.
 
 ## 6. Content rules
 - Plain text. No images, attachments or HTML templates.
-- **One link in the body: the tracked free-to-try link** (`?r=ID`) in E1 and E3; E2 has none. No booking link in cold emails. The footer's unsubscribe link is the only other link.
+- **Two links in the body, both in E1's last paragraph:** the tracked free-to-try link (`?r=ID`) and the demo link (`?utm_content=ID`). E2 has none; E3 has the demo link once. The footer's unsubscribe link is the only other link; none in the signature.
 - **Open tracking on, through a custom tracking domain** (config `tracking`). The tool's shared tracking domain hurts deliverability. Opens are directional only (see section 9).
 - **No identical bodies:** formats rotate, wordings rotate, and every E1 has a personal first line. No single body text more than once a day.
 - **Subjects:** no "free", `$ % !`, numbers, first names, fake "re:". "Free to try" appears once in the body only.
@@ -76,7 +76,7 @@ Log each pause in the tracker's Runs tab with the date and reason.
 - [ ] Today's ramp limit from `send_plan.py`; window 9–2 recipient time, weekdays
 - [ ] Emails verified within 30 days; no Invalid; catch-alls in their own small batch
 - [ ] Deduped against the email tracker, Artur's tracker, the CRM sheet, users and do-not-contact
-- [ ] Formats rotated; no identical bodies; tracked link with the right ID on every row
+- [ ] Formats rotated; no identical bodies; tracked link and demo link with the right ID on every row; signature has Artur's full name and title
 - [ ] Stop on reply on; demo-booked and signup stops wired (or the daily check scheduled)
 - [ ] Footer with address and the unsubscribe link; one-click unsubscribe header on; a test unsubscribe works
 - [ ] Open tracking on through the custom tracking domain
@@ -95,13 +95,39 @@ Setup in the sending tool, once per sending domain: add the custom tracking doma
 
 ### Unsubscribe
 Every email (E1, E2, E3, welcome note) has:
-1. **A footer** added by the sending tool, under the signature:
+1. **A footer** added by the sending tool, under the signature (`templates.md`, Signature and footer):
    ```
-   Artur · Constants · {physical address}
-   Don't want these emails? Unsubscribe
+   {physical address} · Unsubscribe
    ```
    "Unsubscribe" is the sending tool's unsubscribe link (one click, no login, no reply needed).
 2. **One-click unsubscribe headers** (`List-Unsubscribe` and `List-Unsubscribe-Post`), turned on in the sending tool. Gmail and Yahoo show an "Unsubscribe" button next to the sender.
 3. **The opt-out line** in the body is optional (`sender.opt_out_line`); the link is what makes it compliant.
 
 When someone unsubscribes (link, header, or a "remove me" reply): the sending tool stops all sequences, `tracker-sync` sets Status `Unsubscribed` and adds them to the do-not-contact list **the same day**, at person level (and domain if they ask). Test it on every new inbox before the first batch: send to yourself, click Unsubscribe, and check that the address is suppressed.
+
+## 10. The tech stack: where each number comes from
+
+| Layer | Tool | What it does | Where you look |
+|---|---|---|---|
+| Inboxes | Google Workspace, 2 inboxes on lookalike domains (`examples/inboxes.csv`) | Send and receive as Artur; SPF, DKIM, DMARC set | Gmail, for replies |
+| Sending | **Smartlead** (`sending.tool`; Instantly works the same way) | Warmup, inbox rotation, 9 AM to 2 PM recipient window, the ramp cap, the open pixel on our tracking domain, reply detection with stop-on-reply, the unsubscribe link and headers | **Campaign dashboard: open rate, reply rate, bounces and unsubscribes per campaign, per step (E1/E2/E3) and per variant** |
+| Formats | Smartlead variants A/B/C = F1/F2/F3 (or a custom field `format`) | Rotation and the per-format split come from the tool itself | Campaign → Variants tab: reply rate per format |
+| Demos | Calendly or Cal.com (`demo.calendar_tool`) | The demo link carries `utm_content=ID`, so each booking matches a row | Calendar tool's bookings; a booking stops the sequence |
+| Signups and clicks | PostHog (in Artur's tracker) | The free-to-try link carries `r=ID`, so each click and signup matches a row | PostHog, then the tracker's `Signed up` |
+| Sourcing and emails | Constants MCP; an email verifier (MillionVerifier or similar) | Finds people and their work emails; verify before sending | `source-prospects`, `dedupe-enrich` |
+| Tracker | Google Sheet "Constants Email Tracker" (`tracker.url`) | One row per person with every status; Runs tab per day | **The sheet: the single place for the whole funnel** |
+| Readout | `weekly-review` (Mondays) | Reply rate, positives, signups, demos by format, template, tier, audience; open rate only as a spam check | The weekly table in chat, logged to Learnings |
+
+**Daily loop:**
+1. Smartlead sends inside the window and stops anyone who replies.
+2. At the end of the day, `tracker-sync` brings Smartlead's numbers into the sheet: an export of the campaign (CSV), or Smartlead's API with a key the user puts in `.env` themselves.
+3. Bookings (utm_content) and signups (r=) are matched to rows by ID.
+4. On Monday, `weekly-review` reads the sheet.
+
+**Quick answers:**
+- *"What's today's open and reply rate?"* Smartlead's campaign dashboard, live.
+- *"Which format wins?"* Smartlead's variant view for opens and replies; the weekly review for signups and demos per format, since only the sheet joins those.
+- *"Who signed up or booked?"* The sheet.
+
+Claude can't read Smartlead or Google Sheets directly yet. Until a connector exists, the user drops the export CSV into `data/email-tracker/`, and Claude syncs and reviews from there.
+

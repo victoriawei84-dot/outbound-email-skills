@@ -20,7 +20,7 @@ goal: replies_and_signups      # judged by: positive replies, signups from the t
 
 cta:
   primary: tracked_link        # free-to-try link with the row's ID: constants.io/<landing page>?r=<ID>
-  secondary: live_run          # "reply with the role and we can run it live together"; booked from the reply
+  secondary: demo_link         # demo.booking_link?utm_content=<ID>, in the same last paragraph of E1
   default_landing: "https://constants.io/people-search"
   landing_pages:               # pick by persona and pain; copy the routing from the Marketing Log's Landing pages tab
     Recruiter: TODO            # e.g. https://constants.io/use-cases/recruiting-hard-roles
@@ -28,14 +28,19 @@ cta:
   never_link_to: ["/people-search/app"]
 
 demo:
-  booking_link: TODO           # Calendly / Cal.com on the sender's calendar; only in replies, never in cold emails
+  booking_link: TODO           # Calendly / Cal.com on Artur's calendar; in E1's last paragraph, E3 and replies
   calendar_tool: TODO          # Calendly or Cal.com: a booking stops the sequence (webhook, or the daily check)
   length_min: 20
   what_they_see: "we run their real search live together (a role they're hiring for, or a target list)"
 
 sender:
-  name: Artur                  # emails go out from his account, first person, signed "Best," then "Artur"
-  title: CPO
+  name: Artur                  # emails go out from his account, in his voice ("we're building Constants")
+  last_name: TODO              # for the signature; confirm the exact spelling
+  title: "Co-founder & CPO, Constants"
+  signature: |                 # plain text, no logo, no links
+    Best,
+    Artur {last_name}
+    Co-founder & CPO, Constants
   school: Princeton            # "fellow Tiger here" only for real Princeton alumni
   physical_address: TODO       # required in every email footer (CAN-SPAM); a PO box or virtual mailbox works
   opt_out_line: "Not a fit? Just say so and I won't email again."
@@ -76,6 +81,7 @@ tracker:
   id_prefix: "e"               # contact IDs e1, e2, … (LinkedIn uses li, X uses x)
 
 sending:
+  tool: smartlead              # TODO confirm (Smartlead or Instantly); warmup, rotation, window, opens, replies, stop-on-reply, unsubscribe
   inboxes: 2
   window: {start: "09:00", end: "14:00", timezone: recipient, days: weekdays}
   min_gap_minutes: 3           # between two sends from one inbox, randomized
@@ -99,7 +105,7 @@ unsubscribe:
   footer_link: true            # the sending tool's unsubscribe link in every email's footer
   one_click_header: true       # List-Unsubscribe + List-Unsubscribe-Post headers (Gmail/Yahoo one-click)
   honor_within: same day       # law allows 10 business days (CAN-SPAM), Gmail/Yahoo 2 days; we do it the same day
-  footer: "Artur · Constants · {physical_address} · Unsubscribe"
+  footer: "{physical_address} · Unsubscribe"   # under the signature
 
 formats: [F1 Pain, F2 Question, F3 Example]   # rotated so no two emails in a day are the same; reply rate read per format (templates.md)
 

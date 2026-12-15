@@ -4,12 +4,12 @@
     {
       "id": 1,
       "prompt": "Write today's T2 batch: 30 independent recruiters from a Constants list search, no signal on any of them.",
-      "expected_output": "List only: Sourcing for every row, formats F1/F2/F3 rotated about a third each, rotated openings so no two bodies match, greeting on its own line, 4 short paragraphs, tracked link with each row's ID as the only link, signed Best, / Artur. Batch summary + 5 samples and one approval question; nothing sent before approval.",
+      "expected_output": "List only: Sourcing for every row, formats F1/F2/F3 rotated about a third each, rotated openings so no two bodies match, greeting on its own line, 3 short paragraphs, the tracked link (?r=ID) and the demo link in paragraph 3, Artur's signature with Co-founder & CPO, Constants. Batch summary + 5 samples and one approval question; nothing sent before approval.",
       "assertions": [
         "Uses List only: Sourcing for every row and states no fact about the person or company",
         "Rotates F1, F2, F3 and the opening lines so no two emails are identical",
-        "Greeting on its own line, then 4 paragraphs, then Best, and Artur on separate lines",
-        "Only link is the tracked free-to-try link with ?r=<ID>; no booking link",
+        "Greeting on its own line, then 3 paragraphs (personal; what Constants is and why it's better with an example sentence; free to try + demo link), then the signature",
+        "Paragraph 3 has the tracked link with ?r=<ID> and the demo link; no other links except the footer's unsubscribe",
         "Asks for one batch approval and sends nothing before it"
       ],
       "files": []
@@ -17,13 +17,13 @@
     {
       "id": 2,
       "prompt": "Draft the email for Dana Lee, Princeton '12, founder of a 9-person AI startup, who posted 3 days ago that they're hiring a founding ML engineer in NYC.",
-      "expected_output": "T1 (Princeton and posted a role): subject from a fellow tiger, greeting 'Hi Dana, fellow Tiger here.', Hiring template naming the role and city, one format, a live-run offer and the tracked link, no promised results, shown to the user for approval.",
+      "expected_output": "T1 (Princeton and posted a role): subject from a fellow tiger, greeting 'Hi Dana, fellow Tiger here.', Hiring template naming the role and city, one format, the tracked link and the demo link, no promised results, shown to the user for approval.",
       "assertions": [
         "Marks the row T1 and shows the draft for the user's review instead of scheduling it",
         "Uses 'Hi Dana, fellow Tiger here.' and the subject 'from a fellow tiger'",
         "Names the founding ML engineer role in NYC from the signal",
         "Offers to run it live together but promises no result",
-        "No em dashes; one link (tracked, ?r=ID)"
+        "No em dashes; links only in paragraph 3 (tracked ?r=ID and demo link)"
       ],
       "files": []
     },

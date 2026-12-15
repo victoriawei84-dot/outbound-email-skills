@@ -1,6 +1,6 @@
 ---
 name: write-outreach
-description: Write the cold emails for Constants mass email outbound. Builds each person's first email from their template (signal), their format (F1 Pain, F2 Question, F3 Example, rotated so no two emails of a day match) and the Princeton overlay ("fellow Tiger here"), in 4 short paragraphs with the tracked free-to-try link, plus the follow-up lifecycle. Prepares the T1 review queue and the T2 batch for approval. Use for "write the emails", "draft today's batch", "show me the T1 drafts", "which format is winning", "new template" or "make this sound more human".
+description: Write the cold emails for Constants mass email outbound. Builds each person's first email from their template (signal), their format (F1 Pain, F2 Question, F3 Example, rotated so no two emails of a day match) and the Princeton overlay ("fellow Tiger here"), in 3 short paragraphs (personal; what Constants is and why it's better, with an example sentence; free to try + demo link) and Artur's signature, plus the follow-up lifecycle. Prepares the T1 review queue and the T2 batch for approval. Use for "write the emails", "draft today's batch", "show me the T1 drafts", "which format is winning", "new template" or "make this sound more human".
 ---
 
 # Write outreach
@@ -12,14 +12,14 @@ Read first, every time:
 
 ## Principles
 1. **It's mass email, so it has to read like one person wrote to one person.** A personal first line on every email: their signal, or a true line about their job.
-2. **First person, from Artur's account.** "I built Constants." Never Artur in the third person.
+2. **Artur's voice, from his account.** "We're building Constants." Never Artur in the third person. Signed `Best,` / `Artur {last name}` / `Co-founder & CPO, Constants`.
 3. **A tool they run themselves.** Say so plainly; they still do the outreach.
 4. **Give before asking.** The offer is a live run on their real search ("we can run it live together and find some hidden gems"), and a free account with the tracked link. Never a promised result.
 5. **Every email of the day is different** (rotated format + rotated wording), and each format is measured by replies.
 
 ## Steps (per batch)
 1. **Read the rows** with Status `Qualified`: Tier, Template, Format, Princeton, Signal, Persona, ID.
-2. **Build the tracked link:** `cta.landing_pages[Persona]` (or `cta.default_landing`) + `?r={ID}`. Write it to the row's `Tracked link`.
+2. **Build the two links:** the tracked link = `cta.landing_pages[Persona]` (or `cta.default_landing`) + `?r={ID}`, written to the row's `Tracked link`; the demo link = `demo.booking_link` + `?utm_content={ID}`.
 3. **Draft E1** from template × format, with the Princeton overlay if the row says Princeton. Fill every slot from the row; use the fallbacks; skip a row with a missing required slot.
 4. **Run the tests** in `copy-rules.md` (swap, phone, claim, banned words, no em dashes). Then a humanize pass (`humanize-writing` or `humanizer`) that adds nothing.
 5. **Check the day's set:** no two bodies identical; F1, F2 and F3 roughly a third each within every template.
