@@ -5,7 +5,7 @@ description: Write the cold emails for Constants mass email outbound. Builds eac
 
 # Write outreach
 
-Current first email: three short paragraphs. First personalize from the verified hiring post or alumni background. Second explain Constants with one plain-English example relevant to the role. Third use exactly two links: “Interested? [Try it for free]({{tracked_signin_link}}), or [grab a time here]({{booking_link}}) and we can run a live demo using your search.” Use the sign-in / sign-up page for the first link, including its existing next parameter and a separate r parameter for the opaque contact ID. Apply this structure to all formats below.
+Current first email: three short paragraphs. First personalize from the verified hiring post or alumni background. Second explain Constants with one plain-English example relevant to the role. E1 CTA test: assign a permanent arm before drafting. A uses zero links. Its third paragraph is “If this is something that interests you, respond to this email. I will be more than happy to arrange a demo call to show you the process.” B uses the tracked free trial and booking links. All two-link E1 examples apply to B only. Balance new assignments within audience and sender using shuffled pairs; preserve the assignment on retries.
 
 
 ## Current direct Gmail workflow
@@ -33,7 +33,7 @@ Read first, every time:
 1. **Read the rows** with Status `Qualified`: Tier, Template, Format, Princeton, Signal, Persona, ID.
 2. **Build the two links:** the tracked link = `cta.landing_pages[Persona]` (or `cta.default_landing`) + `?r={ID}`, written to the row's `Tracked link`; the demo link = `demo.booking_link` + `?utm_content={ID}`.
 3. **Draft E1** from template × format, with the Princeton overlay if the row says Princeton. Fill every slot from the row; use the fallbacks; skip a row with a missing required slot.
-4. **Write the subject** (`copy-rules.md`, Subject lines): sentence case; says what the email is about (their role, or finding candidates faster); passes the self-check (clear? want to open? human? no promise?); never a bare company name; unique across the day; Princeton in the subject for only about 1 in 10 alumni.
+4. **Write the subject** (`copy-rules.md`, Subject lines): sentence case; says what the email is about (their role, or finding candidates faster); passes the self-check (clear? want to open? human? no promise?); never a bare company name; unique across the day; reserve the Princeton subject for verified alum Erin in this campaign.
 5. **Run the tests** in `copy-rules.md` (swap, phone, claim, banned words, no em dashes). Then a humanize pass (`humanize-writing` or `humanizer`) that adds nothing.
 6. **Check the day's set:** no two bodies or subjects identical; F1, F2 and F3 roughly a third each within every template.
 7. **Write to the tracker** (`tracker-sync`): Subject and Status `Draft ready`; the full draft in the row (or the batch's draft file the sending tool imports).

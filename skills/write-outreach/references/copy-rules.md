@@ -39,8 +39,8 @@ Then the signature (`Best,` / `Artur Filipowicz` / `Co-founder & CPO, Constants`
 ## The ask (paragraph 3)
 | Ask | Example | Where |
 |---|---|---|
-| Free to try + link | "It's free to try, 1,000 credits and no card: {{tracked_link}}" | Every E1 |
-| Demo / live run + link | "Or grab 20 minutes and we'll run your search live together: {{booking_link}}" | Every E1, and E3 |
+| Free to try + link | "It's free to try, 1,000 credits and no card: {{tracked_link}}" | E1 B only |
+| Demo / live run + link | "Or grab 20 minutes and we'll run your search live together: {{booking_link}}" | E1 B, and E3 |
 | Sample after a click | "Happy to run a quick search for your {{open_role}} and send you 2 or 3 people." | E2a only, T1, with the user's OK |
 | Two times + demo link | "{{time_1}} or {{time_2}}, 20 minutes? Or grab any time: {{booking_link}}" | Replies to a positive |
 
@@ -70,7 +70,7 @@ Our rules:
 4. **Name the topic, don't sell.** Gong: selling or buzzwords in the subject cost opens. Mix questions and plain statements; the evidence on questions is mixed.
 5. **The first line pays it off.** If the subject is about sourcing time, the first lines are about sourcing time.
 6. **Banned:** "quick question", "checking in", "following up", "touching base", a fake "re:" or "fwd:", the recipient's first name, numbers, `$ % !`, spam-tier words such as "free", "guarantee" or "offer", and vague bait ("a thought", "idea for you", "this caught my eye").
-7. **Princeton:** say "Princeton" plainly, never "tiger". Only about 1 in 10 alumni get Princeton in the subject (`Princeton alum building for recruiters`); the greeting carries it for everyone else: `Hi {{first_name}}, fellow Princeton alum here.`
+7. **Princeton:** reserve `Princeton alum building for recruiters` for Erin when her alumni status is verified. For this campaign use role-specific subjects backed by a current opening (e.g. `Hiring a Java developer?` or `Running a COO search?`) and sourcing-efficiency subjects otherwise (e.g. `Spend less time sourcing?`). The sample query in the email is never evidence of an open role.
 8. **No two subjects alike in a day.** Many emails with one subject look like a blast. No subject text more than once a day, and put the person's role or niche in it whenever we know it. Never just a company name.
 9. **Mix two kinds** (about 60/40), plus the rare Princeton one:
    - **Their role, clearly:** `Hiring a Java developer?`, `Finding data engineers faster?`, `Searching for an HR director?`, `Running a COO search?`
@@ -111,7 +111,7 @@ Our rules:
 | Proof is specific and real (from config) | 10 |
 | One clear ask (link and/or live run) | 15 |
 | Within the length limit; reads on a phone | 10 |
-| No banned words, no em dashes, only the two links in paragraph 3 | 10 |
+| No banned words, no em dashes, zero links for A or two links in paragraph 3 for B | 10 |
 | Subject: sentence case, clear at a glance, worth opening, passes the self-check, unique today, paid off by line 1 | 10 |
 | Passes the swap, deletion and claim tests | 10 |
 

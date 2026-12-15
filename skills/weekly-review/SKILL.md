@@ -43,3 +43,7 @@ Bounces, complaints, unsubscribes, any pause and its cause, and per-inbox reply 
 
 ## Output
 The table, the decisions (keep / replace / rewrite / step up), what's waiting on the user, and the plan for this week's audiences and volume.
+
+## First-email CTA test
+
+Log E1 CTA arm in Contacts. Compare unique confirmed bookings within 14 days per contact sent E1 in each arm, including demos booked manually after replies. Deduplicate reschedules. Compare mature cohorts, showing counts and positive replies. A tests reply-only against B offering trial and booking links.

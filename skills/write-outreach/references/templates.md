@@ -1,6 +1,6 @@
 # Email templates, formats and follow-ups
 
-Current first email: three short paragraphs. First personalize from the verified hiring post or alumni background. Second explain Constants with one plain-English example relevant to the role. Third use exactly two links: “Interested? [Try it for free]({{tracked_signin_link}}), or [grab a time here]({{booking_link}}) and we can run a live demo using your search.” Use the sign-in / sign-up page for the first link, including its existing next parameter and a separate r parameter for the opaque contact ID. Apply this structure to all formats below.
+Current first email: three short paragraphs. First personalize from the verified hiring post or alumni background. Second explain Constants with one plain-English example relevant to the role. E1 CTA test: assign a permanent arm before drafting. A uses zero links. Its third paragraph is “If this is something that interests you, respond to this email. I will be more than happy to arrange a demo call to show you the process.” B uses the tracked free trial and booking links. All two-link E1 examples apply to B only. Balance new assignments within audience and sender using shuffled pairs; preserve the assignment on retries.
 
 
 Every first email (E1) is built from three choices on the row:
@@ -14,7 +14,7 @@ Every claim comes from `config/outbound.config.yaml`. Every email passes `copy-r
 - **Greeting on its own line**, then **3 short paragraphs**, then the signature. 60–100 words before the signature.
 - **Artur's voice.** He sends from his own account: "we're building Constants", "happy to run it with you". Never Artur in the third person.
 - **Say plainly it's a tool they run themselves.** They still do the outreach. Several early declines read our notes as a service that supplies people.
-- **Two links, both in paragraph 3:** the tracked free-to-try link (`{{tracked_link}}` = landing page + `?r={{id}}`) and the demo link (`{{booking_link}}`, tagged `?utm_content={{id}}`). No other links: no website link, nothing in the footer.
+- **B only, both links in paragraph 3:** the tracked free-to-try link (`{{tracked_link}}` = landing page + `?r={{id}}`) and the demo link (`{{booking_link}}`, tagged `?utm_content={{id}}`). No other links: no website link, nothing in the footer.
 - **Name the role, nothing more.** The opening says only the role title, lowercase: "Saw you're looking for an account executive." No seniority details, stack, client type, city, "urgent" or what the post said about it.
 - **Live search yes, promised results no.** "We can run it live together and find some hidden gems" is fine. "I'll find your next {{open_role}}", "I'll build your list" and result counts are not.
 - **No em dashes.** Plain text.
@@ -37,7 +37,7 @@ The first three lines are the signature (plain text, no logo, no extra links; `s
 ## Princeton overlay
 Only when the profile's education says Princeton University.
 - Greeting: `Hi {{first_name}}, fellow Princeton alum here.` Always say "Princeton"; never "tiger" (too vague to a stranger).
-- Subject: no fixed Princeton subject. Write it like any other subject: their role, or a benefit like finding candidates faster (never a bare company name). Only about 1 in 10 Princeton rows say "Princeton alum" in the subject (e.g. `Princeton alum building for recruiters`); the greeting already carries it. Never the same subject twice in a day (`copy-rules.md`).
+- Subject: no fixed Princeton subject. Write it like any other subject: their role, or a benefit like finding candidates faster (never a bare company name). Only verified alum Erin in this campaign gets "Princeton alum" in the subject (e.g. `Princeton alum building for recruiters`); the greeting already carries it. Never the same subject twice in a day (`copy-rules.md`).
 - Nothing else changes: never invent a shared class, dorm, club or professor.
 
 ## Formats
