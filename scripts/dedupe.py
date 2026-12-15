@@ -2,7 +2,7 @@
 """Merge prospect CSVs from any source into one deduplicated master list.
 
 Usage:
-    python3 scripts/dedupe.py OUT.csv "IN1.csv=A - Social post" "IN2.csv=C - Competitor review" ... [--dnc do_not_contact.csv] [--existing tracker_export.csv]
+    python3 scripts/dedupe.py OUT.csv "IN1.csv=A - Social post" "IN2.csv=C - Competitor review" ... [--dnc do_not_contact.csv] [--existing email_tracker.csv --existing linkedin_tracker.csv --existing crm.csv --existing users.csv]
 
 Each input CSV may use loose column names (see ALIASES). Rows are matched on,
 in priority order: LinkedIn URL, work email, first+last name + company domain, then
@@ -160,13 +160,13 @@ def load_keyset(path):
 
 
 def main(argv):
-    args, dnc, existing = [], None, None
+    args, dnc, existing = [], None, []
     it = iter(argv)
     for a in it:
         if a == "--dnc":
             dnc = next(it)
         elif a == "--existing":
-            existing = next(it)
+            existing.append(next(it))  # repeatable: email tracker, LinkedIn/X tracker, CRM, users
         else:
             args.append(a)
     if len(args) < 2:
@@ -192,7 +192,7 @@ def main(argv):
                 index[k] = hit
 
     dnc_keys = load_keyset(dnc)
-    existing_keys = load_keyset(existing)
+    existing_sets = [(Path(e).stem, load_keyset(e)) for e in existing]
     kept, removed = [], []
     for r in records:
         ks = set(keys_for(r))
@@ -201,8 +201,8 @@ def main(argv):
         reason = ""
         if ks & dnc_keys or ("dom:" + dom) in dnc_keys:
             reason = "do-not-contact"
-        elif ks & existing_keys:
-            reason = "already in tracker"
+        elif any(ks & keys for _, keys in existing_sets):
+            reason = "already in " + next(name for name, keys in existing_sets if ks & keys)
         elif dom in PERSONAL_DOMAINS:
             r["notes"] = (r.get("notes", "") + " | personal email removed").strip(" |")
             r["email"] = ""

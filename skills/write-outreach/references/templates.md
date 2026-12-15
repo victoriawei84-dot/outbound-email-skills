@@ -1,282 +1,241 @@
-# Email templates
+# Email templates, formats and follow-ups
 
-One template per **signal**: what we know about the person decides which template they get. There are no versions to rotate (no V1–V3). Pick the template, fill it in, adjust the wording to the person, send.
+Every first email (E1) is built from three choices on the row:
+- **Template** = what we know about them (their signal). It fills the opening.
+- **Format** = how the email is built (`F1 Pain`, `F2 Question`, `F3 Example`). Rotated so no two emails in a day are the same, and so we can see which gets the most replies.
+- **Princeton** = a greeting and subject overlay for real alumni.
 
-Every claim comes from `config/outbound.config.yaml`, never from imagination. Every template must pass `copy-rules.md`.
+Every claim comes from `config/outbound.config.yaml`. Every email passes `copy-rules.md`.
 
-## Which template
-| What we know | Template | Usual tier | Signals (`source-prospects/references/signals.md`) |
-|---|---|---|---|
-| They asked which tool to use | **Ask** | T1 | R-S1, R-S12, B-S1, B-S7 |
-| They posted about the pain (sourcing or prospecting is hard) | **Post** | T1/T2 | R-S3, R-S8, R-S9, R-S10, R-S13, B-S3, B-S10, B-S11 |
-| They complained about or compared a competitor | **Competitor** | T1 | R-S2, R-S11, B-S2, B-S9 |
-| New role or promotion | **New role** | T2 | R-S14, B-S5 |
-| Company just raised | **Funding** | T2/T3 | R-S6, B-S6 |
-| Company is hiring (open roles; BD: hiring SDRs) or growing fast, or is entering a new market | **Hiring** | T2/T3 | R-S4, R-S5, B-S4, B-S8, B-S12 |
-| Nothing: a lead-gen list or a lookalike search, no research | **List only: Sourcing** or **List only: Use case** | T3 | R-S7, R-S15, R-S16, B-S13, any bought or exported list |
+## Rules for every E1
+- **Greeting on its own line**, then **4 short paragraphs**, then `Best,` and `Artur` on separate lines. 70–110 words.
+- **First person.** Artur sends from his own account: "I built", never "we at Constants" or Artur in the third person.
+- **Say plainly it's a tool they run themselves.** They still do the outreach. Several early declines read our notes as a service that supplies people.
+- **One link in the body: the tracked free-to-try link** (`{{tracked_link}}` = landing page + `?r={{id}}`). No booking link in a cold email; a live run is booked from their reply. The footer's unsubscribe link is the only other link.
+- **Live search yes, promised results no.** "We can run it live together and find some hidden gems" is fine. "I'll find your next {{open_role}}", "I'll build your list" and result counts are not.
+- **No em dashes.** Plain text.
 
-If two apply, use the stronger one, in this order: Ask, Competitor, Post, New role, Funding, Hiring, List only. Set it on the Notion row's `Template`. T1 rows can also be `Custom (T1)` when the draft doesn't fit any template.
+## The 4 paragraphs
+1. **Personal:** their signal (posted role, post, competitor, new role, funding) or, with no signal, a line about their job.
+2. **What Constants is:** you describe who you need in a sentence and get the people with contact info, found by what they post and build.
+3. **Why it's worth a look, or what we offer back:** better than what they do now, or "send me the role and we'll run it live together".
+4. **The ask:** free to try, 1,000 credits, no card, with the link; and/or the live run.
 
-## Subjects (one per template, plus a backup)
-2–5 words, lowercase, no first name, no "quick question", no fake "re:". The first line of the email must pay off the subject. Rules and research: `copy-rules.md`.
+## Princeton overlay
+Only when the profile's education says Princeton University.
+- Greeting: `Hi {{first_name}}, fellow Tiger here.`
+- Subject: `from a fellow tiger` (backup `fellow tiger here`), instead of the template's subject.
+- Nothing else changes: never invent a shared class, dorm, club or professor.
 
-| Template | Subject | Backup | Example, filled in |
-|---|---|---|---|
-| New role | `congrats on the new role` | `first 90 days?` | congrats on the new role |
-| Funding | `congrats on the raise` | `hiring after the {{round}}?` | hiring after the series a? |
-| Hiring (recruiter) | `hiring a {{open_role}}?` | `{{open_role}} search?` | hiring a backend engineer? |
-| Hiring (BD) | `new SDRs?` · new market: `new market?` | `lists for the new reps?` | new SDRs? |
-| Post | `your post on {{post_topic}}` | `{{post_topic}}?` | your post on sourcing |
-| Competitor | `{{competitor}} alternative?` | `after {{competitor}}?` | seekout alternative? |
-| Ask (T1) | `your {{tool_type}} question` | `on your {{tool_type}} question` | your sourcing tool question |
-| List only: Sourcing | Recruiter `less time sourcing?` · BD `less time on lists?` | Recruiter `finding people faster?` · BD `lists still manual?` | less time sourcing? |
-| List only: Use case | `{{use_case_subject}}` | (once the use case is in) | — |
-| Custom (T1) | Written per person, same rules | | |
+## Formats
+`{{opening}}`, `{{pain}}`, `{{question}}`, `{{example_query}}` and `{{better_than}}` come from the template (next section).
 
-## Shape of every first email (E1)
-Two short paragraphs, then the sign-off. 50–80 words.
-
-1. **Them + what Constants is.** The signal line, the pain it usually brings, then the intro "I'm building Constants: you describe who you need in a sentence and get the people with contact info." (BD: "…and get the list with emails."), then "We can run a search live together and find some hidden gems."
-2. **One short ask + the booking link.** "Open to a 20-minute call…?" or "Worth a 20-minute look?", then "Grab any time here: {{booking_link}}", the only link.
-
-Then the sender's first name.
-
-**Voice: first person.** Every email goes out from the CPO's own account, so the CPO is "I", never the CPO in the third person.
-
-**Live search yes, promised results no.** The demo is 20 minutes where I show how Constants works and we run a search live together. We never promise a result for their role: no "I'll find your next {{open_role}}", "I'll build your list", "you keep the shortlist" or result counts. We haven't searched anything for them.
-
-**Adjust, don't rebuild.** Change the wording so it fits the person (their exact role, their market, their words from the post). Keep the shape, the intro, the demo line and the booking line.
-
----
-
-## New role
-**When:** they started a new role or were promoted in the last 90 days.
-
-Subject: `congrats on the new role`
-
-*Recruiter*
+### F1 Pain (signal, the pain it brings, what it is, why it's better, ask)
 > Hi {{first_name}},
 >
-> Congrats on the {{role_title}} role at {{company_name}}. The first months usually mean filling roles fast before there's a pipeline. I'm building Constants: you describe who you need in a sentence and get the people with contact info. We can run a search live together and find some hidden gems.
+> {{opening}} {{pain}}
 >
-> Open to a 20-minute call while you're setting things up? Grab any time here: {{booking_link}}
+> I built Constants: you describe who you need in a sentence and get the people with contact info. It finds them by what they post and build, not just their title. You still do the outreach.
 >
-> {{sender_first}}
+> {{better_than}}
+>
+> It's free to try, 1,000 credits and no card: {{tracked_link}}. Or reply with the role and we can run it live together and find some hidden gems.
+>
+> Best,
+> Artur
 
-*BD*
+### F2 Question (signal, a question, what it is, offer back, ask)
 > Hi {{first_name}},
 >
-> Congrats on the {{role_title}} role at {{company_name}}. The first months usually mean building a target list from scratch. I'm building Constants: you describe who you need in a sentence and get the list with emails. We can run a search live together and find some hidden gems.
+> {{opening}} {{question}}
 >
-> Open to a 20-minute call while you're setting things up? Grab any time here: {{booking_link}}
+> Asking because I built Constants. You describe who you need in a sentence, like "{{example_query}}", and get the people with contact info, found by what they post and build.
 >
-> {{sender_first}}
+> If you send me the role, we can run it live together and find some hidden gems. It's a tool you run yourself, so you still do the outreach.
+>
+> Or try it on your own, it's free (1,000 credits, no card): {{tracked_link}}
+>
+> Best,
+> Artur
 
-## Funding
-**When:** their company raised in the last 6 months.
-
-Subject: `congrats on the raise`
-
-*Recruiter*
+### F3 Example (signal, the search they'd type, what comes back, ask)
 > Hi {{first_name}},
 >
-> Saw {{company_name}} just closed its {{round}}. Growth usually means a lot of hiring at once, and sourcing becomes the bottleneck. I'm building Constants: you describe who you need in a sentence and get the people with contact info. We can run a search live together and find some hidden gems.
+> {{opening}}
 >
-> Open to a 20-minute call as you scale the team? Grab any time here: {{booking_link}}
+> I built Constants for searches like that. You'd type something like "{{example_query}}" and get the people back with contact info.
 >
-> {{sender_first}}
+> It finds them by what they post and build, not just their title, so you see who's actually doing the work. You still do the outreach.
+>
+> Free to try, 1,000 credits and no card: {{tracked_link}}. Happy to run one live with you too if you'd rather see it first.
+>
+> Best,
+> Artur
 
-*BD*
-> Hi {{first_name}},
->
-> Saw {{company_name}} just closed its {{round}}. Growth usually means bigger pipeline targets before there's a list to work from. I'm building Constants: you describe who you need in a sentence and get the list with emails. We can run a search live together and find some hidden gems.
->
-> Open to a 20-minute call as you scale outbound? Grab any time here: {{booking_link}}
->
-> {{sender_first}}
+**Rotation:** assign F1, F2, F3 in turn across the day's sends (`segment-and-prioritize`), and also rotate the wording of paragraph 2 and the ask line between the options under each format, so no two emails of the day are identical. Never rotate the facts.
 
-## Hiring
-**When:** recruiters: the company has open roles or is growing fast. BD: the company is hiring SDRs/BDRs, entering a new market, or looking for partners.
+## Templates (what fills the slots)
 
-*Recruiter* · Subject: `hiring a {{open_role}}?`
-> Hi {{first_name}},
->
-> Saw {{company_name}} is hiring a {{open_role}}. Roles like that usually take hours of searching before the first good conversation. I'm building Constants: you describe who you need in a sentence and get the people with contact info. We can run a search live together and find some hidden gems.
->
-> Open to a 20-minute call while the role is open? Grab any time here: {{booking_link}}
->
-> {{sender_first}}
+### Hiring (posted a role, or hiring)
+Subject: recruiter `hiring a {{open_role}}?` (backup `{{open_role}} search?`); BD `new SDRs?` (backup `lists for the new reps?`)
 
-*BD* · Subject: `new SDRs?`
-> Hi {{first_name}},
->
-> Saw {{company_name}} is hiring SDRs. New reps usually spend their first weeks building lists instead of selling. I'm building Constants: you describe who you need in a sentence and get the list with emails. We can run a search live together and find some hidden gems.
->
-> Open to a 20-minute call before they start? Grab any time here: {{booking_link}}
->
-> {{sender_first}}
+| Slot | Recruiter | BD (hiring SDRs) |
+|---|---|---|
+| opening | Saw you're hiring a {{open_role}}{{ in city}}. | Saw {{company_name}} is hiring SDRs. |
+| pain | Roles like that usually mean hours of searching before the first good conversation. | New reps usually spend their first weeks building lists instead of selling. |
+| question | How are you finding people for it, mostly LinkedIn search? | Who builds their lists, the reps or you? |
+| example_query | {{open_role}}s in {{city}} who've {{what_they_build}} | heads of ops at 20 to 200 person {{their_market}} companies posting about {{problem_they_solve}} |
+| better_than | Compared with title search, you see who's actually doing the work, so the shortlist is shorter and better. | Compared with filtering a database, you find people talking about the problem you solve right now. |
 
-BD, new market: subject `new market?`, first line "Saw {{company_name}} is moving into {{new_market}}. A new market usually means a list you don't have yet."
+### Post (posted about sourcing or prospecting pain)
+Subject: `your post on {{post_topic}}` (backup `{{post_topic}}?`). Paraphrase their post; never quote it at length.
 
-## Post
-**When:** they posted or commented about how hard sourcing or prospecting is. Mostly T1, so the user edits it.
+| Slot | Recruiter | BD |
+|---|---|---|
+| opening | Saw your post about {{post_topic}}. | Saw your post about {{post_topic}}. |
+| pain | That one is everywhere right now, especially for {{their_niche}} roles. | Most founders I talk to say the list is the slow part, not the writing. |
+| question | Is it the searching that eats the time, or getting contact info? | Is it finding the right people, or getting them to reply? |
+| example_query | {{their_niche}} candidates who post about {{skill}} and are open to new roles | {{buyer_title}}s posting about {{problem_they_solve}} this month |
+| better_than | It finds people by what they post and build, so you're not fishing in the same pool as every other recruiter. | It finds people who are posting about the problem right now, so you know why you're reaching out. |
 
-Subject: `your post on {{post_topic}}`
+### Competitor (complained about or compared a competitor)
+Subject: `{{competitor}} alternative?` (backup `after {{competitor}}?`). Paraphrase as something common; never point to their post.
 
-> Hi {{first_name}},
->
-> Your post about {{post_topic}} stuck with me, especially {{post_detail}}. I'm building Constants: you describe who you need in a sentence and get the people with contact info. We can run a search live together and find some hidden gems.
->
-> Worth a 20-minute look? Grab any time here: {{booking_link}}
->
-> {{sender_first}}
+| Slot | Recruiter | BD |
+|---|---|---|
+| opening | A lot of recruiters say {{competitor}} {{pain_paraphrase}}. | A lot of teams say {{competitor}} contacts are stale by the time they send. |
+| pain | Usually that means more hours on the same search. | Usually that means bounces and a lot of manual checking. |
+| question | Is that still the case for you? | Is that still the case for you? |
+| example_query | (from their niche, as in Post) | (from their market, as in Post) |
+| better_than | {{config better_than for that competitor}}. No need to switch to try it. | {{config better_than for that competitor}}. No need to switch to try it. |
 
-BD: "…and get the list with emails."
+### New role (started in the last 90 days)
+Subject: `congrats on the new role` (backup `first 90 days?`)
 
-## Competitor
-**When:** they complained about, compared or are trialing a competitor. Paraphrase it as something common in the market. **Never quote or point to their post or review.**
+| Slot | Recruiter | BD |
+|---|---|---|
+| opening | Congrats on the {{role_title}} role at {{company_name}}. | Congrats on the {{role_title}} role at {{company_name}}. |
+| pain | The first months usually mean filling roles before there's a pipeline. | The first months usually mean building a target list from scratch. |
+| question | What's the first role you're filling? | Who's the first list you're building? |
 
-Subject: `{{competitor}} alternative?`
+### Funding (company raised in the last 6 months)
+Subject: `congrats on the raise` (backup `hiring after the {{round}}?`)
 
-*Recruiter*
-> Hi {{first_name}},
->
-> A lot of recruiters say {{competitor}} {{pain_paraphrase}}. I'm building Constants: you describe who you need in a sentence and get the people with contact info. We can run a search live together and find some hidden gems.
->
-> Worth a 20-minute look next to {{competitor}}? Grab any time here: {{booking_link}}
->
-> {{sender_first}}
+| Slot | Recruiter | BD |
+|---|---|---|
+| opening | Saw {{company_name}} just closed its {{round}}. | Saw {{company_name}} just closed its {{round}}. |
+| pain | Growth usually means a lot of hiring at once, and sourcing becomes the bottleneck. | Growth usually means bigger pipeline targets before there's a list to work from. |
+| question | Which roles are you hiring for first? | Who's doing outbound as you grow? |
 
-*BD*
-> Hi {{first_name}},
->
-> A lot of BD teams say contacts from {{competitor}} are stale by the time they send. I'm building Constants: you describe who you need in a sentence and get the list with emails. We can run a search live together and find some hidden gems.
->
-> Worth a 20-minute look next to {{competitor}}? Grab any time here: {{booking_link}}
->
-> {{sender_first}}
+### List only: Sourcing (no signal; most of the list)
+Subject: recruiter `less time sourcing?` (backup `finding people faster?`); BD `less time on lists?` (backup `lists still manual?`). Princeton rows use the Princeton subject.
 
-Add `{{differentiator}}` only when config has a true one.
+The opening is about their job, true for anyone in it. **No claim about them or their company.** Rotate the opening (one per row):
 
-## Ask (T1 only: they asked which tool to use)
-Always drafted for the user to edit; never mass-sent. Answer first, Constants as one option among several; if Constants isn't a fit for what they asked, say so and stop.
-
-**Public reply (comment on their post), 2–4 sentences:**
-> Depends on {{the_thing_that_matters}}. For {{their_use_case}}: {{option_1}} if {{condition}}, {{option_2}} if {{condition}}. I'm building Constants for {{constants_fit}}, happy to show you how it works if that's useful.
-
-**Email (day 0–1).** Subject: `your {{tool_type}} question`
-> Hi {{first_name}},
->
-> Saw you asking about {{their_question_paraphrased}}. Short answer from someone who builds in the space: {{one_honest_line}}. We can run a search live together and find some hidden gems, so you have one more option to compare.
->
-> Worth a 20-minute look? Grab any time here: {{booking_link}}
->
-> {{sender_first}}
-
-## List only
-**When:** no signal and nothing researched: a lead-gen export, a bought list, or a lookalike search. **Don't look anything up for these rows.** The first line is about their job, true for anyone in it, and makes no claim about them or their company.
-
-There are two List only templates. Split a list-only batch between them, about half each, and set the row's `Template` to the one used, so `weekly-review` can compare them.
-
-### List only: Sourcing
-The problem everyone in the job has: finding the people takes too long.
-
-*Recruiter* · Subject: `less time sourcing?`
-> Hi {{first_name}},
->
-> Sourcing is usually the slowest part of filling a role: hours of searching, then guessing at emails. I'm building Constants: you describe who you need in a sentence and get the people with contact info. We can run a search live together and find some hidden gems.
->
-> Open to a 20-minute call to see it? Grab any time here: {{booking_link}}
->
-> {{sender_first}}
-
-*BD* · Subject: `less time on lists?`
-> Hi {{first_name}},
->
-> Building a prospect list usually means hours in a database, then emails that bounce. I'm building Constants: you describe who you need in a sentence and get the list with emails. We can run a search live together and find some hidden gems.
->
-> Open to a 20-minute call to see it? Grab any time here: {{booking_link}}
->
-> {{sender_first}}
-
-Rotate the first line so a batch isn't identical (one per row):
-- Recruiter: "Most of a recruiter's week seems to go into finding people, not talking to them." · "Good candidates are easy to describe and slow to find."
-- BD: "Most of the time in outbound seems to go into deciding who to contact, not contacting them." · "A list of 50 real decision-makers usually takes longer to build than it should."
+| Slot | Recruiter | BD |
+|---|---|---|
+| opening (rotate) | Sourcing is usually the slowest part of filling a role. · Good candidates are easy to describe and slow to find. · Most of a recruiter's week seems to go into finding people, not talking to them. | Building a prospect list usually takes longer than writing the emails. · A list of 50 real decision-makers usually takes longer to build than it should. · Most of outbound seems to be deciding who to contact. |
+| pain | Hours of searching, then guessing at emails. | Hours in a database, then emails that bounce. |
+| question | Is that true for you too, or is it something else? | Is that true for you too, or is it something else? |
+| example_query | senior backend engineers in NYC who've shipped payments systems | heads of ops at 20 to 200 person logistics companies posting about manual scheduling |
 
 ### List only: Use case (framework, not ready to send)
-A different angle from Sourcing: it doesn't open on a pain. It opens on **one specific thing they could do with Constants** that they probably don't do today, then shows how in one line. **The use case itself is still TODO**: the user will supply it. Until the slots below are filled in here, don't assign this template; use List only: Sourcing.
+A different angle from Sourcing: it opens on **one specific thing they could do with Constants** that they probably don't do today. **The use case is still TODO** (the user will supply it). Until the slots are filled here and in config `product.use_cases`, don't assign it.
 
-Subject: `{{use_case_subject}}` (2–5 words, lowercase, names the outcome, e.g. `{{outcome}} in one search?`)
+Subject: `{{use_case_subject}}` (2 to 5 words, lowercase, names the outcome)
 
 > Hi {{first_name}},
 >
-> One thing {{persona_plural}} can do with Constants that a database can't: {{use_case}}. {{use_case_how}}
+> One thing {{persona_plural}} can do with Constants that a database can't: {{use_case}}.
 >
-> I'm building it, and I'd like to show you on a real example; we can run it live together and find some hidden gems. Worth 20 minutes? Grab any time here: {{booking_link}}
+> {{use_case_how}}
 >
-> {{sender_first}}
+> It's a tool you run yourself, and we can run it live together on a real example and find some hidden gems.
+>
+> Free to try, 1,000 credits and no card: {{tracked_link}}
+>
+> Best,
+> Artur
 
-How it differs from Sourcing: no pain line, the use case comes first, the intro moves to paragraph 2, and the ask is about seeing the use case.
+| Slot | What it is |
+|---|---|
+| `{{use_case}}` | The use case in a few words (from config) |
+| `{{use_case_how}}` | One sentence: what they type and what they get back |
+| `{{use_case_subject}}` | The subject, per `copy-rules.md` |
 
-What each slot needs:
-| Slot | What it is | Rule |
-|---|---|---|
-| `{{persona_plural}}` | "recruiters" or "BD teams" | From the row's Persona |
-| `{{use_case}}` | The use case in a few words | Must be in config `product.use_cases`; no invented customers or numbers |
-| `{{use_case_how}}` | One sentence: what they type and what they get back | Concrete, e.g. the actual sentence they'd describe; no result counts |
-| `{{use_case_subject}}` | The subject | Subject rules in `copy-rules.md` |
-
-Once filled in: add a second wording of the first line to rotate, add the use case to config (`product.use_cases`), and start splitting list-only batches about half and half.
-
-If a list-only row also doesn't fit the ICP well (score under 10, no buyer title), don't send. Mark it `Disqualified` with reason "low fit".
+## A filled example (Princeton, Hiring, F2)
+> Subject: from a fellow tiger
+>
+> Hi Dana, fellow Tiger here.
+>
+> Saw you're hiring a founding ML engineer in NYC. How are you finding people for it, mostly LinkedIn search?
+>
+> Asking because I built Constants. You describe who you need in a sentence, like "ML engineers in NYC who've shipped an LLM product", and get the people with contact info, found by what they post and build.
+>
+> If you send me the role, we can run it live together and find some hidden gems. It's a tool you run yourself, so you still do the outreach.
+>
+> Or try it on your own, it's free (1,000 credits, no card): constants.io/people-search?r=e12
+>
+> Best,
+> Artur
+>
+> ---
+> Artur · Constants · {physical address}
+> Don't want these emails? Unsubscribe
 
 ---
 
-## Follow-ups (the same for every template)
+## Follow-ups (the lifecycle)
 
-### Recruiter
-- **E2 (+3 business days, same thread, no new subject, a new reason):**
-  > Hi {{first_name}},
-  >
-  > One more reason it might be worth a look: filling roles faster without adding sourcer hours. {{proof_point}}.
-  >
-  > Happy to show you how it works in 20 minutes: {{booking_link}}
-- **E3 breakup (+7 business days after E2, new thread):**
-  > subject: last note
-  >
-  > Hi {{first_name}},
-  >
-  > Last note from me. Is this a no, a not-now, or should I talk to someone else about sourcing?
-  >
-  > If it's a yes after all: {{booking_link}}
+A sequence stops **the moment** any of these happens: a reply (any kind), a decline, a demo booked, a signup, a bounce or an unsubscribe. Then it follows the branch below instead.
 
-### BD
-- **E2 (+3 business days, same thread, a new reason):**
-  > Hi {{first_name}},
-  >
-  > One more reason it might be worth a look: more first conversations each week from the same hours. {{proof_point}}.
-  >
-  > Happy to show you how it works in 20 minutes: {{booking_link}}
-- **E3 breakup (+7 business days after E2, new thread):**
-  > subject: last note
-  >
-  > Hi {{first_name}},
-  >
-  > Last note from me. Is this a no, a not-now, or should I talk to someone else about prospect lists?
-  >
-  > If it's a yes after all: {{booking_link}}
+| Step | When | Who gets it | What it says |
+|---|---|---|---|
+| **E1** | Day 0, 9 AM to 2 PM their time | Everyone | Template × format (above) |
+| **E2a · Clicked, no signup** | +3 business days, same thread | Opened the tracked link, didn't sign up | Offer a sample: "Saw you had a look. Happy to run a quick search for your {{open_role\|current role}} and send you 2 or 3 people, so you can judge the results." T1 only, and only with your OK (it spends credits) |
+| **E2b · No click** | +3 business days, same thread | Everyone else | A new angle, no link (it's already in the thread): a short question or the other format's paragraph 3 |
+| **E3 · Breakup** | +7 business days after E2, new thread, subject `last note` | No reply yet | "Last note from me. Is this a no, a not-now, or is someone else the right person for sourcing / lists?" Then the link once, for a late yes |
+| **Welcome** | Next business day after a signup | Signed up | "Saw you signed up. If you want, send me the role and I'll run it with you live." No pitch, no more emails after |
+| **Demo booked** | — | Booked | Stop. The calendar tool sends the reminder |
 
-If `{{proof_point}}` is still TODO in config, drop that sentence rather than invent one.
+E2b wording:
+- Recruiter: "One more thought: it works best for roles where good people show their work online, like engineering, ML, GTM or founders. Is that the kind you hire for?"
+- BD: "One more thought: it works best when your buyers post about the problem you solve. Is that true in your market?"
 
-A follow-up never repeats E1 and is never "just bumping this". It adds one of: a new data point, a different angle, or an easy out ("If this isn't a priority right now, just say so and I won't follow up again"). The breakup is the easy out.
+E3:
+> subject: last note
+>
+> Hi {{first_name}},
+>
+> Last note from me. Is this a no, a not-now, or should I talk to someone else about {{sourcing|prospect lists}}?
+>
+> If it's a yes after all: {{tracked_link}}
+>
+> Best,
+> Artur
 
-## Adding or changing a template
-- **New template:** start from a signal we can detect, not a feature. Same shape as above. Add it to the "Which template" table and as a `Template` option in Notion.
+Never "just bumping this". Don't repeat the credits or the link inside a thread where they already are.
+
+## Adding or changing
+- **New template:** start from a signal we can detect, fill the same slots, add it to `segment-and-prioritize` and config.
+- **New format:** replace the worst format only after each has 100+ sends (`results.md`); keep at most 3 running.
 - **Changing one:** edit it here and note the date under its heading, so `weekly-review` compares before and after.
 
-Variables: `{{first_name}}`, `{{company_name}}`, `{{role_title}}`, `{{round}}`, `{{open_role}}`, `{{new_market}}`, `{{post_topic}}`, `{{post_detail}}`, `{{competitor}}`, `{{pain_paraphrase}}`, `{{tool_type}}`, `{{use_case_hook}}`, `{{use_case_line}}`, `{{use_case_subject}}`, `{{sender_first}}`, `{{booking_link}}` (every email), `{{time_1}}`, `{{time_2}}` (replies only). Every variable needs a fallback that still reads naturally, e.g. `{{round|new round}}`; a row missing a required variable with no fallback is skipped.
+Variables: `{{first_name}}`, `{{company_name}}`, `{{open_role}}`, `{{city}}`, `{{role_title}}`, `{{round}}`, `{{post_topic}}`, `{{their_niche}}`, `{{competitor}}`, `{{pain_paraphrase}}`, `{{example_query}}`, `{{tracked_link}}`, `{{id}}`. Every one needs a fallback that still reads naturally (`{{ in city}}` disappears when blank); a row missing a required one with no fallback is skipped, never sent with a blank.
 
 ---
 
-## LinkedIn
-LinkedIn notes, DMs and comments live in the LinkedIn repo ([outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills)) (`linkedin-messages`), with the same intro line and the same rule: a live search together, never a promised result.
+## Technical: footer, tracking and unsubscribe
+Set once in the sending tool; full rules in `sending-guardrails` section 9.
+
+**Footer (every email: E1, E2, E3, welcome), added by the sending tool under the signature:**
+```
+Artur · Constants · {physical address}
+Don't want these emails? Unsubscribe
+```
+"Unsubscribe" is the tool's one-click unsubscribe link, plus the one-click `List-Unsubscribe` headers. Anyone who unsubscribes is stopped and put on do-not-contact the same day.
+
+**Tracking:**
+- **Open rate** = opened / sent, from the open pixel on our custom tracking domain. A deliverability check only (Apple Mail inflates it).
+- **Reply rate** = human replies / sent. With positive replies, signups and demos, this is what decides which format and template win.
+- **Clicks** = people who opened the tracked link (`?r=ID`).

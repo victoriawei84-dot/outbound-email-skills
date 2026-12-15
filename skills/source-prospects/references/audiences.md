@@ -1,0 +1,52 @@
+# Audiences (Constants queries)
+
+Run in this order. Each audience has one **list query** (who they are) and **signal queries** (who in that group did something recently). Defaults per search: `max_results: 20`, `max_credits: 20`. Write queries the way you'd brief a sourcer and change one thing at a time when tuning.
+
+Who we target: solo recruiters and small teams (50 or fewer), founders hiring for their own team, and small B2B teams doing their own prospecting. Bigger teams already pay for enterprise tools. Over 200 employees is Disqualified.
+
+## 1. Princeton recruiters (first)
+| ID | Kind | Constants query |
+|---|---|---|
+| P-R | List | `Recruiters, sourcers, recruiting agency owners and founders who do their own hiring, in the US, at companies with 50 or fewer employees, who studied at Princeton University` |
+| P-R-role | Signal | `Princeton University alumni in the US who are recruiters or founders and posted on LinkedIn in the last 14 days about a specific role they're hiring for` |
+| P-R-pain | Signal | `Princeton University alumni who are recruiters or founders posting in the last 30 days that a role is hard to fill, still open, or that sourcing takes too long` |
+
+## 2. Princeton BD
+| ID | Kind | Constants query |
+|---|---|---|
+| P-B | List | `Princeton University alumni in the US who are founders, heads of sales or growth, or business development leads at B2B companies with 50 or fewer employees` |
+| P-B-pain | Signal | `Princeton University alumni who are founders or sales leaders posting in the last 30 days about finding first customers, prospecting, or building lead lists` |
+| P-B-sdr | Signal | `Princeton University alumni who are founders or heads of sales posting in the last 30 days that they're hiring SDRs or BDRs` |
+
+## 3. Recruiters (everyone else)
+| ID | Kind | Constants query |
+|---|---|---|
+| R-indie | List | `Independent, freelance, fractional and contract recruiters and sourcers in the US who work for themselves or run a one-person recruiting firm` |
+| R-agency | List | `Owners and recruiters at US recruiting agencies with 1 to 50 employees` |
+| R-role | Signal | `Recruiters and founders in the US at companies with 50 or fewer employees posting on LinkedIn in the last 14 days about a specific role they're hiring for` |
+| R-open | Signal | `Recruiters and hiring managers posting in the last 14 days that a role is still open, reposted, or has been open for months` |
+| R-pain | Signal | `Recruiters posting in the last 14 days about how hard sourcing is: not enough qualified candidates, the same candidates in every search, Boolean fatigue, low InMail replies, or emails that bounce` |
+| R-tool | Signal | `Recruiters posting in the last 14 days that LinkedIn Recruiter, hireEZ, SeekOut, Juicebox or ContactOut is too expensive, inaccurate or not worth it` |
+
+## 4. BD (everyone else)
+| ID | Kind | Constants query |
+|---|---|---|
+| B-founder | List | `Founders and heads of sales at US B2B startups with 50 or fewer employees that sell to businesses` |
+| B-pain | Signal | `Founders, sales and BD people posting in the last 14 days about how hard prospecting is: building lead lists by hand, can't find the decision-maker, or contact data that bounces` |
+| B-sdr | Signal | `Founders and heads of sales at US B2B startups with 50 or fewer employees posting this month that they're hiring SDRs or BDRs` |
+| B-tool | Signal | `People posting in the last 14 days that Apollo, ZoomInfo, Lusha or Seamless.ai data is outdated, bouncing or too expensive` |
+
+## Signal → template
+| Signal found | Template |
+|---|---|
+| Posted a specific role, role still open, hiring SDRs | Hiring |
+| Posted sourcing or prospecting pain | Post |
+| Complained about a competitor | Competitor |
+| New in role (from the profile) | New role |
+| Company just raised (from the profile or company) | Funding |
+| Nothing | List only |
+
+## Keeping it healthy
+- **Retune** a query with under 50% relevant results (log it in Search quality with the date).
+- **Move on** to the next audience when a list query brings under 5 new people in 3 runs.
+- **Recruiters with a named open role convert best.** In Artur's LinkedIn data (Nov 30 to Dec 14, 2026), notes that named the person's search from this week brought 3 signups within hours; a list-based batch with no named search brought none. So run the `-role` signal queries every time.

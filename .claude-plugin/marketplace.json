@@ -5,7 +5,7 @@
     {
       "name": "constants-outbound",
       "source": "./",
-      "description": "Constants.io cold outbound workflow skills (sourcing, segmentation, copy, guardrails, replies, Notion tracker)."
+      "description": "Constants mass cold email skills (Constants sourcing, Princeton first, T1/T2, template x format emails, ramp and guardrails, replies, Google Sheet tracker)."
     }
   ]
 }

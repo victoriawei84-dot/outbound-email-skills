@@ -1,47 +1,44 @@
 ---
 name: outbound-run
-description: Start here. Orchestrates the whole Constants outbound workflow end to end (source, dedupe and enrich, segment, write, send within guardrails, handle replies, update Notion, weekly review) and tells you which step to run next. Use when someone says "run outbound", "start a new batch", "what should I do today in outbound", or invokes /outbound-run.
+description: Start here. Runs the Constants email outbound end to end (source with Constants, Princeton alumni first; dedupe; rank into T1 and T2; write template × format emails; send inside the ramp and the 9 AM to 2 PM window; handle replies; sync the Google Sheet tracker; weekly review) and tells you which step is next. Use when someone says "run outbound", "start a new batch", "what should I do today in email", or invokes /outbound-run.
 ---
 
 # Outbound run (orchestrator)
 
-This skill doesn't do the work itself. It checks where things stand and runs the right step skill, in order, stopping for a human at the gates.
+This skill doesn't do the work itself. It checks where things stand and runs the right step skill, in order, stopping for the user at the gates.
 
 ## 0. Pre-checks (every run)
-1. Read `config/outbound.config.yaml`. If `demo.booking_link`, `sender.name` (the CPO) or `sender.physical_address` is still `TODO`, **stop before any copy or sending step** and ask for it. Sourcing and scoring can still run.
-2. Run `scripts/send_plan.py inboxes.csv`. If no inbox is `active` and past warmup, sending steps are off. Say how many days until the first inbox clears warmup.
-3. Read the latest Weekly review row and carry over any open decision.
+1. Read `config/outbound.config.yaml`. If `sender.physical_address`, `cta.landing_pages` or `tracker.url` is still `TODO`, **stop before any sending step** and ask for it. Sourcing, ranking and drafting can still run.
+2. `python3 scripts/send_plan.py inboxes.csv --first-send …` for today's limit (10 a day in weeks 1–2). If no inbox is warm, sending is off; say when it will be.
+3. Read the last Runs row and the Learnings tab; carry over any open decision.
 
 ## 1. Pick the mode
-
 | The user says / the situation | Run |
 |---|---|
-| "new batch", or the T1+T2 queue has fewer than 3 days of work | full pipeline: steps 2–7 |
-| "what's today", or a weekday morning | the daily rhythm (below) |
+| "new batch", or fewer than 3 days of approved emails queued | full pipeline: steps 2–7 |
+| "what's today", or a weekday morning | the daily rhythm |
 | a pasted reply, or "handle replies" | `reply-handling` → `tracker-sync` |
 | Monday, or "what's working" | `weekly-review` |
-| emails landing in spam, or bounces spiking | `sending-guardrails`, pause triggers first |
+| emails landing in spam, bounces rising | `sending-guardrails`, pause triggers first |
 
-## 2–7. Full pipeline (each step is its own skill; read it before running it)
-
-| # | Skill | Human gate after it |
+## 2–7. Full pipeline
+| # | Skill | Gate |
 |---|---|---|
-| 2 | `source-prospects`: the daily Constants signal run (searches, evidence check, work emails, rows into Notion) + per-signal monitoring | Glance at the signal report; a signal with 0 new for 7 runs gets retuned |
-| 3 | `dedupe-enrich`: `dedupe.py`, then the email waterfall and verification | — |
-| 4 | `segment-and-prioritize`: `score.py`, then write rows to Email (and LinkedIn for T1/T2) as `Qualified` | Glance at the T1 list and its reasons |
-| 5 | `write-outreach`: a personalized E1 for every person; T1 also gets a 5-minute social research card and a brief; T2/T3 get the template for their signal, in batches | **You review, edit and send each T1** · T2 and T3: **you approve the batch launch** (no per-email review) |
-| 6 | `sending-guardrails`: pre-flight checklist, `send_plan.py` budget, staged launch | **The human launches** the batch in the sending tool |
-| 7 | `tracker-sync`: rows → `Queued` / `In sequence` | — |
+| 2 | `source-prospects`: Constants list + signal searches by audience (Princeton recruiters → Princeton BD → recruiters → BD), emails, rows into the tracker | — |
+| 3 | `dedupe-enrich`: against the email tracker, Artur's tracker, the CRM sheet, users, do-not-contact; verify emails | — |
+| 4 | `segment-and-prioritize`: rank; T1 = Princeton or posted a role; T2 = the rest; template, format, batch | Glance at the T1 list |
+| 5 | `write-outreach`: E1 per person (template × format × Princeton), follow-ups loaded | **You approve each T1 email · you approve each T2 batch** |
+| 6 | `sending-guardrails`: pre-flight, today's ramp limit, window | Sends start only after the approval above; T2 then goes automatically |
+| 7 | `tracker-sync`: rows → `In sequence` | — |
 
-Never skip a gate, and never send on the user's behalf without an explicit go-ahead for that batch.
+Never skip a gate. Claude never sends without the user's approval for that specific batch or email.
 
-## Daily rhythm (about 90 minutes of human time)
-1. **Health (5 min):** inbox stats → apply the pause rules → `send_plan.py` for today's budget.
-2. **Replies (3× a day):** `reply-handling`. Positives first, answered within 30 minutes.
-3. **T1 queue:** open the Notion view "T1 review queue", edit today's 10–15 drafts and send them. Tool-recommendation askers first.
-4. **Launch approvals:** any T2/T3 batch waiting for launch. Read the summary and samples, then approve.
-5. **LinkedIn (15–20 min):** `/linkedin-run` from the LinkedIn repo ([outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills)).
-6. **End of day:** `tracker-sync` reconcile.
+## Daily rhythm (about 30 minutes of your time)
+1. **Health (2 min):** bounces, complaints, pauses; today's limit.
+2. **Replies (2–3× a day):** `reply-handling`. Positives first, within 30 minutes.
+3. **T1 review:** read and approve today's T1 drafts (Princeton, posted a role).
+4. **T2 approval:** any batch waiting. Read the summary and 5 samples, approve or drop names.
+5. **End of day:** `tracker-sync` (sends, clicks, signups, demos; stop what must stop; Runs row).
 
 ## Output of every run
-A short status covering what ran, the counts, what's waiting on the human (approvals, T1 to write, replies to answer), anything paused, and the next step.
+What ran, the counts, today's limit and how much of it is used, what's waiting on you (T1 drafts, batch approvals, replies), anything paused, and the next step.

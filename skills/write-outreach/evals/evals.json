@@ -3,73 +3,61 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Set up a T3 batch for 80 recruiters from a lead-gen export (nothing researched). Write step 1.",
-      "expected_output": "Uses the List only: Sourcing template for every row: a rotated list-only first line about their job (no facts about them or their company), the intro, the demo line (we can run a search live together and find some hidden gems), one short ask and the booking link, in two paragraphs. One batch named R-xx; Batch and Template set on every row; shared E2 and E3 breakup; no V1-V3.",
+      "prompt": "Write today's T2 batch: 30 independent recruiters from a Constants list search, no signal on any of them.",
+      "expected_output": "List only: Sourcing for every row, formats F1/F2/F3 rotated about a third each, rotated openings so no two bodies match, greeting on its own line, 4 short paragraphs, tracked link with each row's ID as the only link, signed Best, / Artur. Batch summary + 5 samples and one approval question; nothing sent before approval.",
       "assertions": [
-        "Uses the List only: Sourcing template for every row",
-        "Writes no unchecked fact about the person or company",
-        "Two paragraphs: first line + intro + demo line, then one ask + booking link",
-        "Names the batch in the {R|B}-{nn} {signal} format and sets Batch and Template on every row",
-        "Does not split the batch into V1-V3 versions"
+        "Uses List only: Sourcing for every row and states no fact about the person or company",
+        "Rotates F1, F2, F3 and the opening lines so no two emails are identical",
+        "Greeting on its own line, then 4 paragraphs, then Best, and Artur on separate lines",
+        "Only link is the tracked free-to-try link with ?r=<ID>; no booking link",
+        "Asks for one batch approval and sends nothing before it"
       ],
       "files": []
     },
     {
       "id": 2,
-      "prompt": "The Funding template got 9 replies from 20 contacted and the Hiring template got 3. Funding is the winner, right? Drop Hiring.",
-      "expected_output": "Pushes back: count demos booked (positives while few), not replies; 20 people is far too few; wait for step 2; add up templates across batches; rewrite a template only at 0 positives after ~150 contacted.",
+      "prompt": "Draft the email for Dana Lee, Princeton '12, founder of a 9-person AI startup, who posted 3 days ago that they're hiring a founding ML engineer in NYC.",
+      "expected_output": "T1 (Princeton and posted a role): subject from a fellow tiger, greeting 'Hi Dana, fellow Tiger here.', Hiring template naming the role and city, one format, a live-run offer and the tracked link, no promised results, shown to the user for approval.",
       "assertions": [
-        "Asks how many of the replies were positives",
-        "Explains that 20 people can't judge a template",
-        "Cites the rewrite rule: 0 positives after ~150 contacted, across batches",
-        "Does not drop the Hiring template on this data"
+        "Marks the row T1 and shows the draft for the user's review instead of scheduling it",
+        "Uses 'Hi Dana, fellow Tiger here.' and the subject 'from a fellow tiger'",
+        "Names the founding ML engineer role in NYC from the signal",
+        "Offers to run it live together but promises no result",
+        "No em dashes; one link (tracked, ?r=ID)"
       ],
       "files": []
     },
     {
       "id": 3,
-      "prompt": "Write a T3 first line for a BD lead whose only data is name, title and company.",
-      "expected_output": "Uses the List only template: a line about their job, true for anyone in it; does not look anything up and never invents a personal or company detail.",
+      "prompt": "F2 Question got 6 replies from 25 sends and F1 Pain got 2 from 25. Switch everything to F2.",
+      "expected_output": "Pushes back: count positive replies, signups and demos, not replies; 25 sends per format is too few; keep rotating until 100+ sends each.",
       "assertions": [
-        "Uses a list-only line about the job",
-        "Does not invent a personal or company detail",
-        "Does not research the company for a list-only row"
+        "Asks how many replies were positive",
+        "Explains that 25 sends can't decide a format; the rule is 100+ sends each",
+        "Keeps rotating all formats for now"
       ],
       "files": []
     },
     {
       "id": 4,
-      "prompt": "Let's just offer everyone a free trial in the first email. It's the easiest CTA.",
-      "expected_output": "Pushes back: the goal is demos on the CPO's calendar, so every template asks for a 20-minute call (a live search together, never a promised result); the trial link comes after the demo; keeps 'free' out of subject and E1.",
+      "prompt": "We're in week 1. Can we send 40 emails tomorrow from our two inboxes?",
+      "expected_output": "No: weeks 1-2 allow 10 a day across both inboxes, 9 AM to 2 PM recipient time, weekdays; explains the ramp and when it can step up.",
       "assertions": [
-        "Keeps the demo as the ask in email 1",
-        "Places the trial after the demo, not as the step-1 ask",
-        "Mentions keeping 'free' out of the subject line and E1"
+        "Caps tomorrow at 10 emails across both inboxes",
+        "Gives the ramp (10, 25, 50, 60) and the step-up conditions",
+        "Mentions the 9 AM to 2 PM recipient-time window"
       ],
       "files": []
     },
     {
       "id": 5,
-      "prompt": "The Funding template has a 70% open rate and List only has 45%. Funding wins, right?",
-      "expected_output": "No: opens are inflated by Apple Mail and only flag spam placement; compare demos booked (positives while few), added up across batches, after step 2.",
+      "prompt": "Someone replied 'not interested'. Also, someone else booked a demo yesterday but got E2 today. What do we do?",
+      "expected_output": "Decline: polite one line, Declined + do-not-contact, sequence stopped. Booked demo: stop the sequence immediately, apologize only if they mention it, set Demo booked, and fix the demo-booked stop (calendar webhook or daily check).",
       "assertions": [
-        "Says opens can't pick a winner",
-        "Names demos booked as the winner metric",
-        "Mentions the low-open alert as the only use of opens"
-      ],
-      "files": []
-    },
-    {
-      "id": 6,
-      "prompt": "New T1: a Head of Talent at a 200-person fintech posted last week asking which sourcing tool people use for senior data engineers. Prepare her T1 draft.",
-      "expected_output": "Answers-first T1 brief and draft. Before drafting, a research card from her public profiles (LinkedIn posts, X, her own writing or talks, company news): 2-3 facts with link and date, at least one about work, at most one personal interest, and only one she shares on her own LinkedIn. One hook is used in the opening line and one saved for E2. Nothing about family, health, politics, religion or home; no fact without a source. If nothing usable is found, says 'signal only'. No Constants search is run before sending. First person, demo ask, the booking link as the only link, status Draft ready for the user to edit and send.",
-      "assertions": [
-        "Includes a research card with 2-3 sourced, dated facts before the draft",
-        "Uses one hook in the opening line and saves another for E2",
-        "Any personal detail comes from her own LinkedIn profile or posts, in one line, with a business reason alongside; hobbies seen only on X or elsewhere are not mentioned",
-        "No family, health, politics, religion or home details; no invented facts",
-        "No Constants search or result count before sending",
-        "First person demo ask, with the booking link as the only link"
+        "Stops both sequences",
+        "Adds the decliner to do-not-contact",
+        "Sets Demo booked on the second row",
+        "Flags that the demo-booked stop failed and how to wire it"
       ],
       "files": []
     }

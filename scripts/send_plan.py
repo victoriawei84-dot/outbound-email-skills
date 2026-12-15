@@ -1,69 +1,75 @@
 #!/usr/bin/env python3
-"""Daily send budget from inbox warmup state (the sending-guardrails skill's limits, as code).
+"""Today's email limit from the ramp and inbox warmup (the sending-guardrails skill's limits, as code).
 
 Usage:
-    python3 scripts/send_plan.py INBOXES.csv [--today YYYY-MM-DD] [--leads N] [--cap 25]
+    python3 scripts/send_plan.py INBOXES.csv [--first-send YYYY-MM-DD] [--today YYYY-MM-DD] [--leads N]
 
 INBOXES.csv columns: inbox, domain, warmup_start (YYYY-MM-DD), status (active|paused|burned)
-Prints today's allowed new cold sends per inbox, the total, and how long N leads take
-through a 3-email sequence (E1, E2, breakup). Standard library only.
+The ramp is per day across all inboxes, by week since the first cold send:
+weeks 1-2: 10, weeks 3-4: 25, weeks 5-6: 50, week 7+: inboxes x 30.
+An inbox sends nothing until it has 14 days of warmup. Standard library only.
 """
 import csv
 import math
 import sys
 from datetime import date, datetime
 
-# ramp: (min days since warmup start, max cold sends/day)
-RAMP = [(0, 0), (14, 5), (21, 10), (28, 20), (35, None)]  # None = full cap
-MAX_INBOXES_PER_DOMAIN = 2
-STEPS = 3
-FIRST_TOUCH_SHARE = 0.4  # keep ~40% of daily volume for new E1s, the rest for follow-ups
-
-
-def allowed(days, cap):
-    out = 0
-    for min_days, limit in RAMP:
-        if days >= min_days:
-            out = cap if limit is None else min(limit, cap)
-    return out
+RAMP = [(0, 10), (14, 25), (28, 50)]  # (days since first send, max per day, all inboxes)
+PER_INBOX_CEILING = 30
+WARMUP_DAYS = 14
+STEPS = 3  # E1, E2, E3
+FIRST_TOUCH_SHARE = 0.4
 
 
 def main(argv):
-    args, today, leads, cap = [], date.today(), None, 25
+    args, today, first, leads = [], date.today(), None, None
     it = iter(argv)
     for a in it:
         if a == "--today":
             today = datetime.strptime(next(it), "%Y-%m-%d").date()
+        elif a == "--first-send":
+            first = datetime.strptime(next(it), "%Y-%m-%d").date()
         elif a == "--leads":
             leads = int(next(it))
-        elif a == "--cap":
-            cap = min(int(next(it)), 30)  # hard ceiling: never above 30/inbox/day
         else:
             args.append(a)
     if not args:
         print(__doc__)
         return 1
-    per_domain, total, rows = {}, 0, []
+    ready = []
     with open(args[0], newline="", encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
-            per_domain[r["domain"]] = per_domain.get(r["domain"], 0) + 1
-            start = datetime.strptime(r["warmup_start"], "%Y-%m-%d").date()
-            days = (today - start).days
-            n = allowed(days, cap) if r.get("status", "active").strip().lower() == "active" else 0
-            rows.append((r["inbox"], days, r.get("status", "active"), n))
-            total += n
-    print(f"{'inbox':38} {'warmup days':>11} {'status':>8} {'cold/day':>8}")
-    for inbox, days, status, n in rows:
-        print(f"{inbox:38} {days:>11} {status:>8} {n:>8}")
-    sending = sum(1 for _, _, _, n in rows if n > 0)
-    new_leads = min(int(total * FIRST_TOUCH_SHARE), sending * 10)  # inbox-set ceiling: inboxes x 10
-    print(f"\nTotal cold sends allowed today: {total}  (set new leads/day to: {new_leads}; inbox-set ceiling {sending} x 10)")
-    for d, c in per_domain.items():
-        if c > MAX_INBOXES_PER_DOMAIN:
-            print(f"WARNING: {d} has {c} inboxes; max is {MAX_INBOXES_PER_DOMAIN}")
-    if leads and total:
-        days_needed = math.ceil(leads * STEPS / total)
-        print(f"{leads} leads x {STEPS} steps = {leads * STEPS} sends -> ~{days_needed} sending days at today's capacity")
+            days = (today - datetime.strptime(r["warmup_start"], "%Y-%m-%d").date()).days
+            ok = r.get("status", "active").strip().lower() == "active" and days >= WARMUP_DAYS
+            print(f"{r['inbox']:38} warmup {days:>3} days  {'ready' if ok else 'not ready'}")
+            if ok:
+                ready.append(r["inbox"])
+    if not ready:
+        print("\nNo inbox is ready: 0 cold emails today.")
+        return 0
+    ceiling = len(ready) * PER_INBOX_CEILING
+    if first is None or today < first:
+        limit, week = RAMP[0][1], 1
+    else:
+        d = (today - first).days
+        week = d // 7 + 1
+        limit = ceiling
+        for start, cap in RAMP:
+            if d >= start:
+                limit = cap
+        if d >= 42:
+            limit = ceiling
+    limit = min(limit, ceiling)
+    if today.weekday() >= 5:
+        print("\nWeekend: no sends today.")
+        return 0
+    print(f"\nWeek {week} of sending. Max today: {limit} emails across {len(ready)} inboxes "
+          f"(~{math.ceil(limit / len(ready))} each), 9 AM to 2 PM recipient time.")
+    print(f"Follow-ups due today go first; new E1s fill the rest (in steady state about "
+          f"{int(limit * FIRST_TOUCH_SHARE)} new E1s a day).")
+    print("Step up next week only if bounces < 2%, no complaints, replies still coming in.")
+    if leads:
+        print(f"{leads} people x {STEPS} emails = {leads * STEPS} sends -> ~{math.ceil(leads * STEPS / limit)} sending days at today's limit")
     return 0
 
 

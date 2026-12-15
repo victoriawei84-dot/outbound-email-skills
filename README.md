@@ -1,48 +1,47 @@
-# Outbound-email-skills 
-These are Claude Code skills for running cold outbound for B2B SaaS company. The product is people search; the buyers are **recruiters** and **business development** people. The goal is as many demos as possible on the CPO's calendar. Emails go out from the CPO's account, so all copy is in the first person, without burning sending domains.
+# Outbound-email-skills
+Claude Code skills for Constants' **mass cold email**: people who fit by background and title, most of whom haven't posted anything. We start with **Princeton alumni** (the sender, Artur, is one), then the rest of the ICP: recruiters first, then BD. Emails go out from Artur's account in the first person. The goal is positive replies, signups through a tracked free-to-try link, and live runs booked.
 
-LinkedIn outreach has its own repo: [outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills). Both write to the same Notion workbook: one **Outbound** page with four pages under it (Email, LinkedIn, Weekly Review, Experiment), each holding its own databases.
+LinkedIn outreach has its own repo: [outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills) (it still uses Notion). Email uses a Google Sheet tracker.
 
 ## How the skills fit together
 
 ![How the skills fit together](docs/workflow.svg)
 
-## Email templates and follow-ups
+## Emails: templates, formats and follow-ups
 
-![Email templates and follow-ups](docs/email-sequence.svg)
+![Email templates, formats and follow-ups](docs/email-sequence.svg)
 
 ## Repo structure
 
 ![Repo structure](docs/repo-structure.svg)
 
-The skills follow our workflow, step by step:
-
 ```
 source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach → sending-guardrails → reply-handling
-        └──────────────────── tracker-sync (Notion) at every step ────────────────────┘        weekly-review (Mondays)
-                                   outbound-run = start here / orchestrator
+        └──────────── tracker-sync (Google Sheet) at every step ────────────┘        weekly-review (Mondays)
+                                   outbound-run = start here
 ```
 
-| Skill | What it decides or does | Code |
+| Skill | What it does | Code |
 |---|---|---|
-| `outbound-run` | Start here: checks the state and runs the right step, stopping at human gates | — |
-| `source-prospects` | Daily Constants signal run per persona (tool askers, competitor complaints, pain posts, hiring, new in role, funding): new people with evidence and work emails into Notion, plus a per-signal report | `references/signals.md`, Constants MCP |
-| `dedupe-enrich` | One row per person; email waterfall; verification; do-not-contact filtering | `scripts/dedupe.py` |
-| `segment-and-prioritize` | Intent + fit score, then **T1 / T2 / T3**: everyone gets a personalized email; you review each T1 and approve T2/T3 per batch, then the channel and template per person | `scripts/score.py` |
-| `write-outreach` | A personalized, human-sounding E1 for every person (T1 also gets a 5-minute research pass on their public social profiles and a brief); T2/T3 get the template that matches their signal (new role, funding, hiring, post, competitor, asked for a tool, list only), in batches of ~80 | `copy-rules.md`, `templates.md`, `results.md`, `personalization.md`, `social-research.md` |
-| `sending-guardrails` | Domains, warmup, per-inbox daily caps, LinkedIn limits, pause triggers, compliance, pre-flight | `scripts/send_plan.py` |
-| `reply-handling` | Turns positive replies into CPO demos: two times + booking link, demo prep, reminder, no-show rebook; objections, suppression | — |
-| `tracker-sync` | Notion workbook IDs, the status machine, bulk writes, the end-of-day reconcile | — |
-| `weekly-review` | Counts demos booked/held, positives, opens and clicks per template and per source into the Experiment database; keep / extend / kill / rewrite; recalibrate tiers; plan inbox and demo capacity | uses `results.md` |
+| `outbound-run` | Start here: checks the state and runs the right step, stopping at your approvals | — |
+| `source-prospects` | Constants searches by audience (Princeton recruiters → Princeton BD → recruiters → BD), plus a signal check: who posted a role, is hiring, or complained. Work emails; rows into the tracker | `references/audiences.md` |
+| `dedupe-enrich` | Nobody twice: against the email tracker, Artur's LinkedIn/X tracker, the CRM sheet, Constants users and do-not-contact; verify emails | `scripts/dedupe.py` |
+| `segment-and-prioritize` | **T1** = Princeton or posted a role (you read each email); **T2** = everyone else (you approve the batch, then it sends automatically). Template, format and batch per person | `scripts/score.py` |
+| `write-outreach` | Greeting + 4 short paragraphs from template × format (F1 Pain, F2 Question, F3 Example, rotated so no two emails of a day match), "fellow Tiger here" for alumni, the tracked free-to-try link, and the follow-up lifecycle | `templates.md`, `copy-rules.md`, `personalization.md`, `results.md` |
+| `sending-guardrails` | 2 inboxes, 9 AM to 2 PM recipient time, 10 a day in weeks 1–2 then 25, 50, 60; auto-stop on reply, decline, signup or booked demo; open-rate and reply-rate tracking; unsubscribe link and one-click header; pause triggers | `scripts/send_plan.py` |
+| `reply-handling` | Classify replies, stop sequences, turn positives into live runs, keep do-not-contact current | — |
+| `tracker-sync` | The Google Sheet (Contacts, Runs, Search quality, Learnings), status moves, the daily sync of opens, replies, clicks, signups and demos | `examples/tracker/` |
+| `weekly-review` | Open rate, reply rate, positives, signups and demos by format, template, tier and audience; keep / replace / rewrite; step up volume or not | — |
 
-## How segmentation works (the short version)
+## Tiers (the short version)
+| Tier | Who | What you do |
+|---|---|---|
+| **T1** | Princeton alumni, or posted a role or hiring post in the last 14 days | Take a final look at each email before it's scheduled |
+| **T2** | Everyone else who fits (most of the list) | Approve the batch (summary + 5 samples); it then sends automatically inside the ramp and the window |
+| — | Students, job seekers, engineers who'd build it, companies over 200, EU/UK (held) | Not contacted |
 
-| Tier | Score | Who it is | Treatment |
-|---|---|---|---|
-| **T1 Intent** | 60+ | **Asked peers which tool or stack to use** (always T1), wrote about the pain, or recently complained about a competitor, and fits | Claude researches their public social profiles (posts, writing, talks), then writes a brief and a personalized draft; **you review each one**, edit and send it yourself. LinkedIn InMail goes first; email when credits run out or the InMail gets no reply in 3 days. About 10–20% of a batch, 15 a day at most. |
-| **T2 Signal** | 30–59 | Has a usable signal (engaged with a competitor, hiring trigger, new in role) | A LinkedIn invite goes first; email when over the invite caps, not accepted in 10 days, or no reply after DM3. Claude personalizes each email from their signal. **You approve the batch launch.** |
-| **T3 Fit** | under 30 | Fits by title and company, with a weak or no signal | Claude personalizes each email from their company and role. **You approve the batch launch.** |
-| — | very low / DQ | Students, job seekers, competitor employees, EU/UK (on hold) | Not contacted |
+## Set up the tracker
+Create a Google Sheet "Constants Email Tracker" with four tabs, importing the CSVs in `examples/tracker/` (Contacts, Runs, Search quality, Learnings), and paste its link into `config tracker.url`. Until a Google Sheets connector is connected, Claude keeps the tabs as CSVs in `data/email-tracker/` (not committed) for you to import.
 
 ## Install
 
@@ -68,9 +67,9 @@ claude mcp login constants-people-search
 Scripts use only the Python standard library:
 
 ```bash
-python3 scripts/dedupe.py master.csv "examples/posts.csv=A - Social post" "examples/reviews.csv=C - Competitor review"
-python3 scripts/score.py master.csv scored.csv
-python3 scripts/send_plan.py examples/inboxes.csv --leads 500
+python3 scripts/dedupe.py clean.csv "new.csv=Constants" --existing email_tracker.csv --existing linkedin_tracker.csv
+python3 scripts/score.py clean.csv ranked.csv
+python3 scripts/send_plan.py examples/inboxes.csv --first-send 2026-12-16 --leads 100
 ```
 
 When the plugin is installed, the scripts live under the plugin root (`${CLAUDE_PLUGIN_ROOT}/scripts/`).
@@ -86,6 +85,7 @@ We reviewed 20+ published skill sets and plugins, and **combined** the parts tha
 - Kairon: outbound-skills (measured LinkedIn invite and DM data)
 - ManyPI: sales-skills, and LeadMagic: gtm-skills (verification, thresholds, staged launch, reply SLAs)
 - Anthropic: knowledge-work-plugins/sales (fit × intent tiering, response SLAs)
+- Constants' own outbound data (Outbound Pipeline Summary, Nov 30 to Dec 14, 2026): named-search openings, "a tool you run yourself", free to try, the sample-search follow-up
 - Kenso: cold-email-skills (spam-word policy), Brandon Charleson (conditional-question CTA)
 - YALC, Extruct, Eric Siu, recruiter-plugin, Michal Juhas (sourcing gates, enrichment waterfall, recruiter hiring signals)
 

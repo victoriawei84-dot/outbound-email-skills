@@ -1,88 +1,107 @@
 ---
 name: sending-guardrails
-description: The deliverability, daily-limit and compliance rules every send must pass, covering sending domains, warmup, per-inbox caps, LinkedIn limits, pause triggers, content rules and the legal footer. Use before launching or scaling any batch, when planning daily volume, when emails start landing in spam, or when someone asks how many emails we can safely send.
+description: The deliverability, volume and compliance rules every send must pass. Two inboxes, 9 AM to 2 PM in the recipient's time zone on weekdays, a ramp of at most 10 emails a day for the first two weeks up to the safe ceiling, auto-stop on reply, decline, signup or booked demo, pause triggers, content rules and the legal footer. Use before approving or scaling any batch, when planning daily volume, when emails land in spam, or when someone asks how many emails we can safely send.
 ---
 
 # Sending guardrails
 
-These rules aren't optional, and no outreach goal overrides them. A burned domain costs more time than any single batch saves. When a rule and a request conflict, follow the rule and say so.
+These rules aren't optional, and no outreach goal overrides them. A burned domain costs more time than any batch saves. When a rule and a request conflict, follow the rule and say so.
 
-## 1. Infrastructure (set up once, check weekly)
+## 1. Infrastructure (once, then weekly)
+- **Never send cold email from `constants.io`.** Use lookalike domains (e.g. `tryconstants.com`, `getconstants.co`) whose root redirects to constants.io. `.com` / `.co` only.
+- **2 inboxes** (config `sending.inboxes`), at most 2 per domain, both in Artur's name.
+- **SPF, DKIM and DMARC** pass on every sending domain (`dig TXT domain`, `dig TXT _dmarc.domain`).
+- **Warmup:** 14+ days before the first cold email, and warmup keeps running for the inbox's whole life.
+- **One sending tool** (Smartlead or Instantly) does the rotation between the 2 inboxes, the send window, the stop-on-reply and unsubscribes.
+- `inboxes.csv` (format in `examples/inboxes.csv`, real file stays out of git): inbox, domain, warmup start, status. Add `--first-send YYYY-MM-DD` to `send_plan.py` once cold sending starts.
 
-- **Never send cold email from `constants.io`.** Use lookalike domains (`tryconstants.com`, `getconstants.co`, `constantshq.com`) whose root redirects to constants.io. Stick to `.com` / `.co`; avoid cheap TLDs (`.xyz`, `.top`, `.click`).
-- **At most 2 inboxes per domain**, each tied to a real sender name from config.
-- **SPF, DKIM and DMARC** must pass on every sending domain. Check with `dig TXT domain` and `dig TXT _dmarc.domain` before the first send.
-- **Warmup:** at least 14 days of warmup before the first cold email, and warmup keeps running for the inbox's whole life.
-- **One sending platform** (Instantly or Smartlead) handles inbox rotation, spintax, sending windows and unsubscribes.
-- Keep the inbox list in a local `inboxes.csv` (format in `examples/inboxes.csv`; real file stays out of git): domain, warmup start, status (active / paused / burned). `scripts/send_plan.py` reads it.
+## 2. Volume: the ramp
+Run `python3 scripts/send_plan.py inboxes.csv --first-send YYYY-MM-DD --leads N` for today's limit.
 
-## 2. Daily limits
-
-Run `python3 scripts/send_plan.py inboxes.csv --leads N` to get today's budget.
-
-| Days since warmup start | Cold sends per inbox per day |
+| Week since the first cold send | Max emails a day, both inboxes together (E1 + follow-ups) |
 |---|---|
-| 0–13 | 0 (warmup only) |
-| 14–20 | 5 |
-| 21–27 | 10 |
-| 28–34 | 20 |
-| 35+ | `limits.cold_per_inbox_per_day` (default 25, **hard ceiling 30**) |
+| 1–2 | **10** (5 per inbox) |
+| 3–4 | 25 |
+| 5–6 | 50 |
+| 7+ | 60 (2 inboxes × 30, the safe ceiling) |
 
-- To send more, **add inboxes; never raise the per-inbox cap.** For example, 10 domains × 2 inboxes × 25 = 500 cold sends a day.
-- Keep about 40% of daily volume for new first emails; the rest goes to follow-ups already in flight.
-- **Staged launch for every new batch:** 50 leads first (stop if bounces go above 2%), then 200, then full volume. Don't read reply results until step 2 has gone out.
-- **At most 3 people per company** in active sequences at once. **A reply from anyone stops the sequence for the whole company.**
-- **Catch-all pool:** its own batch (own sending-tool campaign) from a secondary inbox at half speed. Stop the pool if its bounce rate reaches 5%.
-- **T1 manual emails** count against the same inbox caps, and also against `t1_manual_per_day`.
-- **Send window:** weekdays, 8:00–17:00 in the recipient's timezone, with random gaps of at least 2 minutes between sends from one inbox.
-- **LinkedIn, per account:** 15 connection requests a day and 80 a week (20–30 a week for a new or recently restricted account), messages only to accepted connections (40 a day at most), and spread across the day. **Every LinkedIn action is sent by hand by the user**; no automation tool, browser agent or extension (details in the LinkedIn repo's `linkedin-run/references/safety.md`). Stop for 7 days at the first warning, CAPTCHA or "unusual activity" prompt.
+- **Step up only if** last week had bounces under 2%, no spam complaint, and replies are still coming in. Otherwise stay on the current step.
+- **80–100 a day needs 3–4 inboxes.** Never raise one inbox above 30 a day; add an inbox (and warm it 14 days) instead.
+- Follow-ups due today go first; new E1s fill the rest (about 40% of the day once sequences are running).
+- **At most 2 people per company** in active sequences; a reply from anyone stops the whole company.
 
-## 3. Pause triggers (check daily, act the same day)
+## 3. When emails go out
+- **Weekdays, 9:00 AM to 2:00 PM in the recipient's time zone** (config `sending.window`; the tracker's `Timezone` column). Unknown time zone: ET.
+- Random gaps of at least 3 minutes between two sends from one inbox.
+- **T1** (Princeton or posted a role) goes out only after the user approved that email. **T2** goes out only after the user approved the batch; then the sending tool sends automatically inside the window and the ramp.
+- Claude never presses send outside an approval the user gave in chat for that specific batch or email.
 
+## 4. Automatic stops
+| Event | What stops | How |
+|---|---|---|
+| Any human reply (incl. "not now", questions) | That person's sequence, and everyone at their company | Sending tool's "stop on reply" (on), then `reply-handling` |
+| Decline / "not interested" / "remove me" | Everything, for good | Do not contact, same day |
+| Demo booked | The sequence | Calendar webhook into the sending tool, or `tracker-sync`'s daily check of the calendar (config `demo.calendar_tool`) |
+| Signed up | The sequence (then one welcome note) | Daily signup match by `r=` code |
+| Bounce | The person; counts toward the pause rules | Sending tool, then Do not contact |
+| Out of office | Pauses until they're back + 1 business day | Sending tool |
+
+## 5. Pause triggers (check daily)
 | Signal | Threshold | Action |
 |---|---|---|
-| Bounce rate (per batch) | > 3% | Pause the batch, re-verify the list, find the bad source |
-| Spam complaints | > 0.1% (Google's hard line is 0.3%) | Pause the inbox, review copy and targeting |
-| Reply rate falls to ~0 on an inbox that used to get replies | 3 days | Test inbox placement; check blacklists (MXToolbox) |
-| Domain on a major blacklist | any | Retire the domain, don't try to rescue it; replace and re-warm |
-| Unsubscribe rate | > 2% | Targeting is off; go back to `segment-and-prioritize` |
+| Bounce rate (per batch) | > 3% (act at 2%) | Pause the batch, re-verify, find the bad source |
+| Spam complaints | any | Pause the inbox, review copy and targeting |
+| Replies fall to 0 on an inbox that used to get them | 3 days | Check placement (seed test) and blacklists (MXToolbox) |
+| Domain on a major blacklist | any | Retire the domain; replace and re-warm |
+| Unsubscribe rate | > 2% | Targeting is off; back to `segment-and-prioritize` |
 
-**Stop-loss (stricter, per batch, from Corey Haines' sending-ops):** bounces over 2%, any spam complaint, or a warmup/health score under 90 stops that batch or inbox until the cause is found. Our 3% batch trigger above is the hard ceiling; 2% is the early warning to act on.
+Log each pause in the tracker's Runs tab with the date and reason.
 
-**Inbox-set ceiling:** new leads per day ≤ (active inboxes × 10). The rest of each inbox's allowance goes to follow-ups. Set new leads per day explicitly in the tool, and check daily that every running batch actually sent.
+## 6. Content rules
+- Plain text. No images, attachments or HTML templates.
+- **One link in the body: the tracked free-to-try link** (`?r=ID`) in E1 and E3; E2 has none. No booking link in cold emails. The footer's unsubscribe link is the only other link.
+- **Open tracking on, through a custom tracking domain** (config `tracking`). The tool's shared tracking domain hurts deliverability. Opens are directional only (see section 9).
+- **No identical bodies:** formats rotate, wordings rotate, and every E1 has a personal first line. No single body text more than once a day.
+- **Subjects:** no "free", `$ % !`, numbers, first names, fake "re:". "Free to try" appears once in the body only.
+- No unfilled merge fields: a row with a missing required variable is skipped.
+- **No em dashes.**
 
-Record each pause in the inbox's row in Notion, with the date and reason.
+## 7. Legal (not legal advice)
+- **CAN-SPAM (US):** truthful From name (Artur), a non-deceptive subject, the **physical address** in the footer (`sender.physical_address`; a PO box or virtual mailbox works), and a **working unsubscribe** honored the same day (the law allows 10 business days).
+- **Canada (CASL):** skip until reviewed. **EU/UK:** held.
+- Every email ends with the sender's name, company, address and `sender.opt_out_line` (the sending tool adds the footer).
 
-## 4. Content rules that protect deliverability
+## 8. Pre-flight (before every batch)
+- [ ] DNS passes; no blacklist hits; both inboxes 14+ days warm
+- [ ] Today's ramp limit from `send_plan.py`; window 9–2 recipient time, weekdays
+- [ ] Emails verified within 30 days; no Invalid; catch-alls in their own small batch
+- [ ] Deduped against the email tracker, Artur's tracker, the CRM sheet, users and do-not-contact
+- [ ] Formats rotated; no identical bodies; tracked link with the right ID on every row
+- [ ] Stop on reply on; demo-booked and signup stops wired (or the daily check scheduled)
+- [ ] Footer with address and the unsubscribe link; one-click unsubscribe header on; a test unsubscribe works
+- [ ] Open tracking on through the custom tracking domain
+- [ ] The user approved this batch (T2) or each email (T1) in chat
 
-- Plain text. No images, no attachments, no HTML templates.
-- **One link per email: the CPO's booking link**, in every email (E1 included) and in replies. No website or other links. Use a custom tracking domain for click tracking, or turn click tracking off and rely on the UTM tags on the booking link. If a new domain's placement drops during warmup, pull the link from E1 for that domain until it recovers.
-- **Open tracking off** (the tracking pixel hurts placement). Track replies, not opens.
-- **No identical bodies at scale:** every email is personalized from its template, spintax on the greeting, connector and sign-off, and a personalized first line on every email. No single variant goes above ~200 sends a day across all inboxes.
-- **Never write "free" in a subject or in E1.** Subjects contain no `$`, `%` or `!`, and no spam-tier words.
-- **Avoid spam triggers:** money and urgency words ("free!!!", "guarantee", "act now", "limited time", "$$$"), ALL CAPS, more than one "!", and URL shorteners. Run every new template through a spam-word check before launch.
-- Merge fields must be clean: no `{{first_name}}` left unfilled, no "Hi JOHN", no "Hi ," with a blank name. A row with a missing variable gets skipped, never sent with a blank.
+## 9. Technical setup: tracking and unsubscribe
 
-## 5. Legal (not legal advice; confirm with counsel)
+### Open rate and reply rate
+| Metric | How it's measured | How to read it |
+|---|---|---|
+| **Open rate** | Opened / sent, from the sending tool's open pixel, served from our custom tracking domain | **Directional only.** Apple Mail and security scanners "open" emails automatically, so it runs high. Use it to spot spam: under 20% after 50 sends from an inbox means it's probably landing in spam; pause and check placement. Never pick a format or template by opens |
+| **Reply rate** | Human replies / sent (no out-of-office, no bounces), counted per format, template, tier and audience | The real test, with positive replies, signups and demos |
+| Click rate | People who opened the tracked link (`?r=ID`) / sent | Interest |
 
-- **CAN-SPAM (US):** truthful From name, a non-deceptive subject (no fake "Re:"), the sender's physical address in the footer, a working opt-out, and opt-outs honored within 10 business days. We honor them **the same day** across every test.
-- **Canada (CASL):** only addresses that are published publicly, with an outreach that's clearly relevant to their role. Default: skip Canada until it's reviewed.
-- **EU/UK (GDPR / PECR):** held by default. If we turn it on: B2B, relevant to the role, a documented legitimate-interest note, a privacy link, an easy opt-out, and deletion on request within 30 days.
-- **LinkedIn data and sending:** scraping profiles or automating invites and messages breaches LinkedIn's User Agreement (section 8.2) and gets accounts restricted. Find people through Constants; send on LinkedIn by hand only.
-- Every email ends with the sender's name, company, address, and `sender.opt_out_line`.
+Setup in the sending tool, once per sending domain: add the custom tracking domain (a CNAME such as `track.tryconstants.com`), turn open tracking on, and check that the sync to the tracker brings `Opened`, `Replied` and `Clicked link` every day (`tracker-sync`).
 
-## Tracking
-- Open + click tracking on, through a **custom tracking domain** per sending domain (CNAME, set in the sending tool). The shared default tracking domain hurts deliverability.
-- A batch under `tracking.low_open_alert_pct` (20%) opens after 100 sends is probably in spam: pause it and check placement before judging the copy.
+### Unsubscribe
+Every email (E1, E2, E3, welcome note) has:
+1. **A footer** added by the sending tool, under the signature:
+   ```
+   Artur · Constants · {physical address}
+   Don't want these emails? Unsubscribe
+   ```
+   "Unsubscribe" is the sending tool's unsubscribe link (one click, no login, no reply needed).
+2. **One-click unsubscribe headers** (`List-Unsubscribe` and `List-Unsubscribe-Post`), turned on in the sending tool. Gmail and Yahoo show an "Unsubscribe" button next to the sender.
+3. **The opt-out line** in the body is optional (`sender.opt_out_line`); the link is what makes it compliant.
 
-## 6. Pre-flight checklist (before every new batch)
-
-- [ ] DNS passes on every sending domain; no blacklist hits
-- [ ] Every inbox has 14+ days of warmup, and caps are set per the ramp
-- [ ] List verified within 30 days; no Invalid emails; catch-alls in their own batch
-- [ ] Do-not-contact list and existing-customer list applied
-- [ ] Every row's personalized E1 loaded; spintax renders correctly in the preview
-- [ ] Test sends to a personal Gmail and an Outlook account land in Primary / Focused
-- [ ] Footer with address and opt-out present; one link per email (the booking link); open tracking off
-- [ ] Sending window set to the recipient's timezone, weekdays only
-- [ ] Unsubscribe and bounce handling wired to the do-not-contact list and the tracker
+When someone unsubscribes (link, header, or a "remove me" reply): the sending tool stops all sequences, `tracker-sync` sets Status `Unsubscribed` and adds them to the do-not-contact list **the same day**, at person level (and domain if they ask). Test it on every new inbox before the first batch: send to yourself, click Unsubscribe, and check that the address is suppressed.

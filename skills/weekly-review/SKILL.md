@@ -1,39 +1,36 @@
 ---
 name: weekly-review
-description: When the user wants the weekly outbound readout for Constants, to know which email template or source is booking demos, or to decide what to keep, extend, kill or rewrite. Counts demos booked and held, positives, opens and clicks per batch, per template and per source from the Email and LinkedIn databases, checks deliverability and the CPO's demo capacity, and writes one Experiment row per batch plus the Weekly review row. Run every Monday. Rules in write-outreach/references/results.md; capacity from sending-guardrails; data via tracker-sync.
+description: The weekly email readout for Constants. Counts sends, replies, positive replies, clicks, signups and demos booked by format (F1 Pain, F2 Question, F3 Example), by template, by tier and by audience (Princeton vs not) from the email tracker, checks deliverability and the ramp, and decides what to keep, replace or rewrite and whether to step up volume. Run every Monday, or when someone asks "which format works", "how is email doing" or "can we send more".
 ---
 
 # Weekly review
 
-The goal is **demos booked on the CPO's calendar**. The scoreboard is demos booked per 100 contacted, then demos held and paid. Positives are the early signal while demos are few. Opens are only a spam check. Decision rules come from `skills/write-outreach/references/results.md`; don't restate or loosen them here.
+Rules for reading results: `write-outreach/references/results.md`. Data: the tracker's Contacts and Runs tabs (`tracker-sync`).
 
-## 1. Count (Monday to Sunday)
-From Notion (`tracker-sync` has the IDs): Email, LinkedIn, Experiment. Inbox health from `inboxes.csv` + `send_plan.py`.
-1. Group Email rows by **Batch**, by **Template** and by **Source**, and count Contacted, Opened, Clicked, Replies, Positives, Demos booked, Demos held, Paid and Bounces (definitions in `results.md`). Note each batch's furthest `Sequence step`. The LinkedIn readout is done by `linkedin-review` in the LinkedIn repo ([outbound-linkedin-skills](https://github.com/victoriawei84-dot/outbound-linkedin-skills)); copy its one line into the Weekly review row.
-2. Write the counts into the batch's **Experiment** row (create it if missing; Name = `{batch}`), and set its Status and Decision note.
-3. Plumbing: batches that should be sending but aren't, people stuck in `Approved`, inboxes paused, bounce % and complaints, any batch under the low-open alert (`config tracking.low_open_alert_pct`), days of lead runway.
+## 1. Count (last week and all time)
+| Group | Sent | Open rate | Reply rate | Positive | Clicked | Signed up | Demos booked | Unsubscribed |
+|---|---|---|---|---|---|---|---|---|
+| F1 Pain / F2 Question / F3 Example | | | | | | | | |
+| Each template | | | | | | | | |
+| T1 / T2 | | | | | | | | |
+| Princeton / not | | | | | | | | |
+| Recruiter / BD | | | | | | | | |
+| Each inbox | | | | | | | | |
 
-## 2. Readout (this shape, every week)
-```
-1. Demos booked and held this week, by name, with the batch and template that earned each
-2. Plumbing flags (incl. low-open batches)
-3. Per batch: batch | contacted | step | opened % | positives | demos booked | held | paid | status
-4. Per template, added up across batches: each template with contacted, positives, demos booked
-5. Decisions + next week's demo capacity vs expected bookings
-```
-Every rate is shown with its count ("2 / 80"). Write it into a new **Weekly review** row and set Health:
-- **Green:** bounces under 2%, no complaints, no inbox paused, at least one demo booked
-- **Yellow:** bounces 2–3%, one pause, a low-open batch, or no demo this week while batches are still before step 2
-- **Red:** any stop-loss hit, a blacklist hit, or no positives across all batches that finished step 2
+Every rate with its count ("4 positive of 70 sent"). Open rate is a deliverability check only (under 20% on an inbox = check spam); reply rate and positive replies decide.
 
-## 3. Decide
-Only for batches that finished step 2 (first read at 10 business days, final at ~4 weeks, deadline 6 weeks):
-- **Sources:** keep (1+ demo booked or 2+ positives per ~80) · extend (1 positive) · kill (0) · or **inconclusive**. Write it on the batch's Experiment row.
-- **Templates:** rewrite a template only at 0 positives after ~150 contacted with it, across batches. Change one thing and note the date in `templates.md`.
-- **No copy changes on fewer than ~3 positives.**
-- **Tiers:** is T1 about 10–20% of scored rows, and do T1 book more demos per 100 than T2, and T2 than T3? If not, adjust `scripts/score.py` and the `segment-and-prioritize` table together.
-- **Capacity:** inboxes (`send_plan.py`) and the CPO's demo slots (`demo.weekly_capacity`). If bookings are near the CPO's limit, say so before adding volume.
-- **Funnel leak:** name the biggest drop (positive → booked, booked → held, held → paid) and one fix, e.g. faster replies, a reminder email, or prepping their search before the demo.
+## 2. Decide
+- **Formats:** with 100+ sends each, keep the two with the best positive-reply rate (checked against signups and demos) and propose a replacement for the worst. Under 100, say "too early" and keep rotating.
+- **Templates:** rewrite any with 0 positive replies after ~150 sends.
+- **Audiences:** compare Princeton with the rest; when an audience stops bringing new people or replies, move to the next one (`source-prospects`).
+- **Volume:** step up the ramp only if last week had bounces under 2%, no spam complaint, and replies still coming in (`sending-guardrails`). Going past 60 a day means adding inboxes first.
 
-## 4. Report
-Give a short summary: demos booked/held, the decisions, and **the one new batch for next week**, plus a link to the Weekly review row.
+## 3. Deliverability
+Bounces, complaints, unsubscribes, any pause and its cause, and per-inbox reply counts (an inbox at zero for 3 days needs a placement check).
+
+## 4. Write it down
+- One **Runs** row tagged "weekly review" with the totals.
+- **Learnings** rows for anything that changes how we write or who we target, with the IDs as evidence.
+
+## Output
+The table, the decisions (keep / replace / rewrite / step up), what's waiting on the user, and the plan for this week's audiences and volume.

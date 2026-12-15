@@ -1,175 +1,102 @@
 #!/usr/bin/env python3
-"""Score, tier and route prospects (the segment-and-prioritize skill's rubric, as code).
+"""Rank, tier and pick the template for email prospects (the segment-and-prioritize rules, as code).
 
 Usage:
-    python3 scripts/score.py IN.csv OUT.csv [--today YYYY-MM-DD] [--size-min 11] [--size-max 1000]
+    python3 scripts/score.py IN.csv OUT.csv [--today YYYY-MM-DD]
 
-Input: the deduplicated, enriched master list (see scripts/dedupe.py FIELDS) plus any of
-these optional columns: email_status, company_size, open_roles, role_start_date,
-funding_date, role_open_days, engagement_count, fit_override.
+Input columns (header names are case-insensitive; missing ones are treated as blank):
+    persona (Recruiter|BD), title, company_size, country, email_status,
+    princeton (Y/N, or any text starting with Y), signal_type, signal_date
+    signal_type is one of: role, hiring, pain, competitor, new_role, funding, or blank.
 
-Output adds: fit_score, intent_points, fit_points, tier, route, score_reasons, hold_reason.
-The rubric lives here and in skills/segment-and-prioritize/SKILL.md; keep them in step.
-Standard library only.
+Output adds: score, tier (T1|T2|Disqualified|Hold), template, score_reasons, hold_reason.
+T1 = Princeton alumni or posted a role / hiring in the last 14 days (you review each).
+T2 = everyone else who fits (you approve the batch; it sends automatically).
+Rows are written in send order: tier, then recruiters before BD, then score.
+Standard library only. Keep in step with skills/segment-and-prioritize/SKILL.md.
 """
 import csv
 import re
 import sys
 from datetime import date, datetime
 
-# ---------------- rubric (edit here, then update the SKILL.md table) ----------------
-PAIN_WORDS = {
-    "Recruiter": [
-        "sourcing", "can't find", "cant find", "hard to find", "no candidates", "pipeline is dry",
-        "outdated emails", "bounced", "inmail", "response rate", "linkedin recruiter", "too expensive",
-        "boolean", "hours searching", "need a tool", "any recommendations", "alternative to",
-        "hiring is hard", "talent shortage", "contact info",
-    ],
-    "BD": [
-        "list building", "prospecting", "bad data", "stale data", "bounced", "wrong contacts",
-        "outdated", "too expensive", "need leads", "finding decision makers", "decision-maker",
-        "need a tool", "any recommendations", "alternative to", "zoominfo", "apollo", "lusha",
-        "data quality", "pipeline", "tam",
-    ],
-}
-BUYER_TITLE = re.compile(
-    r"\b(head|director|vp|vice president|chief|founder|co-founder|owner|partner|principal|"
-    r"lead|manager|talent acquisition|recruiting manager|agency|bd|business development|partnerships)\b",
-    re.I,
-)
+POINTS = {"princeton": 40, "role": 40, "hiring": 30, "pain": 25, "competitor": 25,
+          "new_role": 15, "funding": 15, "small_company": 15, "buyer_title": 10, "valid_email": 5}
+ROLE_WINDOW_DAYS = 14
+TOO_BIG = 200
+TEMPLATE = {"role": "Hiring", "hiring": "Hiring", "pain": "Post", "competitor": "Competitor",
+            "new_role": "New role", "funding": "Funding", "": "List only: Sourcing"}
+ORDER = ["competitor", "pain", "role", "hiring", "new_role", "funding"]  # template priority if several
+BUYER_TITLE = re.compile(r"\b(head|director|vp|vice president|chief|founder|co-founder|owner|partner|"
+                         r"principal|lead|manager|recruiter|sourcer|talent|business development|partnerships|sales)\b", re.I)
 DISQUALIFY_TITLE = re.compile(r"\b(student|intern|seeking|open to work|job seeker|retired)\b", re.I)
-HOLD_COUNTRIES = {"eu", "european union", "uk", "united kingdom", "germany", "france", "spain",
-                  "italy", "netherlands", "ireland", "sweden", "poland", "belgium", "austria",
-                  "denmark", "finland", "portugal"}
-COMPETITOR_DOMAINS = {"linkedin.com", "hireez.com", "seekout.com", "juicebox.ai", "gem.com",
-                      "contactout.com", "apollo.io", "zoominfo.com", "lusha.com", "seamless.ai",
-                      "rocketreach.co", "clay.com"}
-# Asking peers which tool / stack to use = actively shopping. Strongest signal we have: +60 puts them in T1 on its own.
-BUYING_ASK = re.compile(
-    r"(best|good|favou?rite|recommended?)\s+(\w+\s+){0,3}(tool|tools|stack|software|platform|app|database|extension|vendor)"
-    r"|tech stack|recruiting stack|sales stack|gtm stack|any (tool|tools|recommendations|recs)"
-    r"|(can|could) (you|anyone) recommend|recommendations? for|what (tool|tools|software|platform|do you|are you) (use|using)"
-    r"|alternatives? (to|for)|switching (from|off)|replace (our|my)\s+\w+|looking for an? (tool|platform|software)"
-    r"|is (\w+\s+){1,2}worth (it|the money)",
-    re.I,
-)
-T1_MIN, T2_MIN = 60, 30
-# -------------------------------------------------------------------------------------
+BUILDER_TITLE = re.compile(r"\b(software engineer|developer|gtm engineer|data engineer|ml engineer)\b", re.I)
+HOLD = {"eu", "uk", "united kingdom", "germany", "france", "spain", "italy", "netherlands", "ireland",
+        "sweden", "poland", "belgium", "austria", "denmark", "finland", "portugal"}
 
 
-def parse_date(s):
-    for fmt in ("%Y-%m-%d", "%m/%d/%Y", "%Y/%m/%d", "%d %b %Y", "%b %d, %Y"):
-        try:
-            return datetime.strptime((s or "").strip(), fmt).date()
-        except ValueError:
-            pass
-    return None
+def g(row, k):
+    return (row.get(k) or "").strip()
 
 
 def to_int(s):
-    m = re.search(r"\d+", (s or "").replace(",", ""))
+    m = re.search(r"\d+", s or "")
     return int(m.group()) if m else None
 
 
-def score(row, today, size_min, size_max):
-    src = (row.get("source") or "").lower()
-    sig = (row.get("signal") or "").lower()
-    persona = row.get("persona") or ("Recruiter" if re.search(r"recruit|talent|sourc", row.get("title", ""), re.I) else "BD")
-    row["persona"] = persona
-    intent, fit, reasons, hold = 0, 0, [], ""
+def days_since(s, today):
+    for fmt in ("%Y-%m-%d", "%m/%d/%Y", "%Y-%m-%dT%H:%M:%S"):
+        try:
+            return (today - datetime.strptime(s[:19], fmt).date()).days
+        except ValueError:
+            continue
+    return None
 
-    # intent
-    pain_hit = [w for w in PAIN_WORDS.get(persona, []) if w in sig]
-    asking = BUYING_ASK.search(sig) if ("social" in src or "post" in src or "engager" in src) else None
-    if asking:
-        # replaces the post points below: one post, one set of points
-        intent += 60; reasons.append(f"asked for a tool/stack recommendation ({asking.group(0).strip()})")
-    elif "social" in src or "post" in src:
-        if pain_hit:
-            intent += 40; reasons.append(f"posted about pain ({pain_hit[0]})")
-        else:
-            intent += 15; reasons.append("posted on topic")
-    if "review" in src:
-        d = parse_date(row.get("signal_date"))
-        if d and (today - d).days <= 180:
-            intent += 40; reasons.append("recent competitor complaint")
-        else:
-            intent += 15; reasons.append("older/undated competitor complaint")
-    if "engager" in src:
-        intent += 15; reasons.append("engaged with competitor content")
-        if (to_int(row.get("engagement_count")) or 0) >= 2:
-            intent += 10; reasons.append("engaged with 2+ posts")
-    if src.count("|") >= 1:
-        intent += 10; reasons.append("in 2+ sources")
 
-    # fit
-    title = row.get("title") or ""
-    if BUYER_TITLE.search(title):
-        fit += 10; reasons.append("buyer title")
-    roles = to_int(row.get("open_roles"))
-    if persona == "Recruiter" and roles is not None and roles >= 5:
-        fit += 15; reasons.append(f"{roles} open roles")
-    open_days = to_int(row.get("role_open_days"))
-    if persona == "Recruiter" and open_days is not None and open_days >= 60:
-        fit += 10; reasons.append(f"role open {open_days}d (hard to fill)")
-    start = parse_date(row.get("role_start_date"))
-    if persona == "BD" and start and (today - start).days <= 90:
-        fit += 15; reasons.append("new in role (<90d)")
-    fund = parse_date(row.get("funding_date"))
-    if fund and (today - fund).days <= 180:
-        fit += 10; reasons.append("recent funding")
-    size = to_int(row.get("company_size"))
-    if size is not None and size_min <= size <= size_max:
-        fit += 10; reasons.append("company size in range")
-
-    es = (row.get("email_status") or "").strip().lower()
-    if es == "valid":
-        fit += 5
-
-    total = min(intent + fit, 100)
-    if row.get("fit_override"):
-        total = to_int(row["fit_override"]) or total
-        reasons.append("manual override")
-
-    # disqualify / hold
-    dom = (row.get("email") or "").split("@")[-1].lower() if "@" in (row.get("email") or "") else ""
+def score(row, today):
+    reasons, pts = [], 0
+    title, persona = g(row, "title"), g(row, "persona") or "Recruiter"
     if DISQUALIFY_TITLE.search(title):
-        hold = "disqualified: not a buyer"
-    elif dom in COMPETITOR_DOMAINS or (row.get("company_domain") or "").lower() in COMPETITOR_DOMAINS:
-        hold = "disqualified: works at a competitor"
-    elif (row.get("country") or "").strip().lower() in HOLD_COUNTRIES:
-        hold = "hold: EU/UK, needs GDPR decision"
+        return 0, "Disqualified", "", "student, intern or job seeker", ""
+    if BUILDER_TITLE.search(title):
+        return 0, "Disqualified", "", "builds own (engineer)", ""
+    size = to_int(g(row, "company_size"))
+    if size and size > TOO_BIG:
+        return 0, "Disqualified", "", "too big", ""
+    if g(row, "country").lower() in HOLD:
+        return 0, "Hold", "", "", "EU/UK held"
+    if g(row, "email_status").lower() == "invalid":
+        return 0, "Disqualified", "", "invalid email", ""
 
-    tier = "T1 Intent" if total >= T1_MIN else "T2 Signal" if total >= T2_MIN else "T3 Fit"
+    princeton = g(row, "princeton").lower().startswith("y")
+    if princeton:
+        pts += POINTS["princeton"]; reasons.append("Princeton +40")
+    types = [t.strip() for t in g(row, "signal_type").lower().replace(";", ",").split(",") if t.strip()]
+    age = days_since(g(row, "signal_date"), today) if g(row, "signal_date") else None
+    recent_role = False
+    for t in types:
+        if t in POINTS:
+            pts += POINTS[t]; reasons.append(f"{t} +{POINTS[t]}")
+            if t in ("role", "hiring") and (age is None or age <= ROLE_WINDOW_DAYS):
+                recent_role = True
+    if size is not None and size <= 50:
+        pts += POINTS["small_company"]; reasons.append("50 or fewer +15")
+    if BUYER_TITLE.search(title):
+        pts += POINTS["buyer_title"]; reasons.append("buyer title +10")
+    if g(row, "email_status").lower() == "valid":
+        pts += POINTS["valid_email"]; reasons.append("valid email +5")
 
-    if hold:
-        route = "none"
-    elif es in ("invalid", "unknown", "none", ""):
-        route = "LinkedIn only" if tier != "T3 Fit" else "park (no email)"
-    elif es == "catch-all":
-        route = {"T1 Intent": "manual email + LinkedIn (catch-all: watch bounce)",
-                 "T2 Signal": "personalized sequence, catch-all batch",
-                 "T3 Fit": "catch-all batch (small, separate inbox)"}[tier]
-    else:
-        route = {"T1 Intent": "manual email + LinkedIn",
-                 "T2 Signal": "personalized sequence (signal line) + LinkedIn connect",
-                 "T3 Fit": "personalized sequence (company/role line)"}[tier]
-
-    row.update(fit_score=total, intent_points=intent, fit_points=fit, tier=tier,
-               route=route, score_reasons="; ".join(reasons), hold_reason=hold)
-    return row
+    tier = "T1" if (princeton or recent_role) else "T2"
+    picked = next((t for t in ORDER if t in types), "")
+    return pts, tier, TEMPLATE[picked], "; ".join(reasons), ""
 
 
 def main(argv):
-    args, today, smin, smax = [], date.today(), 11, 1000
+    args, today = [], date.today()
     it = iter(argv)
     for a in it:
         if a == "--today":
-            today = parse_date(next(it)) or today
-        elif a == "--size-min":
-            smin = int(next(it))
-        elif a == "--size-max":
-            smax = int(next(it))
+            today = datetime.strptime(next(it), "%Y-%m-%d").date()
         else:
             args.append(a)
     if len(args) != 2:
@@ -177,20 +104,26 @@ def main(argv):
         return 1
     with open(args[0], newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
-        rows = [score(r, today, smin, smax) for r in reader]
-        fields = list(reader.fieldnames or [])
-    extra = ["fit_score", "intent_points", "fit_points", "tier", "route", "score_reasons", "hold_reason"]
-    fields += [e for e in extra if e not in fields]
-    rows.sort(key=lambda r: (bool(r["hold_reason"]), -r["fit_score"]))
-    with open(args[1], "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=fields)
-        w.writeheader()
-        w.writerows(rows)
-    counts = {}
+        rows = [{(k or "").strip().lower(): v for k, v in r.items()} for r in reader]
+    out = []
     for r in rows:
-        k = r["hold_reason"].split(":")[0] if r["hold_reason"] else r["tier"]
-        counts[k] = counts.get(k, 0) + 1
-    print(" | ".join(f"{k}: {v}" for k, v in sorted(counts.items())))
+        s, tier, tmpl, reasons, hold = score(r, today)
+        r.update(score=s, tier=tier, template=tmpl, score_reasons=reasons, hold_reason=hold)
+        out.append(r)
+    rank = {"T1": 0, "T2": 1, "Hold": 2, "Disqualified": 3}
+    out.sort(key=lambda r: (rank[r["tier"]], 0 if (r.get("persona") or "Recruiter") == "Recruiter" else 1, -r["score"]))
+    fields = list(rows[0].keys()) if rows else []
+    for k in ("score", "tier", "template", "score_reasons", "hold_reason"):
+        if k not in fields:
+            fields.append(k)
+    with open(args[1], "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(out)
+    counts = {}
+    for r in out:
+        counts[r["tier"]] = counts.get(r["tier"], 0) + 1
+    print(" | ".join(f"{k}: {v}" for k, v in sorted(counts.items(), key=lambda kv: rank[kv[0]])))
     print(f"wrote {args[1]}")
     return 0
 

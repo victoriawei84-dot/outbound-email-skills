@@ -1,51 +1,46 @@
 ---
 name: dedupe-enrich
-description: Merge prospect lists from every source into one deduplicated master list, find and verify work emails and LinkedIn URLs, and drop people who must not be contacted. Use after source-prospects and before segment-and-prioritize, or when someone has several CSVs of leads to clean up.
+description: Make sure nobody gets the same email twice and nobody already in talks or already a Constants user gets a cold email. Deduplicates new rows against the email tracker, Artur's LinkedIn/X tracker, the CRM sheet, Constants users and the do-not-contact list, then finds and verifies work emails. Use after source-prospects and before segment-and-prioritize, or when someone has several lists to clean up.
 ---
 
 # Dedupe + enrich
 
-The goal is one row per real person, with a contact route we can trust. Bad data is the main cause of bounces, and bounces get sending domains flagged.
+One row per real person, with an email we can trust, and **never the same message to the same person twice**. Bad data causes bounces, and bounces get sending domains flagged.
 
-## 1. Merge and dedupe
+## 1. Dedupe (before spending credits on emails)
 
-Run `python3 scripts/dedupe.py master.csv "posts.csv=A - Social post" "engagers.csv=A - Competitor engager" "lookalikes.csv=B - Lookalike" "reviews.csv=C - Competitor review" --dnc do_not_contact.csv --existing tracker_export.csv`.
+Check every new person against all of these (names in `config tracker.dedupe_against`):
 
-- **Always label each input with its source** after `=`. The scoring step reads those labels.
-- **Match keys, strongest first:** LinkedIn URL → work email → first + last name + company domain → first + last name + company name.
-- **Merging:** filled-in values win over blanks. Sources and signals are combined, not overwritten. Someone found in two sources is worth more later.
-- **Removed rows** go to `master_removed.csv` with a reason, so they can be audited.
-- **`--existing`** takes an export of the Notion tracker, so nobody gets contacted twice across batches.
+| List | Why | What happens |
+|---|---|---|
+| Email tracker, Contacts tab | Already in the email pipeline | Skip. If they have a new signal, add it to their row's Notes instead |
+| Artur's Constants Outbound Tracker (LinkedIn/X Contacts) | Already contacted on another channel | Skip if contacted in the last 30 days, replied, signed up, or `Do not contact` |
+| Constants CRM sheet, Pipeline tab | Already in talks | Skip |
+| Constants users (Supabase export) | Already a user | Skip |
+| Do-not-contact list | Unsubscribed, bounced, declined, asked to stop | Skip, at person and domain level |
 
-## 2. Fill gaps (enrichment waterfall)
+Run `python3 scripts/dedupe.py new_clean.csv "new.csv=Constants" --dnc do_not_contact.csv --existing tracker_contacts.csv` with an export of each list (the script takes `--existing` more than once). Match keys, strongest first: LinkedIn URL → work email → first + last name + company domain → first + last name + company name. Removed rows go to `new_clean_removed.csv` with a reason.
 
-For each kept row that's missing an email or LinkedIn URL, try these in order and stop at the first good result:
+Inside one batch: **at most 2 people per company**, and a reply from anyone at a company stops the sequence for the whole company.
 
-1. **Constants `find_contact`** (usually already done in the daily run): LinkedIn URL in, work email and phone out. Charged only when it finds something; free again within 7 days. Record `enrichment_source = constants`.
-2. **A second finder** (Findymail, Hunter or similar) only for people Constants couldn't find, and log `constants gap: no email`.
-3. **Still nothing:** leave the email blank. The person can still go to LinkedIn-only outreach if they're T1/T2.
-
-Never guess addresses by pattern (`first@domain`) and send to them unverified. Guessing across a whole domain is the fastest way to burn a sending domain.
+## 2. Emails
+1. **Constants `find_contact`** (usually done in `source-prospects`): work email out.
+2. **Nothing found:** leave Email blank and Status `No email`. Don't guess `first@domain`.
 
 ## 3. Verify every email
+Run every address through a verifier (MillionVerifier, ZeroBounce or NeverBounce) and set `Email status`:
 
-Run every address through a verifier (MillionVerifier, ZeroBounce or NeverBounce) and write `email_status`:
-
-| Verifier result | email_status | Allowed use |
+| Verifier result | Email status | Use |
 |---|---|---|
 | deliverable / valid | `Valid` | Any tier |
-| accept-all / catch-all | `Catch-all` | Separate small batch on one inbox; T1/T2 only if the signal is strong |
-| undeliverable / invalid | `Invalid` | Never email. LinkedIn only. |
-| unknown / risky / timeout | `Invalid` | Treat as invalid; re-verify after 7 days if it matters |
+| accept-all / catch-all | `Catch-all` | Only in a small separate batch from one inbox; stop that batch at 5% bounces |
+| undeliverable / invalid / unknown | `Invalid` | Never email |
 
-Re-verify any address older than 30 days before it goes into a sequence.
+Re-verify any address older than 30 days before it goes into a batch.
 
-## 4. Compliance filter (before scoring)
-
-- **Personal mailboxes** (gmail, yahoo, outlook, icloud and so on): `dedupe.py` already clears them. Find a work address or use LinkedIn only.
-- **Country:** fill `country` and `timezone` from the location. EU/UK rows stay in the list but get held at the scoring step.
-- **Do-not-contact list:** check every batch against it. The list includes everyone who ever unsubscribed, bounced hard, asked not to be contacted, or is already a customer, at person and domain level.
+## 4. Compliance filter
+- **Personal mailboxes** (gmail, yahoo, outlook, icloud…): skip; work addresses only.
+- **Country and timezone** from the location (the timezone sets the 9 AM to 2 PM window). EU/UK rows are held.
 
 ## Report back
-
-Give rows in → unique people → kept / removed (by reason), the share in 2+ sources, email coverage (valid / catch-all / none), and the enrichment cost if a paid finder was used. Hand the file to `segment-and-prioritize`.
+New rows in → kept / removed (by reason and by list) → with a valid email / catch-all / none. Hand the kept rows to `segment-and-prioritize`.

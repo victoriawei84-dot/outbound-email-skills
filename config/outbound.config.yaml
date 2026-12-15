@@ -1,97 +1,118 @@
-# Constants.io outbound: the one file every skill reads first.
+# Constants email outbound: the one file every skill reads first.
 # Fill in every TODO before the first send. Skills refuse to write copy that
 # states a number or claim that is not in this file.
 
 product:
   name: Constants
   site: constants.io
-  one_liner: "Describe who you need in plain English and get matching people with contact info in about a minute."
-  trial_link: TODO           # only after a demo, never in cold emails
+  one_liner: "You describe who you need in a sentence and get the people, with contact info. It finds people by what they post and build, not just their title."
+  what_it_is_not: "A service that supplies people. It's a tool they run themselves; they still do the outreach."   # several declines read early notes as a service
+  free_trial: "free to try: 1,000 free credits, no card"
   use_cases: TODO             # the new use case for the "List only: Use case" template (user to supply)
-  proof_points:              # only claims we can stand behind; skills quote nothing else
-    - TODO                   # e.g. "recruiters at X cut sourcing time from 6h to 1h per role"
-  differentiators:
-    vs_recruiting_tools: TODO   # why switch from LinkedIn Recruiter / hireEZ / SeekOut / Juicebox
-    vs_sales_data_tools: TODO   # why switch from Apollo / ZoomInfo / Lusha
+  proof_points:               # only claims we can stand behind; skills quote nothing else
+    - TODO                    # e.g. a recruiter who signed up and found X; only with their OK
+  better_than:                # "could be better than X because Y"; name a competitor only when it fits
+    title_search: "finds people by what they post and build, not just their title, so you see who's actually doing the work"
+    sales_navigator: "cheaper, and it finds higher-intent people by what they post, build and are open to"
+    linkedin_recruiter: "don't claim it replaces LinkedIn Recruiter; it finds people, it doesn't send messages"
 
-goal: demos_booked             # the number every template and source is judged by
+goal: replies_and_signups      # judged by: positive replies, signups from the tracked link, demos booked
+
+cta:
+  primary: tracked_link        # free-to-try link with the row's ID: constants.io/<landing page>?r=<ID>
+  secondary: live_run          # "reply with the role and we can run it live together"; booked from the reply
+  default_landing: "https://constants.io/people-search"
+  landing_pages:               # pick by persona and pain; copy the routing from the Marketing Log's Landing pages tab
+    Recruiter: TODO            # e.g. https://constants.io/use-cases/recruiting-hard-roles
+    BD: TODO                   # e.g. https://constants.io/use-cases/first-customers-zero-replies
+  never_link_to: ["/people-search/app"]
 
 demo:
-  host: sender                 # the CPO sends every email from their own account and runs the demo; copy is first person ("Happy to show you how it works"); we can run a search live together, but never promise a result for their role
-  booking_link: TODO           # Calendly / Cal.com link on the CPO's calendar; in every email (E1, E2, E3) and replies
+  booking_link: TODO           # Calendly / Cal.com on the sender's calendar; only in replies, never in cold emails
+  calendar_tool: TODO          # Calendly or Cal.com: a booking stops the sequence (webhook, or the daily check)
   length_min: 20
-  what_they_see: "a live Constants search for one of their real open roles (recruiters) or target lists (BD)"
-  weekly_capacity: TODO        # demo slots the CPO can hold per week; outbound volume is planned against it
+  what_they_see: "we run their real search live together (a role they're hiring for, or a target list)"
 
-tracking:
-  opens: true                  # diagnostic only: Apple Mail etc. inflate opens; never pick a winner by opens
-  clicks: true                 # only the booking link (every email); use a custom tracking domain
-  custom_tracking_domain: TODO # e.g. track.tryconstants.com, CNAME set in the sending tool
-  low_open_alert_pct: 20       # a batch under this open rate is probably in spam: pause and check
-  utm_on_booking_link: true    # ?utm_campaign={batch}&utm_content={template}
+sender:
+  name: Artur                  # emails go out from his account, first person, signed "Best," then "Artur"
+  title: CPO
+  school: Princeton            # "fellow Tiger here" only for real Princeton alumni
+  physical_address: TODO       # required in every email footer (CAN-SPAM); a PO box or virtual mailbox works
+  opt_out_line: "Not a fit? Just say so and I won't email again."
+
+audiences:                     # who we source, in this order (source-prospects/references/audiences.md)
+  order: [Princeton recruiters, Princeton BD, Recruiters, BD]
+  alumni_school: "Princeton University"
 
 personas:
   Recruiter:
-    titles: ["Independent Recruiter", "Freelance Sourcer", "Fractional Recruiter", "Contract Recruiter", "Recruitment Agency Owner", "Agency Recruiter", "Technical Recruiter", "Talent Sourcer", "Recruiter", "Talent Acquisition Manager", "Head of Talent"]
+    titles: ["Independent Recruiter", "Freelance Sourcer", "Fractional Recruiter", "Contract Recruiter", "Recruitment Agency Owner", "Agency Recruiter", "Technical Recruiter", "Talent Sourcer", "Recruiter", "Talent Acquisition Manager", "Head of Talent", "Founder (hiring for own team)"]
     company_size: [1, 50]         # solo and small teams first: bigger teams already have enterprise tools
     too_big_above: 200            # over this: Disqualified, reason "too big"
-    pains: ["hours spent sourcing per role", "outdated or missing contact info", "LinkedIn Recruiter seat cost", "low InMail response", "Boolean search fatigue"]
-    triggers: ["5+ open roles", "new req posted in last 14 days", "recent funding", "posted about sourcing pain"]
-    competitors: ["LinkedIn Recruiter", "hireEZ", "SeekOut", "Juicebox", "Gem", "ContactOut"]
   BD:
-    titles: ["Business Development Representative", "BDR", "SDR", "Business Development Manager", "Head of Partnerships", "Head of Business Development", "Founder (sales-led)"]
-    company_size: [1, 50]         # solo and small teams first: bigger teams already have enterprise tools
-    too_big_above: 200            # over this: Disqualified, reason "too big"
-    pains: ["building target lists by hand", "stale or bounced contact data", "data tool cost", "finding the actual decision-maker"]
-    triggers: ["started role in last 90 days", "company hiring SDRs/BDRs", "recent funding", "new market or product launch", "posted about list-building pain"]
-    competitors: ["Apollo", "ZoomInfo", "Lusha", "Seamless.ai", "RocketReach", "Clay"]
+    titles: ["Founder", "Co-founder", "Head of Growth", "Head of Sales", "Business Development Manager", "Head of Partnerships", "SDR", "BDR"]
+    company_size: [1, 50]
+    too_big_above: 200
 
 geography:
-  send_to: ["United States"]   # add Canada only with CASL check; EU/UK held until a GDPR decision
+  send_to: ["United States"]   # Canada only after a CASL check; EU/UK held until a GDPR decision
   hold: ["EU", "United Kingdom"]
 
-sender:
-  name: TODO                   # the CPO (we send from their account); CAN-SPAM requires truthful sender identity
-  title: CPO
-  physical_address: TODO       # required in every email footer
-  # Opt-out without asking for a reply (a "reply 'no'" line inflates reply rates; see results.md)
-  opt_out_line: "Not a fit? No worries, I won't keep emailing."
-  # Unsubscribe link/footer is still added by the sending tool (CAN-SPAM)
-
 constants:
-  access: mcp                              # MCP server constants-people-search (see .mcp.json)
-  mcp_url: https://www.constants.io/people-search/mcp
-  app_url: https://www.constants.io/people-search/app
-  daily_credit_budget: 150                 # confirm against the plan's monthly credits (Growth = 30,000/mo)
+  access: mcp                  # MCP server constants-people-search (see .mcp.json)
+  daily_credit_budget: 150
   max_credits_per_search: 20
-  list_prefix: "Outbound · "               # Constants list per signal, e.g. "Outbound · R-S1"
-  use_for: [daily_signal_search, find_contact]   # no per-person searches before sending
+  list_prefix: "Email · "      # Constants list per audience, e.g. "Email · Princeton recruiters"
+
+tracker:
+  kind: google_sheet           # a new Google Sheet "Constants Email Tracker", tabs Contacts / Runs / Search quality / Learnings
+  url: TODO                    # paste the sheet link once it's created
+  local_fallback: data/email-tracker/   # CSVs per tab while no Google Sheets connector is connected (git-ignored)
+  dedupe_against:              # nobody already contacted or already a user gets a cold email
+    - "Constants Outbound Tracker (Artur's LinkedIn/X Contacts tab)"
+    - "Constants CRM sheet (Pipeline tab)"
+    - "Constants users (Supabase export)"
+    - "do-not-contact list"
+  id_prefix: "e"               # contact IDs e1, e2, … (LinkedIn uses li, X uses x)
+
+sending:
+  inboxes: 2
+  window: {start: "09:00", end: "14:00", timezone: recipient, days: weekdays}
+  min_gap_minutes: 3           # between two sends from one inbox, randomized
+  ramp:                        # total new + follow-up sends per day across both inboxes, by week since the first send
+    - {weeks: "1-2", max_per_day: 10}
+    - {weeks: "3-4", max_per_day: 25}
+    - {weeks: "5-6", max_per_day: 50}
+    - {weeks: "7+",  max_per_day: 60}   # 2 inboxes x 30 is the safe ceiling; 80-100/day needs 3-4 inboxes
+  per_inbox_ceiling: 30
+  step_up_only_if: "bounces under 2%, no spam complaint, replies still coming in"
+  warmup_days_before_cold: 14
+
+tracking:
+  opens: true                  # open rate, through a custom tracking domain; directional only (Apple Mail inflates it)
+  custom_tracking_domain: TODO # e.g. track.tryconstants.com, a CNAME per sending domain, set in the sending tool
+  clicks: true                 # the tracked link's r= code already tells us who clicked; tool click tracking optional
+  replies: true                # reply rate = human replies / sent (no OOO, no bounces)
+  low_open_alert_pct: 20       # under this after 50 sends: probably spam, pause and check placement
+
+unsubscribe:
+  footer_link: true            # the sending tool's unsubscribe link in every email's footer
+  one_click_header: true       # List-Unsubscribe + List-Unsubscribe-Post headers (Gmail/Yahoo one-click)
+  honor_within: same day       # law allows 10 business days (CAN-SPAM), Gmail/Yahoo 2 days; we do it the same day
+  footer: "Artur · Constants · {physical_address} · Unsubscribe"
+
+formats: [F1 Pain, F2 Question, F3 Example]   # rotated so no two emails in a day are the same; reply rate read per format (templates.md)
+
+batches:
+  size: 50                     # one approval covers one batch (one audience, one persona)
+  read_after_sends: 100        # per format or template, before calling a winner
+  keep_if: "highest positive-reply rate after 100+ sends"
+  rewrite_if: "0 positive replies after ~150 sends"
+  stop_loss: {bounce_pct: 2, complaints: 1}
 
 limits:
-  cold_per_inbox_per_day: 25   # hard ceiling 30
-  inboxes_per_domain: 2
-  warmup_days_before_cold: 14
-  t1_manual_per_day: 15
-  linkedin_connects_per_day: 15
-  linkedin_connects_per_week: 80
+  t1_review_per_day: 10        # T1 drafts you read before they go
   bounce_pause_pct: 3
   complaint_pause_pct: 0.1
 
-batches:
-  baseline_positive_rate: 0.004   # positives per contacted; replace with ours after ~300 contacted
-  size: 80                        # people per batch (one source × one persona)
-  templates: [Ask, Post, Competitor, New role, Funding, Hiring, "List only: Sourcing", "List only: Use case"]   # one per signal, see templates.md; T1 can be Custom (T1); Use case waits for product.use_cases
-  first_read_business_days: 10
-  final_read_weeks: 4
-  deadline_weeks: 6
-  keep_if: "1+ demo booked or 2+ positives"
-  rewrite_template_if: "0 positives after ~150 contacted with it, across batches"
-  stop_loss: {bounce_pct: 2, complaints: 1, warmup_score_min: 90}
-
-# LinkedIn settings live in the outbound-linkedin-skills repo (config/linkedin.config.yaml)
-
-notion:
-  # Outbound page → Email / LinkedIn / Weekly Review / Experiment pages, each holding its databases
-  outbound_page: "43543742d07481b78184c2fdec2a0409"
-  email_data_source: "collection://43543742-d074-813e-87f6-000b0712304c"
-  # LinkedIn, Weekly review and Experiment IDs are in skills/tracker-sync/SKILL.md
+# LinkedIn settings live in the outbound-linkedin-skills repo (config/linkedin.config.yaml), which still uses Notion.
