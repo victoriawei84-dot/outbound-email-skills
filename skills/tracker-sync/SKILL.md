@@ -5,6 +5,9 @@ description: Read and write the Constants Email Tracker (a Google Sheet with Con
 
 # Tracker sync
 
+Create a fresh standalone three-tab tracker per batch. Use the colleague’s workbook as the format reference. Import only this batch. Check historical trackers and suppression lists solely for deduplication.
+
+
 ## Current direct Gmail workflow
 
 Apply the direct Gmail pre-send check and tracking rules in sending-guardrails. Use the configured physical-address footer on every email. Record opens as unknown. Keep trial visits, demo-link visits and confirmed bookings separate; missing telemetry stays unknown. Report unique booked demos per 100 sent and show the underlying counts. Apply these rules whenever legacy examples assume an add-on.

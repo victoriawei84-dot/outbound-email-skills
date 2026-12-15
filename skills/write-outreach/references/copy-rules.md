@@ -1,5 +1,8 @@
 # Copy rules
 
+For draft generation, follow the current write-outreach three-arm rule over older examples. End drafts at Artur’s signature. Check A/B/C link counts (0/2/1).
+
+
 These rules came from reading 10+ published cold-email skill sets (see the README's credits) and keeping what most of them agree on. Where they disagree, the choice we made is noted. Every draft must pass the QA checklist at the end before it is sent or approved.
 
 ## What moves replies, in order

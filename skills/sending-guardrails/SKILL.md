@@ -5,6 +5,9 @@ description: The deliverability, volume and compliance rules every send must pas
 
 # Sending guardrails
 
+For draft generation, follow the current write-outreach three-arm rule over older examples. End drafts at Artur’s signature. Check A/B/C link counts (0/2/1).
+
+
 ## Constants workspace
 
 Use only the Constants Outbound workspace under victoria@constants.io for Constants outreach. Before the first operation in each session and after any account, workspace, or connection change, verify the active workspace on the same access route. In the sidebar, check the account and selected workspace name. For MCP, use a read-only workspace identity check or compare distinctive saved lists with the verified dashboard (previously Princeton headhunters and Outbound). If the connector shows only R-S1 or its workspace is ambiguous, use the verified sidebar instead. If neither route can be verified, pause Constants operations. Credit balances and list counts change and are not identifiers.

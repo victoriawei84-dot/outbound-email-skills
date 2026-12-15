@@ -73,7 +73,7 @@ constants:
 
 tracker:
   kind: google_sheet           # a new Google Sheet "Constants Email Tracker", tabs Contacts / Runs / Search quality / Learnings
-  url: TODO                    # paste the sheet link once it's created
+  url: "https://docs.google.com/spreadsheets/d/1UhubwjcK6vXPxdA_en7ju2X_XjflRe5Wb3Smh_VegCk/edit"
   local_fallback: data/email-tracker/   # CSVs per tab while no Google Sheets connector is connected (git-ignored)
   dedupe_against:              # nobody already contacted or already a user gets a cold email
     - "Constants Outbound Tracker (Artur's LinkedIn/X Contacts tab)"
