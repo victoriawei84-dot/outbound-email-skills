@@ -43,7 +43,7 @@ source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach
 Create a Google Sheet "Constants Email Tracker" with four tabs, importing the CSVs in `examples/tracker/` (Contacts, Runs, Search quality, Learnings), and paste its link into `config tracker.url`. Until a Google Sheets connector is connected, Claude keeps the tabs as CSVs in `data/email-tracker/` (not committed) for you to import.
 
 ## Tech stack and where to see the numbers
-Google Workspace inboxes send; **Smartlead** handles warmup, the window, opens, replies, stop-on-reply and unsubscribe, and its campaign dashboard shows **open rate and reply rate** per step and per format (variants A/B/C = F1/F2/F3). Calendly/Cal.com books demos (`utm_content=ID`), PostHog counts clicks and signups (`r=ID`), and the Google Sheet joins it all; `weekly-review` reads it on Mondays. Details: `sending-guardrails` section 10.
+We send from **Gmail** (`arturf@tryconstants.io`) through a mail-merge add-on run from the Google Sheet (TODO pick one, e.g. GMass or YAMM). The add-on writes **opens, replies and unsubscribes** into the sheet; without it there's no open rate and follow-ups go out by hand. Reply rate per format comes from the sheet's `Format` column. Calendly/Cal.com books demos (`utm_content=ID`), PostHog counts clicks and signups (`r=ID`), and the Google Sheet joins it all; `weekly-review` reads it on Mondays. Details: `sending-guardrails` section 10.
 
 ## Install
 

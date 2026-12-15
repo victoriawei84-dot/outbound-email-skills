@@ -23,7 +23,7 @@ Every claim comes from `config/outbound.config.yaml`. Every email passes `copy-r
 ## Signature and footer
 ```
 Best,
-Artur {{sender_last_name}}
+Artur Filipowicz
 Co-founder & CPO, Constants
 
 {physical address} · Unsubscribe
@@ -49,7 +49,7 @@ Each format arranges the same 3 paragraphs differently. `{{opening}}`, `{{pain}}
 > It's free to try, 1,000 credits and no card: {{tracked_link}}. Or grab 20 minutes and we'll run your search live together: {{booking_link}}
 >
 > Best,
-> Artur {{sender_last_name}}
+> Artur Filipowicz
 > Co-founder & CPO, Constants
 
 ### F2 Question (signal + one question)
@@ -62,7 +62,7 @@ Each format arranges the same 3 paragraphs differently. `{{opening}}`, `{{pain}}
 > Free to try, 1,000 credits and no card: {{tracked_link}}. Happy to run it live with you too and find some hidden gems: {{booking_link}}
 >
 > Best,
-> Artur {{sender_last_name}}
+> Artur Filipowicz
 > Co-founder & CPO, Constants
 
 ### F3 Example (signal, then the search they'd type)
@@ -75,7 +75,7 @@ Each format arranges the same 3 paragraphs differently. `{{opening}}`, `{{pain}}
 > Try it free (1,000 credits, no card): {{tracked_link}}. Or if you'd rather see it first, pick a time and we'll run one live: {{booking_link}}
 >
 > Best,
-> Artur {{sender_last_name}}
+> Artur Filipowicz
 > Co-founder & CPO, Constants
 
 **Rotation:** assign F1, F2, F3 in turn across the day's sends (`segment-and-prioritize`), and also rotate the wording of paragraphs 2 and 3 between the formats' versions, so no two emails of the day are identical. Never rotate the facts.
@@ -159,7 +159,7 @@ Subject: `{{use_case_subject}}` (2 to 5 words, lowercase, names the outcome)
 > Free to try, 1,000 credits and no card: {{tracked_link}}. Or grab 20 minutes and we'll run it live on a real example: {{booking_link}}
 >
 > Best,
-> Artur {{sender_last_name}}
+> Artur Filipowicz
 > Co-founder & CPO, Constants
 
 | Slot | What it is |
@@ -180,7 +180,7 @@ Subject: `{{use_case_subject}}` (2 to 5 words, lowercase, names the outcome)
 > Free to try, 1,000 credits and no card: constants.io/people-search?r=e12. Happy to run it live with you too and find some hidden gems: {booking link}
 >
 > Best,
-> Artur {last name}
+> Artur Filipowicz
 > Co-founder & CPO, Constants
 >
 > {physical address} · Unsubscribe
@@ -214,7 +214,7 @@ E3:
 > If it's a yes after all: {{booking_link}}
 >
 > Best,
-> Artur {{sender_last_name}}
+> Artur Filipowicz
 > Co-founder & CPO, Constants
 
 Never "just bumping this". Don't repeat the credits or the link inside a thread where they already are.
@@ -224,14 +224,14 @@ Never "just bumping this". Don't repeat the credits or the link inside a thread 
 - **New format:** replace the worst format only after each has 100+ sends (`results.md`); keep at most 3 running.
 - **Changing one:** edit it here and note the date under its heading, so `weekly-review` compares before and after.
 
-Variables: `{{first_name}}`, `{{company_name}}`, `{{open_role}}`, `{{city}}`, `{{role_title}}`, `{{round}}`, `{{post_topic}}`, `{{their_niche}}`, `{{competitor}}`, `{{pain_paraphrase}}`, `{{example_query}}`, `{{tracked_link}}`, `{{booking_link}}`, `{{sender_last_name}}`, `{{id}}`. Every one needs a fallback that still reads naturally (`{{ in city}}` disappears when blank); a row missing a required one with no fallback is skipped, never sent with a blank.
+Variables: `{{first_name}}`, `{{company_name}}`, `{{open_role}}`, `{{city}}`, `{{role_title}}`, `{{round}}`, `{{post_topic}}`, `{{their_niche}}`, `{{competitor}}`, `{{pain_paraphrase}}`, `{{example_query}}`, `{{tracked_link}}`, `{{booking_link}}`, `Filipowicz`, `{{id}}`. Every one needs a fallback that still reads naturally (`{{ in city}}` disappears when blank); a row missing a required one with no fallback is skipped, never sent with a blank.
 
 ---
 
 ## Technical: footer, tracking and unsubscribe
-Set once in the sending tool; full setup in `sending-guardrails` section 9.
+We send from Gmail (arturf@tryconstants.io) through a mail-merge add-on run from the Google Sheet; full setup in `sending-guardrails` sections 9 and 10.
 
-- **Footer** on every email (E1, E2, E3, welcome), added by the sending tool under the signature: `{physical address} · Unsubscribe`, plus the one-click `List-Unsubscribe` headers. Anyone who unsubscribes is stopped and put on do-not-contact the same day.
-- **Open rate** = opened / sent (pixel on our custom tracking domain). A deliverability check only; Apple Mail inflates it.
+- **Footer** on every email (E1, E2, E3, welcome), added by the add-on under the signature: `{physical address} · Unsubscribe` (with plain Gmail and no add-on: `{physical address} · Reply "unsubscribe" to opt out`). Anyone who unsubscribes is stopped and put on do-not-contact the same day.
+- **Open rate** = opened / sent (the add-on's pixel; plain Gmail has no open tracking). A deliverability check only; Apple Mail inflates it.
 - **Reply rate** = human replies / sent. With positive replies, signups and demos, it decides which format and template win.
 - **Clicks** = people who opened the tracked link (`?r=ID`) or the demo link.

@@ -35,11 +35,12 @@ demo:
 
 sender:
   name: Artur                  # emails go out from his account, in his voice ("we're building Constants")
-  last_name: TODO              # for the signature; confirm the exact spelling
+  last_name: Filipowicz
+  email: arturf@tryconstants.io  # inbox 1; inbox 2 TODO
   title: "Co-founder & CPO, Constants"
   signature: |                 # plain text, no logo, no links
     Best,
-    Artur {last_name}
+    Artur Filipowicz
     Co-founder & CPO, Constants
   school: Princeton            # "fellow Tiger here" only for real Princeton alumni
   physical_address: TODO       # required in every email footer (CAN-SPAM); a PO box or virtual mailbox works
@@ -81,7 +82,8 @@ tracker:
   id_prefix: "e"               # contact IDs e1, e2, … (LinkedIn uses li, X uses x)
 
 sending:
-  tool: smartlead              # TODO confirm (Smartlead or Instantly); warmup, rotation, window, opens, replies, stop-on-reply, unsubscribe
+  tool: gmail                  # decided 2026-12-15: we send from Google Workspace Gmail
+  gmail_addon: TODO            # mail-merge add-on run from the Google Sheet (e.g. GMass or YAMM): opens, clicks, unsubscribe link, scheduled sends, follow-ups that stop on reply. Without it: no open rate, follow-ups by hand
   inboxes: 2
   window: {start: "09:00", end: "14:00", timezone: recipient, days: weekdays}
   min_gap_minutes: 3           # between two sends from one inbox, randomized
@@ -96,14 +98,14 @@ sending:
 
 tracking:
   opens: true                  # open rate, through a custom tracking domain; directional only (Apple Mail inflates it)
-  custom_tracking_domain: TODO # e.g. track.tryconstants.com, a CNAME per sending domain, set in the sending tool
+  custom_tracking_domain: TODO # optional, if the add-on supports it (e.g. track.tryconstants.io); improves deliverability of the open pixel
   clicks: true                 # the tracked link's r= code already tells us who clicked; tool click tracking optional
   replies: true                # reply rate = human replies / sent (no OOO, no bounces)
   low_open_alert_pct: 20       # under this after 50 sends: probably spam, pause and check placement
 
 unsubscribe:
-  footer_link: true            # the sending tool's unsubscribe link in every email's footer
-  one_click_header: true       # List-Unsubscribe + List-Unsubscribe-Post headers (Gmail/Yahoo one-click)
+  footer_link: true            # the add-on's unsubscribe link; plain Gmail fallback: reply "unsubscribe"
+  one_click_header: if_addon   # List-Unsubscribe headers, only if the add-on adds them; Gmail/Yahoo require them only for bulk senders (5,000+/day), far above our volume
   honor_within: same day       # law allows 10 business days (CAN-SPAM), Gmail/Yahoo 2 days; we do it the same day
   footer: "{physical_address} · Unsubscribe"   # under the signature
 

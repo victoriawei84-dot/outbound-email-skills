@@ -13,7 +13,7 @@ Greeting on its own line (`Hi {{first_name}},`, or `Hi {{first_name}}, fellow Ti
 2. **What Constants is and why it's better:** we're building Constants; you describe who you need in one sentence of plain English (with an example) and get the people with contact info, found by what they post and build. A tool they run themselves.
 3. **Free to try + a demo:** the tracked free-to-try link and the demo link.
 
-Then the signature (`Best,` / `Artur {last name}` / `Co-founder & CPO, Constants`) and the footer the sending tool adds (address · Unsubscribe). Formats F1 to F3 (`templates.md`) arrange these three paragraphs differently.
+Then the signature (`Best,` / `Artur Filipowicz` / `Co-founder & CPO, Constants`) and the footer the sending tool adds (address · Unsubscribe). Formats F1 to F3 (`templates.md`) arrange these three paragraphs differently.
 
 ## Length
 - **E1:** 60–100 words before the signature (3 short paragraphs).
@@ -63,7 +63,7 @@ Our rules:
 - **Follow-up openers:** "Just following up", "Bumping this", "Circling back", "Checking in", "Did you see my last email", "I never heard back", "As per my last email".
 - **Buzzwords:** leverage, synergy, seamless, robust, cutting-edge, revolutionary, game-changer, best-in-class, innovative, unlock, empower, supercharge, streamline, holistic, solutions.
 - **AI tells:** em or en dashes (use a period or a comma), "It's not X, it's Y", colon reveals ("The result: …"), a question the email then answers itself, three-item lists in sentences, "In today's fast-paced world".
-- **Sign-offs:** "Best regards", "Warm regards", "Cheers!". Use the signature: `Best,` / `Artur {last name}` / `Co-founder & CPO, Constants`.
+- **Sign-offs:** "Best regards", "Warm regards", "Cheers!". Use the signature: `Best,` / `Artur Filipowicz` / `Co-founder & CPO, Constants`.
 - **Spam-tier words:** never in a subject: free, guarantee, risk-free, act now, limited time, urgent, winner, $, 100%, no cost, credit card. In the body, "free to try" appears once (paragraph 4) and nowhere else; no other word from this list.
 
 ## Variation (so no two sends are identical)

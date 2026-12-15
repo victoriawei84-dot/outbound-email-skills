@@ -8,11 +8,11 @@ description: The deliverability, volume and compliance rules every send must pas
 These rules aren't optional, and no outreach goal overrides them. A burned domain costs more time than any batch saves. When a rule and a request conflict, follow the rule and say so.
 
 ## 1. Infrastructure (once, then weekly)
-- **Never send cold email from `constants.io`.** Use lookalike domains (e.g. `tryconstants.com`, `getconstants.co`) whose root redirects to constants.io. `.com` / `.co` only.
+- **Never send cold email from `constants.io`.** Use lookalike domains whose root redirects to constants.io. Inbox 1 is `arturf@tryconstants.io` (Google Workspace).
 - **2 inboxes** (config `sending.inboxes`), at most 2 per domain, both in Artur's name.
 - **SPF, DKIM and DMARC** pass on every sending domain (`dig TXT domain`, `dig TXT _dmarc.domain`).
 - **Warmup:** 14+ days before the first cold email, and warmup keeps running for the inbox's whole life.
-- **One sending tool** (Smartlead or Instantly) does the rotation between the 2 inboxes, the send window, the stop-on-reply and unsubscribes.
+- **Sending is Gmail** (Google Workspace), config `sending.tool: gmail`. "The sending tool" in these skills means Gmail plus the mail-merge add-on (`sending.gmail_addon`), which sends from the Google Sheet at scheduled times, tracks opens and clicks, adds the unsubscribe link, and stops follow-ups on reply. Without an add-on, every send, follow-up and stop is done by hand from the sheet (section 10).
 - `inboxes.csv` (format in `examples/inboxes.csv`, real file stays out of git): inbox, domain, warmup start, status. Add `--first-send YYYY-MM-DD` to `send_plan.py` once cold sending starts.
 
 ## 2. Volume: the ramp
@@ -87,47 +87,41 @@ Log each pause in the tracker's Runs tab with the date and reason.
 ### Open rate and reply rate
 | Metric | How it's measured | How to read it |
 |---|---|---|
-| **Open rate** | Opened / sent, from the sending tool's open pixel, served from our custom tracking domain | **Directional only.** Apple Mail and security scanners "open" emails automatically, so it runs high. Use it to spot spam: under 20% after 50 sends from an inbox means it's probably landing in spam; pause and check placement. Never pick a format or template by opens |
-| **Reply rate** | Human replies / sent (no out-of-office, no bounces), counted per format, template, tier and audience | The real test, with positive replies, signups and demos |
-| Click rate | People who opened the tracked link (`?r=ID`) / sent | Interest |
-
-Setup in the sending tool, once per sending domain: add the custom tracking domain (a CNAME such as `track.tryconstants.com`), turn open tracking on, and check that the sync to the tracker brings `Opened`, `Replied` and `Clicked link` every day (`tracker-sync`).
+| **Open rate** | Opened / sent, from the add-on's open pixel. **Plain Gmail can't track opens**; with no add-on, there is no open rate | **Directional only.** Apple Mail and security scanners "open" emails automatically, so it runs high. Use it to spot spam: under 20% after 50 sends from an inbox means it's probably landing in spam; pause and check placement. Never pick a format or template by opens |
+| **Reply rate** | Human replies / sent (no out-of-office, no bounces), per format, template, tier and audience. Works with or without the add-on: the add-on marks replies in the sheet, or Gmail's `Outbound/Replied` label is counted | The real test, with positive replies, signups and demos |
+| Click rate | People who opened the tracked link (`?r=ID`) / sent; PostHog sees it, no add-on needed | Interest |
 
 ### Unsubscribe
-Every email (E1, E2, E3, welcome note) has:
-1. **A footer** added by the sending tool, under the signature (`templates.md`, Signature and footer):
-   ```
-   {physical address} · Unsubscribe
-   ```
-   "Unsubscribe" is the sending tool's unsubscribe link (one click, no login, no reply needed).
-2. **One-click unsubscribe headers** (`List-Unsubscribe` and `List-Unsubscribe-Post`), turned on in the sending tool. Gmail and Yahoo show an "Unsubscribe" button next to the sender.
-3. **The opt-out line** in the body is optional (`sender.opt_out_line`); the link is what makes it compliant.
+Every email (E1, E2, E3, welcome note) ends with the footer under the signature (`templates.md`, Signature and footer):
+- **With the add-on:** `{physical address} · Unsubscribe`, where Unsubscribe is the add-on's link (one click, no login). The add-on suppresses the address in every later send.
+- **Plain Gmail:** `{physical address} · Reply "unsubscribe" to opt out`. A reply is a valid opt-out under CAN-SPAM; one-click headers are required by Gmail and Yahoo only for bulk senders (5,000+ a day), far above our volume.
 
-When someone unsubscribes (link, header, or a "remove me" reply): the sending tool stops all sequences, `tracker-sync` sets Status `Unsubscribed` and adds them to the do-not-contact list **the same day**, at person level (and domain if they ask). Test it on every new inbox before the first batch: send to yourself, click Unsubscribe, and check that the address is suppressed.
+When someone opts out (link or reply), `tracker-sync` sets Status `Unsubscribed` and adds them to the do-not-contact list **the same day**, at person level (and domain if they ask). Test it before the first batch: send to yourself, opt out, and check the address is suppressed.
 
 ## 10. The tech stack: where each number comes from
 
 | Layer | Tool | What it does | Where you look |
 |---|---|---|---|
-| Inboxes | Google Workspace, 2 inboxes on lookalike domains (`examples/inboxes.csv`) | Send and receive as Artur; SPF, DKIM, DMARC set | Gmail, for replies |
-| Sending | **Smartlead** (`sending.tool`; Instantly works the same way) | Warmup, inbox rotation, 9 AM to 2 PM recipient window, the ramp cap, the open pixel on our tracking domain, reply detection with stop-on-reply, the unsubscribe link and headers | **Campaign dashboard: open rate, reply rate, bounces and unsubscribes per campaign, per step (E1/E2/E3) and per variant** |
-| Formats | Smartlead variants A/B/C = F1/F2/F3 (or a custom field `format`) | Rotation and the per-format split come from the tool itself | Campaign → Variants tab: reply rate per format |
-| Demos | Calendly or Cal.com (`demo.calendar_tool`) | The demo link carries `utm_content=ID`, so each booking matches a row | Calendar tool's bookings; a booking stops the sequence |
-| Signups and clicks | PostHog (in Artur's tracker) | The free-to-try link carries `r=ID`, so each click and signup matches a row | PostHog, then the tracker's `Signed up` |
-| Sourcing and emails | Constants MCP; an email verifier (MillionVerifier or similar) | Finds people and their work emails; verify before sending | `source-prospects`, `dedupe-enrich` |
-| Tracker | Google Sheet "Constants Email Tracker" (`tracker.url`) | One row per person with every status; Runs tab per day | **The sheet: the single place for the whole funnel** |
-| Readout | `weekly-review` (Mondays) | Reply rate, positives, signups, demos by format, template, tier, audience; open rate only as a spam check | The weekly table in chat, logged to Learnings |
+| Inboxes | Google Workspace Gmail: `arturf@tryconstants.io` (+ inbox 2, TODO) | Sends and receives as Artur; SPF, DKIM, DMARC set | Gmail, for replies |
+| Sending | Gmail + a mail-merge add-on run from the Google Sheet (`sending.gmail_addon`, e.g. GMass or YAMM) | Sends each row's own email at a scheduled time inside 9 AM to 2 PM, tracks opens, adds the unsubscribe link, follow-ups that stop on reply | **Open rate and reply rate per send go straight into the sheet's columns** |
+| Formats | The sheet's `Format` column (F1/F2/F3) | Every row carries its format, so rates split by format with a filter | The sheet, filtered by Format |
+| Demos | Calendly or Cal.com (`demo.calendar_tool`) | The demo link carries `utm_content=ID`, so each booking matches a row | The calendar's bookings |
+| Signups and clicks | PostHog (in Artur's tracker) | The free-to-try link carries `r=ID` | PostHog, then the sheet's `Clicked link` / `Signed up` |
+| Sourcing and emails | Constants MCP; an email verifier | Finds people and work emails; verify before sending | `source-prospects`, `dedupe-enrich` |
+| Tracker | Google Sheet "Constants Email Tracker" (`tracker.url`) | One row per person; Runs tab per day | **The single place for the whole funnel** |
+| Readout | `weekly-review` (Mondays) | Reply rate, positives, signups, demos by format, template, tier, audience | The weekly table, logged to Learnings |
 
 **Daily loop:**
-1. Smartlead sends inside the window and stops anyone who replies.
-2. At the end of the day, `tracker-sync` brings Smartlead's numbers into the sheet: an export of the campaign (CSV), or Smartlead's API with a key the user puts in `.env` themselves.
-3. Bookings (utm_content) and signups (r=) are matched to rows by ID.
-4. On Monday, `weekly-review` reads the sheet.
+1. Claude drafts into the sheet; the user approves (each T1, the T2 batch).
+2. The add-on sends the approved rows from Gmail inside the window, at most the ramp's number for the day.
+3. Replies: the add-on marks them (or label the thread `Outbound/Replied` in Gmail); `reply-handling` classifies them.
+4. End of day: `tracker-sync` fills clicks, signups and demos by ID and stops anyone who must stop.
+5. Monday: `weekly-review` reads the sheet.
+
+**Without an add-on (plain Gmail):** the user sends each approved email from Gmail with **Schedule send** at the recipient's 9 AM to 2 PM; follow-ups go out by hand from the sheet's `Next send`, skipping anyone marked Replied. There's no open rate; reply rate comes from the sheet. This works for weeks 1 to 2 (10 a day) but not at 50+ a day.
 
 **Quick answers:**
-- *"What's today's open and reply rate?"* Smartlead's campaign dashboard, live.
-- *"Which format wins?"* Smartlead's variant view for opens and replies; the weekly review for signups and demos per format, since only the sheet joins those.
+- *"Where's my open and reply rate?"* In the sheet (the add-on writes them), and in the weekly review by format.
 - *"Who signed up or booked?"* The sheet.
 
-Claude can't read Smartlead or Google Sheets directly yet. Until a connector exists, the user drops the export CSV into `data/email-tracker/`, and Claude syncs and reviews from there.
-
+Claude can't open Gmail or Google Sheets from here yet. Until a connector is set up, the user exports the sheet as CSV into `data/email-tracker/`, and Claude syncs and reviews from there.

@@ -12,7 +12,7 @@ Read first, every time:
 
 ## Principles
 1. **It's mass email, so it has to read like one person wrote to one person.** A personal first line on every email: their signal, or a true line about their job.
-2. **Artur's voice, from his account.** "We're building Constants." Never Artur in the third person. Signed `Best,` / `Artur {last name}` / `Co-founder & CPO, Constants`.
+2. **Artur's voice, from his account.** "We're building Constants." Never Artur in the third person. Signed `Best,` / `Artur Filipowicz` / `Co-founder & CPO, Constants`.
 3. **A tool they run themselves.** Say so plainly; they still do the outreach.
 4. **Give before asking.** The offer is a live run on their real search ("we can run it live together and find some hidden gems"), and a free account with the tracked link. Never a promised result.
 5. **Every email of the day is different** (rotated format + rotated wording), and each format is measured by replies.
