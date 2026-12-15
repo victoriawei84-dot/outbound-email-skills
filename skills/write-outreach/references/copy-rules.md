@@ -57,15 +57,15 @@ Our rules:
    - Would they want to open it?
    - Does it sound like a person wrote it, not a template or a pitch?
    - Is it free of promises (no "in minutes", "guaranteed", "the perfect hire")?
-   If any answer is no, rewrite it. Examples that fail: `Sharper shortlists?` (unclear, odd), `Your HR director search` (reads like a fragment), `From a fellow tiger` (vague), `Your hardest role` (bait).
+   If any answer is no, rewrite it. Examples that fail: `Sharper shortlists?` (unclear, odd), `Your HR director search` (reads like a fragment), `Sourcing at {{company_name}}?` and `Searches at {{company_name}}?` (a company name says nothing about what we do), `Data engineers by what they've built` (a phrase, not a reason to open), `From a fellow tiger` (vague), `Your hardest role` (bait).
 4. **Name the topic, don't sell.** Gong: selling or buzzwords in the subject cost opens. Mix questions and plain statements; the evidence on questions is mixed.
 5. **The first line pays it off.** If the subject is about sourcing time, the first lines are about sourcing time.
 6. **Banned:** "quick question", "checking in", "following up", "touching base", a fake "re:" or "fwd:", the recipient's first name, numbers, `$ % !`, spam-tier words such as "free", "guarantee" or "offer", and vague bait ("a thought", "idea for you", "this caught my eye").
 7. **Princeton:** say "Princeton" plainly, never "tiger". Only about 1 in 10 alumni get Princeton in the subject (`Princeton alum building for recruiters`); the greeting carries it for everyone else: `Hi {{first_name}}, fellow Princeton alum here.`
-8. **No two subjects alike in a day.** Many emails with one subject look like a blast. No subject text more than once a day, and put the person's role or niche in it whenever we know it.
+8. **No two subjects alike in a day.** Many emails with one subject look like a blast. No subject text more than once a day, and put the person's role or niche in it whenever we know it. Never just a company name.
 9. **Mix two kinds** (about 60/40), plus the rare Princeton one:
-   - **Their role, clearly:** `Finding data engineers faster?`, `Searching for an HR director?`, `Mainframe engineers are hard to find`, `Java developers by what they've built`, `Running a COO search?`
-   - **The benefit, clearly:** `Spend less time sourcing?`, `Sourcing without boolean strings`, `Search candidates in plain English`, `Search by skills, not titles`, `Less time on candidate research?`. Write new ones in the same spirit, each passing the self-check.
+   - **Their role, clearly:** `Hiring a Java developer?`, `Finding data engineers faster?`, `Searching for an HR director?`, `Running a COO search?`
+   - **The benefit, clearly:** `Want to source candidates faster?`, `Finding candidates faster?`, `Spend less time sourcing?`, `Sourcing without boolean strings`, `Search candidates in plain English`, `Search by skills, not titles`, `Less time on candidate research?`. Write new ones in the same spirit, each passing the self-check.
 
 ## Banned words and phrases (auto-reject)
 - **Openers:** "I hope this finds you well", "I came across your profile", "I wanted to reach out", "My name is…", "I know you're busy", "Quick question".
