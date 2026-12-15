@@ -50,7 +50,8 @@ Researched December 2026. Mostly vendor data, so read it as direction:
 - **Opens are a weak measure** (Apple Mail Privacy Protection inflates them), so subjects are judged by replies and demos, not opens.
 
 Our rules:
-1. **2–5 words, lowercase** (names like Princeton keep their capital). Six at most.
+1. **2–4 words, lowercase** (names like Princeton keep their capital). Five at most. Reply.io (712K first emails) saw replies fall at 5+ words; Gong found 1–4 words open best.
+1b. **Name the topic, don't sell.** Gong: selling or buzzwords in the subject cost opens. Mix questions and plain statements (`controls engineer search`); the evidence on questions is mixed, so don't make every subject a question.
 2. **A question about a problem they'd recognize** is the default for list-only emails: `less time sourcing?`, `lists still manual?`. With a signal, name their thing: `your post on {{post_topic}}`, `hiring a {{open_role}}?`.
 3. **The first line pays it off.** If the subject asks "less time sourcing?", the first line is about sourcing time.
 4. **Never a vague or bait subject:** no "your hardest role", "a thought", "idea for you", "this caught my eye".
