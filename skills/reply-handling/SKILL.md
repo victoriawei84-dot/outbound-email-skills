@@ -19,15 +19,17 @@ Use only the Constants Outbound workspace under victoria@constants.io for Consta
 Replies go out from Artur's account in the first person. Claude drafts; **a person reads each reply before it's sent**. Anything only Artur can decide (pricing, partnerships, anything legal, a call he hasn't agreed to) goes to him with a suggested answer.
 
 ## Classify
+**Rule: any negative reply, or any request to stop, goes on the do-not-contact list the same day** (`data/do_not_contact.csv` and the tracker), and every sequence for that person stops: email and LinkedIn. This covers declines, "not interested", "stop", "remove me", annoyed or hostile replies, and a bare "not right now" with no later date. Only a "not now" where they name a later time ("try me next quarter") stays off the list.
+
 | Reply type | What it looks like | Response | Tracker |
 |---|---|---|---|
 | **Positive** | "Sure", "how does it work?", "I'll try it", sends a role | Within 30 minutes in work hours. If they sent a role: offer to run it live, 2 times + the booking link. If they said they'll try it: one line on how to start (describe who you need in a sentence), no repeat of the link or credits | Status `Replied`, Reply type `Positive` → `Demo booked` when it's on the calendar |
 | **Question** | "How is this different from X?", "are they actively looking?" | Answer briefly from config facts only. If results would answer it better than words, offer to show it live | `Replied`, `Question` |
-| **Not now** | "Maybe next quarter" | Thank them; ask when; no pitch | `Not now`, Next send = their date (or +90 days) |
-| **Decline** | "Not interested", "we're all good" | One polite line, no counter-pitch | `Declined`, add to do-not-contact |
+| **Not now** | They name a later time: "maybe next quarter" | Thank them; no pitch | `Not now`, Next send = their date. A "not now" with no time is a Decline |
+| **Decline / negative** | "Not interested", "we're all good", "not right now", any negative reply | One polite line, no counter-pitch | `Declined`, do-not-contact the same day |
 | **Wrong person** | "Talk to Y" | Thank them; ask for the right person; new row "referred by …" | `Declined` (+ new row) |
 | **Out of office** | Auto-reply | No reply; pause until back + 1 business day | `OOO`, Next send = return + 1 |
-| **Unsubscribe / hostile** | "Remove me", "spam" | Stop everywhere the same day; one short confirmation, or none | `Unsubscribed`, do-not-contact (person, domain if asked) |
+| **Stop / hostile** | "Remove me", "stop emailing", "spam" | Stop everywhere the same day; one short confirmation, or none | `Do not contact`, do-not-contact list (person; domain if they ask for the company) |
 | **Bounce** | Mailer-daemon | — | `Bounced`, do-not-contact; counts toward the pause rules |
 
 ## Rules
