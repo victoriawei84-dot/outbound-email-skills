@@ -1,11 +1,11 @@
 ---
 name: tracker-sync
-description: Read and write the Constants Email Tracker (a Google Sheet with Contacts, Runs, Search quality and Learnings tabs) using the allowed status moves, keep it in step with the sending tool every day (sends, clicks, replies, bounces), match signups and booked demos so sequences stop, and log each run. Use whenever a step adds people, moves a status, logs a send or reply, or at the end of the day.
+description: Read and write the Constants Email Tracker (a Google Sheet with Contacts, Runs and Unsubscribe tabs) using the allowed status moves, keep it in step with the sending tool every day (sends, clicks, replies, bounces), match signups and booked demos so sequences stop, and log each run. Use whenever a step adds people, moves a status, logs a send or reply, or at the end of the day.
 ---
 
 # Tracker sync
 
-Create a fresh standalone three-tab tracker per batch. Use the colleague’s workbook as the format reference. Import only this batch. Check historical trackers and suppression lists solely for deduplication.
+Use the single permanent email tracker in Victoria’s Drive at config tracker.url for every outbound email run. Keep the initial 56 contacts and append new unique prospects to Contacts. Before enrichment or adding a new prospect, compare against Contacts, Unsubscribe, and the separate LinkedIn/X Contacts history. Exclude anyone previously contacted on LinkedIn at any date. Match normalized profile URL or work email, then full name plus company; hold ambiguous identities. Keep historical records in their source tracker. Recheck exclusions before sending.
 
 
 ## Current direct Gmail workflow
@@ -17,7 +17,7 @@ Apply the direct Gmail pre-send check and tracking rules in sending-guardrails. 
 Use only the Constants Outbound workspace under victoria@constants.io for Constants outreach. Before the first operation in each session and after any account, workspace, or connection change, verify the active workspace on the same access route. In the sidebar, check the account and selected workspace name. For MCP, use a read-only workspace identity check or compare distinctive saved lists with the verified dashboard (previously Princeton headhunters and Outbound). If the connector shows only R-S1 or its workspace is ambiguous, use the verified sidebar instead. If neither route can be verified, pause Constants operations. Credit balances and list counts change and are not identifiers.
 
 
-The email tracker is a **Google Sheet, "Constants Email Tracker"** (config `tracker.url`), with the same tabs as Artur's Constants Outbound Tracker. It's the source of truth for email; the sending tool is where emails go out.
+The email tracker is a **Google Sheet, "Constants Email Tracker"** (config `tracker.url`), with three tabs for contacts, rounds and blocked contacts. It's the source of truth for email; the sending tool is where emails go out.
 
 **Access:** through a Google Drive / Sheets connector when one is connected. Until then, Claude keeps the tabs as CSVs in `data/email-tracker/` (git-ignored) and tells the user which rows to paste or import. The empty tabs are in `examples/tracker/` to import into a new sheet.
 
@@ -26,8 +26,9 @@ The email tracker is a **Google Sheet, "Constants Email Tracker"** (config `trac
 |---|---|---|
 | **Contacts** | person | ID, Added, Audience, Persona, Tier, Princeton, First name, Last name, Title, Company, Company size, LinkedIn, Email, Email status, Location, Timezone, Signal, Signal link, Signal date, Template, Format, Subject, Batch, Tracked link, Inbox, Status, Step, E1 sent, E2 sent, E3 sent, Next send, Opened, Clicked link, Reply date, Reply type, Reply, Demo booked, Demo date, Signed up, Active, Paid, Notes |
 | **Runs** | run (each sourcing or sending day) | Date, Run, Audience, Searched, Kept, With email, Disqualified, T1 drafted, T2 drafted, Approved, Sent, Opened, Replies, Positive, Demos booked, Signups, Bounces, Unsubscribed, Credits used, Stopped at, Notes |
-| **Search quality** | Constants query | Date, Audience, Query, Results, Relevant, With email, Credits, Issues, Best example, Worst example |
-| **Learnings** | lesson | Date, Area, Learning, Evidence (IDs, counts), Rule now |
+| **Unsubscribe** | blocked person or explicitly blocked domain | Email, Domain, Scope, Requested at, Received by inbox, Contact ID, Gmail thread ID, Notes |
+
+For each round append one Runs row with run ID, audience, sources, dedupe counts by reason, actions, results and pending checks. Use Notes for query quality and lessons.
 
 **IDs:** `e1`, `e2`, … continuing from the highest in Contacts (LinkedIn uses `li`, X uses `x`, so IDs never clash). The ID is also the `r=` code in the tracked link.
 

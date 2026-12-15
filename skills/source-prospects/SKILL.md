@@ -33,7 +33,7 @@ Tools used: `search_people`, `get_people_search_result`, `find_contact` (10 Link
 6. **Dedupe** (`dedupe-enrich`) against the email tracker, Artur's LinkedIn/X tracker, the CRM sheet, Constants users and do-not-contact, before spending on emails.
 7. **Emails.** `find_contact` for the kept LinkedIn URLs, 10 per call. Work emails only. Repeats within 7 days are free; it only charges when it finds something.
 8. **Write rows** to the tracker's Contacts tab (`tracker-sync`): a new ID (`e1`, `e2`, … continuing from the highest), Added, Audience, Persona, Princeton, name, title, company, size, LinkedIn, Email, Location, Timezone, Signal, Signal link, Signal date, Status `Sourced`. Save the people to the Constants list `Email · {audience}` (free) so the team can see them in Constants too.
-9. **Log search quality**: one row per query in the Search quality tab (results, how many were relevant, with email, credits, issues, best and worst example).
+9. **Log search quality**: record query details in the current Runs row (results, how many were relevant, with email, credits, issues, best and worst example).
 
 ## Report back
 ```
