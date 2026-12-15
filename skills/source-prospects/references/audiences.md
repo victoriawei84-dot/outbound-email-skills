@@ -7,11 +7,19 @@ Run in this order. Each audience has one **list query** (who they are) and **sig
 
 Who we target: solo recruiters and small teams (50 or fewer), founders hiring for their own team, and small B2B teams doing their own prospecting. Bigger teams already pay for enterprise tools. Over 200 employees is Disqualified.
 
-## 1. Princeton recruiters (first)
+**Who qualifies: posted a hiring post OR is a Princeton alumnus. Either one is enough; never require both.** A Princeton alumnus needs no post, and a poster needs no Princeton. Never run a search that asks for both at once (a 2026-12-15 test spent 818 credits for 1 person). People who are both show up in both searches and are merged by dedupe.
+
+## 0. Recent agency hiring (first)
+| ID | Kind | Constants query |
+|---|---|---|
+| RAH | Signal | `US independent recruiters and headhunters, or recruiters at agencies under 200 employees, who personally posted on LinkedIn in the last 30 days about a specific role they're hiring for` |
+
+Page through with "Find more" on the same search. Record the post URL, date and size evidence.
+
+## 1. Princeton recruiters (after Recent agency hiring)
 | ID | Kind | Constants query |
 |---|---|---|
 | P-R | List | `Recruiters, sourcers, recruiting agency owners and founders who do their own hiring, in the US, at companies with 50 or fewer employees, who studied at Princeton University` |
-| P-R-role | Signal | `Princeton University alumni in the US who are recruiters or founders and posted on LinkedIn in the last 14 days about a specific role they're hiring for` |
 | P-R-pain | Signal | `Princeton University alumni who are recruiters or founders posting in the last 30 days that a role is hard to fill, still open, or that sourcing takes too long` |
 
 ## 2. Princeton BD

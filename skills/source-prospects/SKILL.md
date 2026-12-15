@@ -1,6 +1,6 @@
 ---
 name: source-prospects
-description: Build the email list with Constants. Search by background and title (Princeton alumni first, then everyone else in the ICP), check who in that audience recently posted a role, is hiring, or complained about sourcing or finding customers, get their work emails, and write the rows to the email tracker (Google Sheet). Also logs search quality. Use for "find people to email", "build a batch", "source Princeton alumni", when the queue is thin, or when someone asks where the list comes from.
+description: Build the email list with Constants. Recruiters who posted a hiring post in the last 30 days first, then Princeton alumni (with or without a post; either is enough), then everyone else in the ICP, check who in that audience recently posted a role, is hiring, or complained about sourcing or finding customers, get their work emails, and write the rows to the email tracker (Google Sheet). Also logs search quality. Use for "find people to email", "build a batch", "source Princeton alumni", when the queue is thin, or when someone asks where the list comes from.
 ---
 
 # Source prospects (Constants → email tracker)
@@ -28,7 +28,7 @@ Tools used: `search_people`, `get_people_search_result`, `find_contact` (10 Link
 1. **Pick the audience** in the order in `config audiences.order` (`references/audiences.md`): recent agency hiring first, then Princeton recruiters, Princeton BD, recruiters and BD. Move to the next audience only when the current one stops bringing new people.
 2. **List search.** Run the audience's list query (`max_results: 20`, `max_credits: 20`). Page through with new searches, changing one thing (city, title, company size), not the same query again.
 3. **Signal search on the same audience.** Run the audience's signal queries (posted a role, hiring, sourcing or prospecting pain, competitor complaint). A person who shows up here gets the signal on their row: what they posted (at most 2 sentences, paraphrased in the email later), the link and the date. Someone who only shows up here (not in the list search) is still added if they fit.
-4. **T1 check (Princeton rows only, if credits allow).** For Princeton alumni with no signal yet, `enrich_person` once to read their recent LinkedIn activity for a role they posted or a hiring post. Nobody else gets a per-person lookup.
+4. **No post check for Princeton alumni.** Princeton alone makes someone T1; don't spend credits looking for a post. Posted OR Princeton qualifies, never both required.
 5. **Keep only real fits.** Drop job seekers, students, vendors selling to the same buyers, competitor employees, companies over 200 people, and anyone who would build it themselves (engineers writing their own scrapers or agents). **Princeton is only claimed when the profile's education says Princeton University** (undergrad or grad); write the class year if it's there.
 6. **Dedupe** (`dedupe-enrich`) against the email tracker, Artur's LinkedIn/X tracker, the CRM sheet, Constants users and do-not-contact, before spending on emails.
 7. **Emails.** `find_contact` for the kept LinkedIn URLs, 10 per call. Work emails only. Repeats within 7 days are free; it only charges when it finds something.
