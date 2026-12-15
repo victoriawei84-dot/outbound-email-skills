@@ -145,22 +145,17 @@ def merge(a, b):
 
 def load_keyset(path):
     ks = set()
-    if path and Path(path).exists():
-        for row in read_rows(path, ""):
-            ks.update(keys_for(row))
-            em = norm_email(row.get("email"))
-            if em and "@" in em:
-                ks.add("dom:" + em.split("@")[1])  # allows domain-level DNC entries
-        with open(path, newline="", encoding="utf-8-sig") as f:
-            for raw in csv.DictReader(f):
-                d = norm_domain(raw.get("domain") or raw.get("company_domain") or "")
-                if d:
-                    ks.add("dom:" + d)
+    for row in read_rows(path, ""):
+        keys = keys_for(row)
+        ks.update(keys)
+        domain = norm_domain(row.get("company_domain"))
+        if domain and not keys:
+            ks.add("dom:" + domain)
     return ks
 
 
 def main(argv):
-    args, dnc, existing = [], None, []
+    args, dnc, existing = [], Path(__file__).resolve().parents[1] / "data/do_not_contact.csv", []
     it = iter(argv)
     for a in it:
         if a == "--dnc":

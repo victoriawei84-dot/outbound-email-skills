@@ -5,14 +5,25 @@ description: The deliverability, volume and compliance rules every send must pas
 
 # Sending guardrails
 
+## Constants workspace
+
+Use only the Constants Outbound workspace under victoria@constants.io for Constants outreach. Before the first operation in each session and after any account, workspace, or connection change, verify the active workspace on the same access route. In the sidebar, check the account and selected workspace name. For MCP, use a read-only workspace identity check or compare distinctive saved lists with the verified dashboard (previously Princeton headhunters and Outbound). If the connector shows only R-S1 or its workspace is ambiguous, use the verified sidebar instead. If neither route can be verified, pause Constants operations. Credit balances and list counts change and are not identifiers.
+
+
 These rules aren't optional, and no outreach goal overrides them. A burned domain costs more time than any batch saves. When a rule and a request conflict, follow the rule and say so.
+
+## Direct Gmail pre-send check
+
+Before each first email or follow-up, review new replies in both sender inboxes. If either inbox cannot be checked, hold the send. Record opt-outs from either inbox in the shared local `data/do_not_contact.csv` (columns `email,domain`). Enter the address for a personal opt-out. Enter a domain-only row for an explicit company-wide request. Reconcile existing tracker opt-outs before first use. If replies or the tracker have not been reconciled, hold the send.
+
+Run `python3 scripts/dedupe.py eligible.csv queued.csv` from the repository with the current recipients, including previously drafted follow-ups. Only send recipients from the freshly generated eligible file, with the reply-to-opt-out footer in config. Do not schedule unattended sends through this manual process.
 
 ## 1. Infrastructure (once, then weekly)
 - **Never send cold email from `constants.io`.** Use lookalike domains whose root redirects to constants.io. Inbox 1 is `arturf@tryconstants.io` (Google Workspace).
 - **2 inboxes** (config `sending.inboxes`), at most 2 per domain, both in Artur's name.
 - **SPF, DKIM and DMARC** pass on every sending domain (`dig TXT domain`, `dig TXT _dmarc.domain`).
 - **Warmup:** 14+ days before the first cold email, and warmup keeps running for the inbox's whole life.
-- **Sending is Gmail** (Google Workspace), config `sending.tool: gmail`. "The sending tool" in these skills means Gmail plus the mail-merge add-on (`sending.gmail_addon`), which sends from the Google Sheet at scheduled times, tracks opens and clicks, adds the unsubscribe link, and stops follow-ups on reply. Without an add-on, every send, follow-up and stop is done by hand from the sheet (section 10).
+- Send through the authorized Gmail mailbox after the direct Gmail pre-send check.
 - `inboxes.csv` (format in `examples/inboxes.csv`, real file stays out of git): inbox, domain, warmup start, status. Add `--first-send YYYY-MM-DD` to `send_plan.py` once cold sending starts.
 
 ## 2. Volume: the ramp
@@ -78,50 +89,12 @@ Log each pause in the tracker's Runs tab with the date and reason.
 - [ ] Deduped against the email tracker, Artur's tracker, the CRM sheet, users and do-not-contact
 - [ ] Formats rotated; no identical bodies; tracked link and demo link with the right ID on every row; signature has Artur's full name and title
 - [ ] Stop on reply on; demo-booked and signup stops wired (or the daily check scheduled)
-- [ ] Footer with address and the unsubscribe link; one-click unsubscribe header on; a test unsubscribe works
+- [ ] Verify the reply-to-opt-out footer, physical address and shared suppression check.
 - [ ] Open tracking on through the custom tracking domain
 - [ ] The user approved this batch (T2) or each email (T1) in chat
 
-## 9. Technical setup: tracking and unsubscribe
+## 9. Direct Gmail tracking
 
-### Open rate and reply rate
-| Metric | How it's measured | How to read it |
-|---|---|---|
-| **Open rate** | Opened / sent, from the add-on's open pixel. **Plain Gmail can't track opens**; with no add-on, there is no open rate | **Directional only.** Apple Mail and security scanners "open" emails automatically, so it runs high. Use it to spot spam: under 20% after 50 sends from an inbox means it's probably landing in spam; pause and check placement. Never pick a format or template by opens |
-| **Reply rate** | Human replies / sent (no out-of-office, no bounces), per format, template, tier and audience. Works with or without the add-on: the add-on marks replies in the sheet, or Gmail's `Outbound/Replied` label is counted | The real test, with positive replies, signups and demos |
-| Click rate | People who opened the tracked link (`?r=ID`) / sent; PostHog sees it, no add-on needed | Interest |
+Record the sender, contact ID and Gmail thread ID after each confirmed send. Reconcile the sent thread before retrying an uncertain send. Review both inboxes for human replies, bounces and opt-outs before any follow-up. Use the shared suppression file described above.
 
-### Unsubscribe
-Every email (E1, E2, E3, welcome note) ends with the footer under the signature (`templates.md`, Signature and footer):
-- **With the add-on:** `{physical address} · Unsubscribe`, where Unsubscribe is the add-on's link (one click, no login). The add-on suppresses the address in every later send.
-- **Plain Gmail:** `{physical address} · Reply "unsubscribe" to opt out`. A reply is a valid opt-out under CAN-SPAM; one-click headers are required by Gmail and Yahoo only for bulk senders (5,000+ a day), far above our volume.
-
-When someone opts out (link or reply), `tracker-sync` sets Status `Unsubscribed` and adds them to the do-not-contact list **the same day**, at person level (and domain if they ask). Test it before the first batch: send to yourself, opt out, and check the address is suppressed.
-
-## 10. The tech stack: where each number comes from
-
-| Layer | Tool | What it does | Where you look |
-|---|---|---|---|
-| Inboxes | Google Workspace Gmail: `arturf@tryconstants.io` (+ inbox 2, TODO) | Sends and receives as Artur; SPF, DKIM, DMARC set | Gmail, for replies |
-| Sending | Gmail + a mail-merge add-on run from the Google Sheet (`sending.gmail_addon`, e.g. GMass or YAMM) | Sends each row's own email at a scheduled time inside 9 AM to 2 PM, tracks opens, adds the unsubscribe link, follow-ups that stop on reply | **Open rate and reply rate per send go straight into the sheet's columns** |
-| Formats | The sheet's `Format` column (F1/F2/F3) | Every row carries its format, so rates split by format with a filter | The sheet, filtered by Format |
-| Demos | Calendly or Cal.com (`demo.calendar_tool`) | The demo link carries `utm_content=ID`, so each booking matches a row | The calendar's bookings |
-| Signups and clicks | PostHog (in Artur's tracker) | The free-to-try link carries `r=ID` | PostHog, then the sheet's `Clicked link` / `Signed up` |
-| Sourcing and emails | Constants MCP; an email verifier | Finds people and work emails; verify before sending | `source-prospects`, `dedupe-enrich` |
-| Tracker | Google Sheet "Constants Email Tracker" (`tracker.url`) | One row per person; Runs tab per day | **The single place for the whole funnel** |
-| Readout | `weekly-review` (Mondays) | Reply rate, positives, signups, demos by format, template, tier, audience | The weekly table, logged to Learnings |
-
-**Daily loop:**
-1. Claude drafts into the sheet; the user approves (each T1, the T2 batch).
-2. The add-on sends the approved rows from Gmail inside the window, at most the ramp's number for the day.
-3. Replies: the add-on marks them (or label the thread `Outbound/Replied` in Gmail); `reply-handling` classifies them.
-4. End of day: `tracker-sync` fills clicks, signups and demos by ID and stops anyone who must stop.
-5. Monday: `weekly-review` reads the sheet.
-
-**Without an add-on (plain Gmail):** the user sends each approved email from Gmail with **Schedule send** at the recipient's 9 AM to 2 PM; follow-ups go out by hand from the sheet's `Next send`, skipping anyone marked Replied. There's no open rate; reply rate comes from the sheet. This works for weeks 1 to 2 (10 a day) but not at 50+ a day.
-
-**Quick answers:**
-- *"Where's my open and reply rate?"* In the sheet (the add-on writes them), and in the weekly review by format.
-- *"Who signed up or booked?"* The sheet.
-
-Claude can't open Gmail or Google Sheets from here yet. Until a connector is set up, the user exports the sheet as CSV into `data/email-tracker/`, and Claude syncs and reviews from there.
+Leave opens unknown. Record a trial visit only from an observed PostHog landing-page event with the contact's r parameter. Record a demo visit only from an instrumented booking page or first-party redirect event. Adding utm_content to an external booking link alone cannot measure visits. Leave demo visits unknown until the event is available. Count distinct contacts; forwarded links and scanners can generate visits. Confirm bookings from calendar records, matching the contact ID or manually reconciling attendee email and thread. Count a reschedule once and track cancellations separately.

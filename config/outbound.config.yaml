@@ -36,7 +36,8 @@ demo:
 sender:
   name: Artur                  # emails go out from his account, in his voice ("we're building Constants")
   last_name: Filipowicz
-  email: arturf@tryconstants.io  # inbox 1; inbox 2 TODO
+  email: arturf@tryconstants.io  # Primary sender
+  secondary_email: artur@tryconstants.io
   title: "Co-founder & CPO, Constants"
   signature: |                 # plain text, no logo, no links
     Best,
@@ -83,7 +84,7 @@ tracker:
 
 sending:
   tool: gmail                  # decided 2026-12-15: we send from Google Workspace Gmail
-  gmail_addon: TODO            # mail-merge add-on run from the Google Sheet (e.g. GMass or YAMM): opens, clicks, unsubscribe link, scheduled sends, follow-ups that stop on reply. Without it: no open rate, follow-ups by hand
+  gmail_addon: null
   inboxes: 2
   window: {start: "09:00", end: "14:00", timezone: recipient, days: weekdays}
   min_gap_minutes: 3           # between two sends from one inbox, randomized
@@ -104,10 +105,10 @@ tracking:
   low_open_alert_pct: 20       # under this after 50 sends: probably spam, pause and check placement
 
 unsubscribe:
-  footer_link: true            # the add-on's unsubscribe link; plain Gmail fallback: reply "unsubscribe"
-  one_click_header: if_addon   # List-Unsubscribe headers, only if the add-on adds them; Gmail/Yahoo require them only for bulk senders (5,000+/day), far above our volume
+  footer_link: false
+  one_click_header: false
   honor_within: same day       # law allows 10 business days (CAN-SPAM), Gmail/Yahoo 2 days; we do it the same day
-  footer: "{physical_address} · Unsubscribe"   # under the signature
+  footer: '{physical_address} · To opt out, reply "unsubscribe".'
 
 formats: [F1 Pain, F2 Question, F3 Example]   # rotated so no two emails in a day are the same; reply rate read per format (templates.md)
 

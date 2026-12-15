@@ -5,6 +5,15 @@ description: Read and write the Constants Email Tracker (a Google Sheet with Con
 
 # Tracker sync
 
+## Current direct Gmail workflow
+
+Apply the direct Gmail pre-send check and tracking rules in sending-guardrails. Use the configured physical-address and reply-to-opt-out footer on every email. Record opens as unknown. Keep trial visits, demo-link visits and confirmed bookings separate; missing telemetry stays unknown. Report unique booked demos per 100 sent and show the underlying counts. Apply these rules whenever legacy examples assume an add-on.
+
+## Constants workspace
+
+Use only the Constants Outbound workspace under victoria@constants.io for Constants outreach. Before the first operation in each session and after any account, workspace, or connection change, verify the active workspace on the same access route. In the sidebar, check the account and selected workspace name. For MCP, use a read-only workspace identity check or compare distinctive saved lists with the verified dashboard (previously Princeton headhunters and Outbound). If the connector shows only R-S1 or its workspace is ambiguous, use the verified sidebar instead. If neither route can be verified, pause Constants operations. Credit balances and list counts change and are not identifiers.
+
+
 The email tracker is a **Google Sheet, "Constants Email Tracker"** (config `tracker.url`), with the same tabs as Artur's Constants Outbound Tracker. It's the source of truth for email; the sending tool is where emails go out.
 
 **Access:** through a Google Drive / Sheets connector when one is connected. Until then, Claude keeps the tabs as CSVs in `data/email-tracker/` (git-ignored) and tells the user which rows to paste or import. The empty tabs are in `examples/tracker/` to import into a new sheet.

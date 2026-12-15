@@ -27,7 +27,7 @@ source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach
 | `dedupe-enrich` | Nobody twice: against the email tracker, Artur's LinkedIn/X tracker, the CRM sheet, Constants users and do-not-contact; verify emails | `scripts/dedupe.py` |
 | `segment-and-prioritize` | **T1** = Princeton or posted a role (you read each email); **T2** = everyone else (you approve the batch, then it sends automatically). Template, format and batch per person | `scripts/score.py` |
 | `write-outreach` | Greeting + 3 short paragraphs (personal; what Constants is and why it's better; free to try + demo link) + Artur's signature, from template × format (F1 Pain, F2 Question, F3 Example, rotated so no two emails of a day match), "fellow Tiger here" for alumni, the tracked free-to-try link, and the follow-up lifecycle | `templates.md`, `copy-rules.md`, `personalization.md`, `results.md` |
-| `sending-guardrails` | 2 inboxes, 9 AM to 2 PM recipient time, 10 a day in weeks 1–2 then 25, 50, 60; auto-stop on reply, decline, signup or booked demo; open-rate and reply-rate tracking; unsubscribe link and one-click header; pause triggers | `scripts/send_plan.py` |
+| `sending-guardrails` | 2 inboxes, 9 AM to 2 PM recipient time, 10 a day in weeks 1–2 then 25, 50, 60; pre-send reply and suppression checks; reply-based opt-out; pause triggers | `scripts/send_plan.py` |
 | `reply-handling` | Classify replies, stop sequences, turn positives into live runs, keep do-not-contact current | — |
 | `tracker-sync` | The Google Sheet (Contacts, Runs, Search quality, Learnings), status moves, the daily sync of opens, replies, clicks, signups and demos | `examples/tracker/` |
 | `weekly-review` | Open rate, reply rate, positives, signups and demos by format, template, tier and audience; keep / replace / rewrite; step up volume or not | — |
@@ -43,7 +43,7 @@ source-prospects → dedupe-enrich → segment-and-prioritize → write-outreach
 Create a Google Sheet "Constants Email Tracker" with four tabs, importing the CSVs in `examples/tracker/` (Contacts, Runs, Search quality, Learnings), and paste its link into `config tracker.url`. Until a Google Sheets connector is connected, Claude keeps the tabs as CSVs in `data/email-tracker/` (not committed) for you to import.
 
 ## Tech stack and where to see the numbers
-We send from **Gmail** (`arturf@tryconstants.io`) through a mail-merge add-on run from the Google Sheet (TODO pick one, e.g. GMass or YAMM). The add-on writes **opens, replies and unsubscribes** into the sheet; without it there's no open rate and follow-ups go out by hand. Reply rate per format comes from the sheet's `Format` column. Calendly/Cal.com books demos (`utm_content=ID`), PostHog counts clicks and signups (`r=ID`), and the Google Sheet joins it all; `weekly-review` reads it on Mondays. Details: `sending-guardrails` section 10.
+Use direct Gmail for both sender inboxes. Track replies by thread, trial visits in PostHog and confirmed demos from booking records. Email opens and uninstrumented demo visits remain unknown. Use the reply-to-opt-out footer and reconcile both inboxes before sending. See the [sending workflow](skills/sending-guardrails/SKILL.md). On a new checkout initialize the private suppression file with `mkdir -p data && cp -n examples/do_not_contact.csv data/do_not_contact.csv`, then reconcile historical opt-outs before sending.
 
 ## Install
 

@@ -5,6 +5,15 @@ description: Classify every reply to Constants cold email, stop the sequence the
 
 # Reply handling
 
+## Current direct Gmail workflow
+
+Apply the direct Gmail pre-send check and tracking rules in sending-guardrails. Use the configured physical-address and reply-to-opt-out footer on every email. Record opens as unknown. Keep trial visits, demo-link visits and confirmed bookings separate; missing telemetry stays unknown. Report unique booked demos per 100 sent and show the underlying counts. Apply these rules whenever legacy examples assume an add-on.
+
+## Constants workspace
+
+Use only the Constants Outbound workspace under victoria@constants.io for Constants outreach. Before the first operation in each session and after any account, workspace, or connection change, verify the active workspace on the same access route. In the sidebar, check the account and selected workspace name. For MCP, use a read-only workspace identity check or compare distinctive saved lists with the verified dashboard (previously Princeton headhunters and Outbound). If the connector shows only R-S1 or its workspace is ambiguous, use the verified sidebar instead. If neither route can be verified, pause Constants operations. Credit balances and list counts change and are not identifiers.
+
+
 **Any reply stops that person's sequence** (and everyone else's at their company). The sending tool does it on reply; this skill makes sure the tracker and the do-not-contact list match, and drafts the answer.
 
 Replies go out from Artur's account in the first person. Claude drafts; **a person reads each reply before it's sent**. Anything only Artur can decide (pricing, partnerships, anything legal, a call he hasn't agreed to) goes to him with a suggested answer.

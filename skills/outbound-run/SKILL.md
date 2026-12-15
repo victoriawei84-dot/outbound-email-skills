@@ -5,6 +5,15 @@ description: Start here. Runs the Constants email outbound end to end (source wi
 
 # Outbound run (orchestrator)
 
+## Current direct Gmail workflow
+
+Apply the direct Gmail pre-send check and tracking rules in sending-guardrails. Use the configured physical-address and reply-to-opt-out footer on every email. Record opens as unknown. Keep trial visits, demo-link visits and confirmed bookings separate; missing telemetry stays unknown. Report unique booked demos per 100 sent and show the underlying counts. Apply these rules whenever legacy examples assume an add-on.
+
+## Constants workspace
+
+Use only the Constants Outbound workspace under victoria@constants.io for Constants outreach. Before the first operation in each session and after any account, workspace, or connection change, verify the active workspace on the same access route. In the sidebar, check the account and selected workspace name. For MCP, use a read-only workspace identity check or compare distinctive saved lists with the verified dashboard (previously Princeton headhunters and Outbound). If the connector shows only R-S1 or its workspace is ambiguous, use the verified sidebar instead. If neither route can be verified, pause Constants operations. Credit balances and list counts change and are not identifiers.
+
+
 This skill doesn't do the work itself. It checks where things stand and runs the right step skill, in order, stopping for the user at the gates.
 
 ## 0. Pre-checks (every run)

@@ -5,6 +5,11 @@ description: Build the email list with Constants. Search by background and title
 
 # Source prospects (Constants → email tracker)
 
+## Constants workspace
+
+Use only the Constants Outbound workspace under victoria@constants.io for Constants outreach. Before the first operation in each session and after any account, workspace, or connection change, verify the active workspace on the same access route. In the sidebar, check the account and selected workspace name. For MCP, use a read-only workspace identity check or compare distinctive saved lists with the verified dashboard (previously Princeton headhunters and Outbound). If the connector shows only R-S1 or its workspace is ambiguous, use the verified sidebar instead. If neither route can be verified, pause Constants operations. Credit balances and list counts change and are not identifiers.
+
+
 Email outbound is **mass email to people who fit by background and title**, most of whom haven't posted anything. We start with the people closest to the sender: **Princeton alumni** (the sender, Artur, is one). Then we widen to the rest of the ICP. On top of the list we check who in that audience recently posted a role, is hiring, or complained about the problem, so those rows get a personal first line.
 
 Constants is the only sourcing tool (MCP server `constants-people-search`). Searches cover **LinkedIn only**.
