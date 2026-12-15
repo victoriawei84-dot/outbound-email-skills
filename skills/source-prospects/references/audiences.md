@@ -1,18 +1,18 @@
 # Audiences (Constants queries)
 
-First source US independent recruiters and headhunters, or recruiters at agencies with verified headcount below 200, who personally posted a hiring opportunity within the past 30 days. Exclude large-company-backed recruiters from this cohort. Record the post URL, date, and evidence of independence or agency size and ownership. Then source verified Princeton alumni in the existing recruiter and BD audiences, including those without recent posts. Deduplicate overlapping contacts. Use the exact Audience value `Recent agency hiring` for verified first-cohort rows.
+First source US independent recruiters and headhunters, or recruiters at agencies (small agencies preferred; mid-size agencies like JetBridge are fine; no recruiters at large corporations like Apple), who personally posted a hiring opportunity within the past 30 days. Exclude large-company-backed recruiters from this cohort. Record the post URL, date, and evidence of independence or agency size and ownership. Then source verified Princeton alumni in the existing recruiter and BD audiences, including those without recent posts. Deduplicate overlapping contacts. Use the exact Audience value `Recent agency hiring` for verified first-cohort rows.
 
 
 Run in this order. Each audience has one **list query** (who they are) and **signal queries** (who in that group did something recently). Defaults per search: `max_results: 20`, `max_credits: 20`. Write queries the way you'd brief a sourcer and change one thing at a time when tuning.
 
-Who we target: solo recruiters and small teams (50 or fewer), founders hiring for their own team, and small B2B teams doing their own prospecting. Bigger teams already pay for enterprise tools. Over 200 employees is Disqualified.
+Who we target: solo recruiters and small teams first (50 or fewer score highest), founders hiring for their own team, and small B2B teams doing their own prospecting. Mid-size agencies up to about 1,000 people (like JetBridge, a past customer) are fine. Over 1,000 people, or an in-house recruiter at a large corporation like Apple, is Disqualified.
 
-**Who qualifies: posted a hiring post OR is a Princeton alumnus. Either one is enough; never require both.** A Princeton alumnus needs no post, and a poster needs no Princeton. Never run a search that asks for both at once (a 2026-12-15 test spent 818 credits for 1 person). People who are both show up in both searches and are merged by dedupe.
+**Who qualifies: posted a hiring post OR is a Princeton alumnus (undergrad or grad, as long as their LinkedIn education lists Princeton University in a degree Princeton offers). Either one is enough; never require both.** A Princeton alumnus needs no post, and a poster needs no Princeton. Never run a search that asks for both at once (a 2026-12-15 test spent 818 credits for 1 person). People who are both show up in both searches and are merged by dedupe.
 
 ## 0. Recent agency hiring (first)
 | ID | Kind | Constants query |
 |---|---|---|
-| RAH | Signal | `US independent recruiters and headhunters, or recruiters at agencies under 200 employees, who personally posted on LinkedIn in the last 30 days about a specific role they're hiring for` |
+| RAH | Signal | `US independent recruiters and headhunters, or recruiters at small and mid-size agencies (not large corporations), who personally posted on LinkedIn in the last 30 days about a specific role they're hiring for` |
 
 Page through with "Find more" on the same search. Record the post URL, date and size evidence.
 

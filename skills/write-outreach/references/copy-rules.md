@@ -8,7 +8,7 @@ These rules came from reading 10+ published cold-email skill sets (see the READM
 3. **Copy (~20%)**: the rules below.
 
 ## Structure of a first email: greeting + 3 short paragraphs + signature
-Greeting on its own line (`Hi {{first_name}},`, or `Hi {{first_name}}, fellow Tiger here.` for Princeton alumni). Then:
+Greeting on its own line (`Hi {{first_name}},`, or `Hi {{first_name}}, fellow Princeton alum here.` for Princeton alumni). Then:
 1. **Personal:** their signal, or a true line about their job. It doubles as the inbox preview text.
 2. **What Constants is and why it's better:** we're building Constants; you describe who you need in one sentence of plain English (with an example) and get the people with contact info, found by what they post and build. A tool they run themselves.
 3. **Free to try + a demo:** the tracked free-to-try link and the demo link.
@@ -50,13 +50,19 @@ Researched December 2026. Mostly vendor data, so read it as direction:
 - **Opens are a weak measure** (Apple Mail Privacy Protection inflates them), so subjects are judged by replies and demos, not opens.
 
 Our rules:
-1. **2–5 words, lowercase.** Six at most.
+1. **2–5 words, lowercase** (names like Princeton keep their capital). Six at most.
 2. **A question about a problem they'd recognize** is the default for list-only emails: `less time sourcing?`, `lists still manual?`. With a signal, name their thing: `your post on {{post_topic}}`, `hiring a {{open_role}}?`.
 3. **The first line pays it off.** If the subject asks "less time sourcing?", the first line is about sourcing time.
 4. **Never a vague or bait subject:** no "your hardest role", "a thought", "idea for you", "this caught my eye".
 5. **Banned:** "quick question", "checking in", "following up", "touching base", a fake "re:" or "fwd:", the recipient's first name, numbers, `$ % !`, and spam-tier words such as "free", "guarantee" or "offer".
-6. **Princeton alumni:** `from a fellow tiger` (backup `fellow tiger here`); the greeting pays it off.
+6. **Princeton alumni:** say "Princeton" plainly, never "tiger". About half the Princeton rows put "Princeton alum" in the subject next to their thing (`Princeton alum, psychiatry search`); the rest use the template subject. The greeting always says it: `Hi {{first_name}}, fellow Princeton alum here.`
 7. **Each template has its subject** (`templates.md`). Congratulations are fine as a statement (`congrats on the raise`); the rest are usually a short question.
+8. **No two subjects alike in a day.** Gmail filters notice many emails with one subject. Rotate the subject patterns in each template, and put something specific to the person in it (their role, niche or company) whenever we know it. No subject text more than once a day.
+9. **Mix three kinds of subject** across a day, so the inbox never sees a pattern:
+   - **Their thing:** role, niche or company (`hiring a data engineer?`, `controls engineer search?`, `sourcing at {{company_name}}?`).
+   - **The benefit, as a question:** `improving search efficiency?`, `cutting sourcing time?`, `faster candidate searches?`, `finding passive candidates?`, `better candidate lists?`, `searching beyond job titles?`, `fewer hours on LinkedIn?`, `sharper shortlists?`, `less time on boolean strings?`. Write new ones in the same spirit; each one is used once a day at most.
+   - **Princeton** (alumni only): `Princeton alum, {{their thing}}`.
+   Roughly half their thing, a third benefit, the rest Princeton where it applies. The first line still pays the subject off: a benefit subject opens on that benefit.
 
 ## Banned words and phrases (auto-reject)
 - **Openers:** "I hope this finds you well", "I came across your profile", "I wanted to reach out", "My name is…", "I know you're busy", "Quick question".

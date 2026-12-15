@@ -1,6 +1,6 @@
 ---
 name: write-outreach
-description: Write the cold emails for Constants mass email outbound. Builds each person's first email from their template (signal), their format (F1 Pain, F2 Question, F3 Example, rotated so no two emails of a day match) and the Princeton overlay ("fellow Tiger here"), in 3 short paragraphs (personal; what Constants is and why it's better, with an example sentence; free to try + demo link) and Artur's signature, plus the follow-up lifecycle. Prepares the T1 review queue and the T2 batch for approval. Use for "write the emails", "draft today's batch", "show me the T1 drafts", "which format is winning", "new template" or "make this sound more human".
+description: Write the cold emails for Constants mass email outbound. Builds each person's first email from their template (signal), their format (F1 Pain, F2 Question, F3 Example, rotated so no two emails of a day match) and the Princeton overlay ("fellow Princeton alum here"), in 3 short paragraphs (personal; what Constants is and why it's better, with an example sentence; free to try + demo link) and Artur's signature, plus the follow-up lifecycle. Prepares the T1 review queue and the T2 batch for approval. Use for "write the emails", "draft today's batch", "show me the T1 drafts", "which format is winning", "new template" or "make this sound more human".
 ---
 
 # Write outreach

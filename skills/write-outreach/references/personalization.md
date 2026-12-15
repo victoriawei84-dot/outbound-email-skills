@@ -8,7 +8,7 @@ Personalization only works when it connects to the problem we solve. A personal 
 | 2. Template + format | The body for their signal and persona (`templates.md`) | Every email |
 | 3. Job line | A true line about their job, no claim about them | List only rows (most of the list) |
 | 4. Signal | A role they posted, a post, a competitor complaint, a new role, a raise, with the link on the row | Rows with a signal |
-| 5. Princeton | "fellow Tiger here", only when their education says Princeton University | Alumni rows (T1) |
+| 5. Princeton | "fellow Princeton alum here", only when their education says Princeton University | Alumni rows (T1) |
 
 No email goes out with only merge tags.
 

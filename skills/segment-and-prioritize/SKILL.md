@@ -5,7 +5,7 @@ description: Rank every email prospect, put Princeton alumni and people who just
 
 # Segment and prioritize
 
-First source US independent recruiters and headhunters, or recruiters at agencies with verified headcount below 200, who personally posted a hiring opportunity within the past 30 days. Exclude large-company-backed recruiters from this cohort. Record the post URL, date, and evidence of independence or agency size and ownership. Then source verified Princeton alumni in the existing recruiter and BD audiences, including those without recent posts. Deduplicate overlapping contacts. Use the exact Audience value `Recent agency hiring` for verified first-cohort rows.
+First source US independent recruiters and headhunters, or recruiters at agencies (small agencies preferred; mid-size agencies like JetBridge are fine; no recruiters at large corporations like Apple), who personally posted a hiring opportunity within the past 30 days. Exclude large-company-backed recruiters from this cohort. Record the post URL, date, and evidence of independence or agency size and ownership. Then source verified Princeton alumni in the existing recruiter and BD audiences, including those without recent posts. Deduplicate overlapping contacts. Use the exact Audience value `Recent agency hiring` for verified first-cohort rows.
 
 
 ## Constants workspace
@@ -29,10 +29,11 @@ Run `python3 scripts/score.py rows.csv ranked.csv` (the script and this table st
 | Complained about a competitor | +25 |
 | New in role (last 90 days) or company just raised | +15 |
 | Solo or company of 50 or fewer | +15 |
+| Company of 51 to 200 | +5 |
 | Buyer title (founder, owner, head, recruiter, sourcer, sales, partnerships…) | +10 |
 | Verified email | +5 |
 
-**Disqualify (overrides the score):** students, interns and job seekers; companies over 200 people ("too big"); competitor employees; engineers who'd build it themselves ("builds own"); invalid email. **Hold:** EU/UK.
+**Disqualify (overrides the score):** students, interns and job seekers; companies over 1,000 people or in-house recruiters at large corporations ("too big"; mid-size agencies like JetBridge are fine); competitor employees; engineers who'd build it themselves ("builds own"); invalid email. **Hold:** EU/UK.
 
 ## 2. Tier
 | Tier | Who | What happens |

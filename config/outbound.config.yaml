@@ -43,7 +43,7 @@ sender:
     Best,
     Artur Filipowicz
     Co-founder & CPO, Constants
-  school: Princeton            # "fellow Tiger here" only for real Princeton alumni
+  school: Princeton            # "fellow Princeton alum here" only for real Princeton alumni
   physical_address: TODO       # required in every email footer (CAN-SPAM); a PO box or virtual mailbox works
   opt_out_line: "Not a fit? Just say so and I won't email again."
 
@@ -55,11 +55,11 @@ personas:
   Recruiter:
     titles: ["Independent Recruiter", "Freelance Sourcer", "Fractional Recruiter", "Contract Recruiter", "Recruitment Agency Owner", "Agency Recruiter", "Technical Recruiter", "Talent Sourcer", "Recruiter", "Talent Acquisition Manager", "Head of Talent", "Founder (hiring for own team)"]
     company_size: [1, 50]         # solo and small teams first: bigger teams already have enterprise tools
-    too_big_above: 200            # over this: Disqualified, reason "too big"
+    too_big_above: 1000           # over this: Disqualified, reason "too big". Small first; mid-size agencies like JetBridge are fine
   BD:
     titles: ["Founder", "Co-founder", "Head of Growth", "Head of Sales", "Business Development Manager", "Head of Partnerships", "SDR", "BDR"]
     company_size: [1, 50]
-    too_big_above: 200
+    too_big_above: 1000
 
 geography:
   send_to: ["United States"]   # Canada only after a CASL check; EU/UK held until a GDPR decision

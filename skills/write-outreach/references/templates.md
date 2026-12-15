@@ -36,8 +36,8 @@ The first three lines are the signature (plain text, no logo, no extra links; `s
 
 ## Princeton overlay
 Only when the profile's education says Princeton University.
-- Greeting: `Hi {{first_name}}, fellow Tiger here.`
-- Subject: `from a fellow tiger` (backup `fellow tiger here`), instead of the template's subject.
+- Greeting: `Hi {{first_name}}, fellow Princeton alum here.` Always say "Princeton"; never "tiger" (too vague to a stranger).
+- Subject: no fixed Princeton subject. Write it like any other subject (their role, their niche, their company), and in about half of Princeton rows say "Princeton alum" in it, e.g. `Princeton alum, psychiatry search`, `fellow Princeton alum at {{company_name}}`, `Princeton alum in executive search`. The other half use the template subject. Never the same subject twice in a day (`copy-rules.md`).
 - Nothing else changes: never invent a shared class, dorm, club or professor.
 
 ## Formats
@@ -87,7 +87,7 @@ Each format arranges the same 3 paragraphs differently. `{{opening}}`, `{{pain}}
 ## Templates (what fills the slots)
 
 ### Hiring (posted a role, or hiring)
-Subject: recruiter `hiring a {{open_role}}?` (backup `{{open_role}} search?`); BD `new SDRs?` (backup `lists for the new reps?`)
+Subject: recruiter, rotate `hiring a {{open_role}}?`, `{{open_role}} search?` and `filling the {{open_role}} role?`; BD `new SDRs?` (backup `lists for the new reps?`)
 
 | Slot | Recruiter | BD (hiring SDRs) |
 |---|---|---|
@@ -138,7 +138,7 @@ Subject: `congrats on the raise` (backup `hiring after the {{round}}?`)
 | question | Which roles are you hiring for first? | Who's doing outbound as you grow? |
 
 ### List only: Sourcing (no signal; most of the list)
-Subject: recruiter `less time sourcing?` (backup `finding people faster?`); BD `less time on lists?` (backup `lists still manual?`). Princeton rows use the Princeton subject.
+Subject: recruiter, rotate `less time sourcing?`, `finding people faster?`, `sourcing at {{company_name}}?` and `{{their_niche}} searches?`; BD `less time on lists?` (backup `lists still manual?`). Princeton rows use the Princeton subject.
 
 The opening is about their job, true for anyone in it. **No claim about them or their company.** Rotate the opening (one per row):
 
@@ -173,9 +173,9 @@ Subject: `{{use_case_subject}}` (2 to 5 words, lowercase, names the outcome)
 | `{{use_case_subject}}` | The subject, per `copy-rules.md` |
 
 ## A filled example (Princeton, Hiring, F2)
-> Subject: from a fellow tiger
+> Subject: Princeton alum, ML engineer search
 >
-> Hi Dana, fellow Tiger here.
+> Hi Dana, fellow Princeton alum here.
 >
 > Saw you're hiring an ML engineer. How are you finding people for it, mostly LinkedIn search?
 >

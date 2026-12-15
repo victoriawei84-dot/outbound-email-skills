@@ -21,9 +21,9 @@ import sys
 from datetime import date, datetime
 
 POINTS = {"princeton": 40, "role": 40, "hiring": 30, "pain": 25, "competitor": 25,
-          "new_role": 15, "funding": 15, "small_company": 15, "buyer_title": 10, "valid_email": 5}
+          "new_role": 15, "funding": 15, "small_company": 15, "midsize_company": 5, "buyer_title": 10, "valid_email": 5}
 ROLE_WINDOW_DAYS = 30
-TOO_BIG = 200
+TOO_BIG = 1000  # small first; mid-size agencies like JetBridge are fine
 TEMPLATE = {"role": "Hiring", "hiring": "Hiring", "pain": "Post", "competitor": "Competitor",
             "new_role": "New role", "funding": "Funding", "": "List only: Sourcing"}
 ORDER = ["competitor", "pain", "role", "hiring", "new_role", "funding"]  # template priority if several
@@ -81,6 +81,8 @@ def score(row, today):
                 recent_role = True
     if size is not None and size <= 50:
         pts += POINTS["small_company"]; reasons.append("50 or fewer +15")
+    elif size is not None and size <= 200:
+        pts += POINTS["midsize_company"]; reasons.append("51 to 200 +5")
     if BUYER_TITLE.search(title):
         pts += POINTS["buyer_title"]; reasons.append("buyer title +10")
     if g(row, "email_status").lower() == "valid":
