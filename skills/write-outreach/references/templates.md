@@ -87,7 +87,7 @@ Each format arranges the same 3 paragraphs differently. `{{opening}}`, `{{pain}}
 ## Templates (what fills the slots)
 
 ### Hiring (posted a role, or hiring)
-Subject: recruiter, rotate clear role subjects in sentence case: `Finding {{open_role}}s faster?`, `Searching for a {{open_role}}?`, `{{Open_role}}s by what they've built`; BD `New SDRs?` (backup `Lists for the new reps?`)
+Subject: recruiter, rotate clear role subjects in sentence case: `Finding {{open_role}}s faster?`, `Searching for a {{open_role}}?`, `Hiring a {{open_role}}?`; BD `New SDRs?` (backup `Lists for the new reps?`)
 
 | Slot | Recruiter | BD (hiring SDRs) |
 |---|---|---|
