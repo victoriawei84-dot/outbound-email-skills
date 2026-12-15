@@ -50,20 +50,22 @@ Researched December 2026. Mostly vendor data, so read it as direction:
 - **Opens are a weak measure** (Apple Mail Privacy Protection inflates them), so subjects are judged by replies and demos, not opens.
 
 Our rules:
-1. **2–4 words, lowercase** (names like Princeton keep their capital). Five at most. Reply.io (712K first emails) saw replies fall at 5+ words; Gong found 1–4 words open best.
-1b. **Name the topic, don't sell.** Gong: selling or buzzwords in the subject cost opens. Mix questions and plain statements (`controls engineer search`); the evidence on questions is mixed, so don't make every subject a question.
-2. **A question about a problem they'd recognize** is the default for list-only emails: `less time sourcing?`, `lists still manual?`. With a signal, name their thing: `your post on {{post_topic}}`, `hiring a {{open_role}}?`.
-3. **The first line pays it off.** If the subject asks "less time sourcing?", the first line is about sourcing time.
-4. **Never a vague or bait subject:** no "your hardest role", "a thought", "idea for you", "this caught my eye".
-5. **Banned:** "quick question", "checking in", "following up", "touching base", a fake "re:" or "fwd:", the recipient's first name, numbers, `$ % !`, and spam-tier words such as "free", "guarantee" or "offer".
-6. **Princeton alumni:** say "Princeton" plainly, never "tiger". Only about 1 in 10 Princeton rows put "Princeton alum" in the subject (`Princeton alum, psychiatry search`); the rest use a their-thing or benefit subject. The greeting carries Princeton. The greeting always says it: `Hi {{first_name}}, fellow Princeton alum here.`
-7. **Each template has its subject** (`templates.md`). Congratulations are fine as a statement (`congrats on the raise`); the rest are usually a short question.
-8. **No two subjects alike in a day.** Gmail filters notice many emails with one subject. Rotate the subject patterns in each template, and put something specific to the person in it (their role, niche or company) whenever we know it. No subject text more than once a day.
-9. **Mix three kinds of subject** across a day, so the inbox never sees a pattern:
-   - **Their thing:** role, niche or company (`hiring a data engineer?`, `controls engineer search?`, `sourcing at {{company_name}}?`).
-   - **The benefit, as a question:** `improving search efficiency?`, `cutting sourcing time?`, `faster candidate searches?`, `finding passive candidates?`, `better candidate lists?`, `searching beyond job titles?`, `fewer hours on LinkedIn?`, `sharper shortlists?`, `less time on boolean strings?`. Write new ones in the same spirit; each one is used once a day at most.
-   - **Princeton** (alumni only, rare: about 1 in 10 alumni): `Princeton alum, {{their thing}}`.
-   Roughly 60% their thing and 40% benefit; Princeton subjects are rare (about 1 in 10 alumni). The first line still pays the subject off: a benefit subject opens on that benefit.
+1. **Sentence case.** Capital first letter, the rest lowercase except names (`Finding data engineers faster?`, `Princeton alum building for recruiters`). It's a subject line, not a chat message.
+2. **Clear at a glance, and worth opening.** The reader should know in one second what the email is about (finding candidates for their role, or sourcing in general) and want to open it. Short is good (3–5 words; Reply.io saw replies fall past 5, Gong found 1–4 open best), but clear beats short.
+3. **The self-check. Ask it of every subject before keeping it:**
+   - Would a busy recruiter know what this email is about without opening it?
+   - Would they want to open it?
+   - Does it sound like a person wrote it, not a template or a pitch?
+   - Is it free of promises (no "in minutes", "guaranteed", "the perfect hire")?
+   If any answer is no, rewrite it. Examples that fail: `Sharper shortlists?` (unclear, odd), `Your HR director search` (reads like a fragment), `From a fellow tiger` (vague), `Your hardest role` (bait).
+4. **Name the topic, don't sell.** Gong: selling or buzzwords in the subject cost opens. Mix questions and plain statements; the evidence on questions is mixed.
+5. **The first line pays it off.** If the subject is about sourcing time, the first lines are about sourcing time.
+6. **Banned:** "quick question", "checking in", "following up", "touching base", a fake "re:" or "fwd:", the recipient's first name, numbers, `$ % !`, spam-tier words such as "free", "guarantee" or "offer", and vague bait ("a thought", "idea for you", "this caught my eye").
+7. **Princeton:** say "Princeton" plainly, never "tiger". Only about 1 in 10 alumni get Princeton in the subject (`Princeton alum building for recruiters`); the greeting carries it for everyone else: `Hi {{first_name}}, fellow Princeton alum here.`
+8. **No two subjects alike in a day.** Many emails with one subject look like a blast. No subject text more than once a day, and put the person's role or niche in it whenever we know it.
+9. **Mix two kinds** (about 60/40), plus the rare Princeton one:
+   - **Their role, clearly:** `Finding data engineers faster?`, `Searching for an HR director?`, `Mainframe engineers are hard to find`, `Java developers by what they've built`, `Running a COO search?`
+   - **The benefit, clearly:** `Spend less time sourcing?`, `Sourcing without boolean strings`, `Search candidates in plain English`, `Search by skills, not titles`, `Less time on candidate research?`. Write new ones in the same spirit, each passing the self-check.
 
 ## Banned words and phrases (auto-reject)
 - **Openers:** "I hope this finds you well", "I came across your profile", "I wanted to reach out", "My name is…", "I know you're busy", "Quick question".

@@ -37,7 +37,7 @@ The first three lines are the signature (plain text, no logo, no extra links; `s
 ## Princeton overlay
 Only when the profile's education says Princeton University.
 - Greeting: `Hi {{first_name}}, fellow Princeton alum here.` Always say "Princeton"; never "tiger" (too vague to a stranger).
-- Subject: no fixed Princeton subject. Write it like any other subject (their role, niche or company, or a benefit question). Only about 1 in 10 Princeton rows say "Princeton alum" in the subject (e.g. `Princeton alum, psychiatry search`); the greeting already carries it. Never the same subject twice in a day (`copy-rules.md`).
+- Subject: no fixed Princeton subject. Write it like any other subject (their role, niche or company, or a benefit question). Only about 1 in 10 Princeton rows say "Princeton alum" in the subject (e.g. `Princeton alum building for recruiters`); the greeting already carries it. Never the same subject twice in a day (`copy-rules.md`).
 - Nothing else changes: never invent a shared class, dorm, club or professor.
 
 ## Formats
@@ -87,7 +87,7 @@ Each format arranges the same 3 paragraphs differently. `{{opening}}`, `{{pain}}
 ## Templates (what fills the slots)
 
 ### Hiring (posted a role, or hiring)
-Subject: recruiter, rotate `hiring a {{open_role}}?`, `{{open_role}} search?` and `filling the {{open_role}} role?`; BD `new SDRs?` (backup `lists for the new reps?`)
+Subject: recruiter, rotate clear role subjects in sentence case: `Finding {{open_role}}s faster?`, `Searching for a {{open_role}}?`, `{{Open_role}}s by what they've built`; BD `New SDRs?` (backup `Lists for the new reps?`)
 
 | Slot | Recruiter | BD (hiring SDRs) |
 |---|---|---|
@@ -98,7 +98,7 @@ Subject: recruiter, rotate `hiring a {{open_role}}?`, `{{open_role}} search?` an
 | better_than | Compared with title search, you see who's actually doing the work, so the shortlist is shorter and better. | Compared with filtering a database, you find people talking about the problem you solve right now. |
 
 ### Post (posted about sourcing or prospecting pain)
-Subject: `your post on {{post_topic}}` (backup `{{post_topic}}?`). Paraphrase their post; never quote it at length.
+Subject: `Your post on {{post_topic}}` (backup `{{post_topic}}?`). Paraphrase their post; never quote it at length.
 
 | Slot | Recruiter | BD |
 |---|---|---|
@@ -109,7 +109,7 @@ Subject: `your post on {{post_topic}}` (backup `{{post_topic}}?`). Paraphrase th
 | better_than | It finds people by what they post and build, so you're not fishing in the same pool as every other recruiter. | It finds people who are posting about the problem right now, so you know why you're reaching out. |
 
 ### Competitor (complained about or compared a competitor)
-Subject: `{{competitor}} alternative?` (backup `after {{competitor}}?`). Paraphrase as something common; never point to their post.
+Subject: `{{competitor}} alternative?` (backup `After {{competitor}}?`). Paraphrase as something common; never point to their post.
 
 | Slot | Recruiter | BD |
 |---|---|---|
@@ -120,7 +120,7 @@ Subject: `{{competitor}} alternative?` (backup `after {{competitor}}?`). Paraphr
 | better_than | {{config better_than for that competitor}}. No need to switch to try it. | {{config better_than for that competitor}}. No need to switch to try it. |
 
 ### New role (started in the last 90 days)
-Subject: `congrats on the new role` (backup `first 90 days?`)
+Subject: `Congrats on the new role` (backup `Your first months in the role?`)
 
 | Slot | Recruiter | BD |
 |---|---|---|
@@ -129,7 +129,7 @@ Subject: `congrats on the new role` (backup `first 90 days?`)
 | question | What's the first role you're filling? | Who's the first list you're building? |
 
 ### Funding (company raised in the last 6 months)
-Subject: `congrats on the raise` (backup `hiring after the {{round}}?`)
+Subject: `Congrats on the raise` (backup `Hiring after the {{round}}?`)
 
 | Slot | Recruiter | BD |
 |---|---|---|
@@ -138,7 +138,7 @@ Subject: `congrats on the raise` (backup `hiring after the {{round}}?`)
 | question | Which roles are you hiring for first? | Who's doing outbound as you grow? |
 
 ### List only: Sourcing (no signal; most of the list)
-Subject: recruiter, rotate `less time sourcing?`, `finding people faster?`, `sourcing at {{company_name}}?` and `{{their_niche}} searches?`; BD `less time on lists?` (backup `lists still manual?`). Princeton rows use the Princeton subject.
+Subject: recruiter, rotate clear benefit subjects in sentence case: `Spend less time sourcing?`, `Sourcing without boolean strings`, `Search by skills, not titles`, `Sourcing {{their_niche}} candidates?`; BD `Less time on lists?` (backup `Lists still manual?`). Princeton rows use the Princeton subject.
 
 The opening is about their job, true for anyone in it. **No claim about them or their company.** Rotate the opening (one per row):
 
@@ -152,7 +152,7 @@ The opening is about their job, true for anyone in it. **No claim about them or 
 ### List only: Use case (framework, not ready to send)
 A different angle from Sourcing: it opens on **one specific thing they could do with Constants** that they probably don't do today. **The use case is still TODO** (the user will supply it). Until the slots are filled here and in config `product.use_cases`, don't assign it.
 
-Subject: `{{use_case_subject}}` (2 to 5 words, lowercase, names the outcome)
+Subject: `{{use_case_subject}}` (3 to 5 words, sentence case, names the outcome)
 
 > Hi {{first_name}},
 >
@@ -173,7 +173,7 @@ Subject: `{{use_case_subject}}` (2 to 5 words, lowercase, names the outcome)
 | `{{use_case_subject}}` | The subject, per `copy-rules.md` |
 
 ## A filled example (Princeton, Hiring, F2)
-> Subject: Princeton alum, ML engineer search
+> Subject: Finding ML engineers faster?
 >
 > Hi Dana, fellow Princeton alum here.
 >
@@ -200,7 +200,7 @@ A sequence stops **the moment** any of these happens: a reply (any kind), a decl
 | **E1** | Day 0, 9 AM to 2 PM their time | Everyone | Template × format (above) |
 | **E2a · Clicked, no signup** | +3 business days, same thread | Opened the tracked link, didn't sign up | Offer a sample: "Saw you had a look. Happy to run a quick search for your {{open_role\|current role}} and send you 2 or 3 people, so you can judge the results." T1 only, and only with your OK (it spends credits) |
 | **E2b · No click** | +3 business days, same thread | Everyone else | A new angle, no link (it's already in the thread): a short question or the other format's paragraph 3 |
-| **E3 · Breakup** | +7 business days after E2, new thread, subject `last note` | No reply yet | "Last note from me. Is this a no, a not-now, or is someone else the right person for sourcing / lists?" Then the demo link once, for a late yes |
+| **E3 · Breakup** | +7 business days after E2, new thread, subject `Last note` | No reply yet | "Last note from me. Is this a no, a not-now, or is someone else the right person for sourcing / lists?" Then the demo link once, for a late yes |
 | **Welcome** | Next business day after a signup | Signed up | "Saw you signed up. If you want, send me the role and I'll run it with you live." No pitch, no more emails after |
 | **Demo booked** | — | Booked | Stop. The calendar tool sends the reminder |
 
