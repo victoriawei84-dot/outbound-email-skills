@@ -1,5 +1,8 @@
 # Audiences (Constants queries)
 
+First source US independent recruiters and headhunters, or recruiters at agencies with verified headcount below 200, who personally posted a hiring opportunity within the past 30 days. Exclude large-company-backed recruiters from this cohort. Record the post URL, date, and evidence of independence or agency size and ownership. Then source verified Princeton alumni in the existing recruiter and BD audiences, including those without recent posts. Deduplicate overlapping contacts. Use the exact Audience value `Recent agency hiring` for verified first-cohort rows.
+
+
 Run in this order. Each audience has one **list query** (who they are) and **signal queries** (who in that group did something recently). Defaults per search: `max_results: 20`, `max_credits: 20`. Write queries the way you'd brief a sourcer and change one thing at a time when tuning.
 
 Who we target: solo recruiters and small teams (50 or fewer), founders hiring for their own team, and small B2B teams doing their own prospecting. Bigger teams already pay for enterprise tools. Over 200 employees is Disqualified.

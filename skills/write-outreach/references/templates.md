@@ -1,5 +1,8 @@
 # Email templates, formats and follow-ups
 
+Current first email: three short paragraphs. First personalize from the verified hiring post or alumni background. Second explain Constants with one plain-English example relevant to the role. Third use exactly two links: “Interested? [Try it for free]({{tracked_signin_link}}), or [grab a time here]({{booking_link}}) and we can run a live demo using your search.” Use the sign-in / sign-up page for the first link, including its existing next parameter and a separate r parameter for the opaque contact ID. Apply this structure to all formats below.
+
+
 Every first email (E1) is built from three choices on the row:
 - **Template** = what we know about them (their signal). It fills the opening.
 - **Format** = how the email is built (`F1 Pain`, `F2 Question`, `F3 Example`). Rotated so no two emails in a day are the same, and so we can see which gets the most replies.

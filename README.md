@@ -1,4 +1,7 @@
 # Outbound-email-skills
+
+First source US independent recruiters and headhunters, or recruiters at agencies with verified headcount below 200, who personally posted a hiring opportunity within the past 30 days. Exclude large-company-backed recruiters from this cohort. Record the post URL, date, and evidence of independence or agency size and ownership. Then source verified Princeton alumni in the existing recruiter and BD audiences, including those without recent posts. Deduplicate overlapping contacts. Use the exact Audience value `Recent agency hiring` for verified first-cohort rows.
+
 Claude Code skills for Constants' **mass cold email**: people who fit by background and title, most of whom haven't posted anything. We start with **Princeton alumni** (the sender, Artur, is one), then the rest of the ICP: recruiters first, then BD. Emails go out from Artur's account in the first person. The goal is positive replies, signups through a tracked free-to-try link, and live runs booked.
 
 

@@ -5,12 +5,15 @@ description: Build the email list with Constants. Search by background and title
 
 # Source prospects (Constants → email tracker)
 
+First source US independent recruiters and headhunters, or recruiters at agencies with verified headcount below 200, who personally posted a hiring opportunity within the past 30 days. Exclude large-company-backed recruiters from this cohort. Record the post URL, date, and evidence of independence or agency size and ownership. Then source verified Princeton alumni in the existing recruiter and BD audiences, including those without recent posts. Deduplicate overlapping contacts. Use the exact Audience value `Recent agency hiring` for verified first-cohort rows.
+
+
 ## Constants workspace
 
 Use only the Constants Outbound workspace under victoria@constants.io for Constants outreach. Before the first operation in each session and after any account, workspace, or connection change, verify the active workspace on the same access route. In the sidebar, check the account and selected workspace name. For MCP, use a read-only workspace identity check or compare distinctive saved lists with the verified dashboard (previously Princeton headhunters and Outbound). If the connector shows only R-S1 or its workspace is ambiguous, use the verified sidebar instead. If neither route can be verified, pause Constants operations. Credit balances and list counts change and are not identifiers.
 
 
-Email outbound is **mass email to people who fit by background and title**, most of whom haven't posted anything. We start with the people closest to the sender: **Princeton alumni** (the sender, Artur, is one). Then we widen to the rest of the ICP. On top of the list we check who in that audience recently posted a role, is hiring, or complained about the problem, so those rows get a personal first line.
+Use the sourcing order above for each new batch.
 
 Constants is the only sourcing tool (MCP server `constants-people-search`). Searches cover **LinkedIn only**.
 
@@ -22,7 +25,7 @@ claude mcp login constants-people-search
 Tools used: `search_people`, `get_people_search_result`, `find_contact` (10 LinkedIn URLs per call), `enrich_person` (T1 only, see step 4), `save_people` / `create_list` (free). Credits are the user's: stay under `constants.daily_credit_budget`. If a call says out of credits, stop and tell the user.
 
 ## The run
-1. **Pick the audience** in the order in `config audiences.order` (`references/audiences.md`): Princeton recruiters first, then Princeton BD, then recruiters, then BD. Move to the next audience only when the current one stops bringing new people.
+1. **Pick the audience** in the order in `config audiences.order` (`references/audiences.md`): recent agency hiring first, then Princeton recruiters, Princeton BD, recruiters and BD. Move to the next audience only when the current one stops bringing new people.
 2. **List search.** Run the audience's list query (`max_results: 20`, `max_credits: 20`). Page through with new searches, changing one thing (city, title, company size), not the same query again.
 3. **Signal search on the same audience.** Run the audience's signal queries (posted a role, hiring, sourcing or prospecting pain, competitor complaint). A person who shows up here gets the signal on their row: what they posted (at most 2 sentences, paraphrased in the email later), the link and the date. Someone who only shows up here (not in the list search) is still added if they fit.
 4. **T1 check (Princeton rows only, if credits allow).** For Princeton alumni with no signal yet, `enrich_person` once to read their recent LinkedIn activity for a role they posted or a hiring post. Nobody else gets a per-person lookup.

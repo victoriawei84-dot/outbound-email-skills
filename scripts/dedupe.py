@@ -22,7 +22,7 @@ from pathlib import Path
 
 FIELDS = [
     "name", "first_name", "last_name", "title", "company", "company_domain",
-    "persona", "linkedin_url", "email", "location", "country", "timezone",
+    "audience", "company_size", "princeton", "signal_type", "email_status", "persona", "linkedin_url", "email", "location", "country", "timezone",
     "source", "signal", "signal_link", "signal_date", "competitor", "constants_search", "notes",
 ]
 

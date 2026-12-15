@@ -10,7 +10,7 @@ Input columns (header names are case-insensitive; missing ones are treated as bl
     signal_type is one of: role, hiring, pain, competitor, new_role, funding, or blank.
 
 Output adds: score, tier (T1|T2|Disqualified|Hold), template, score_reasons, hold_reason.
-T1 = Princeton alumni or posted a role / hiring in the last 14 days (you review each).
+T1 = Princeton alumni or posted a role / hiring in the last 30 days (you review each).
 T2 = everyone else who fits (you approve the batch; it sends automatically).
 Rows are written in send order: tier, then recruiters before BD, then score.
 Standard library only. Keep in step with skills/segment-and-prioritize/SKILL.md.
@@ -22,7 +22,7 @@ from datetime import date, datetime
 
 POINTS = {"princeton": 40, "role": 40, "hiring": 30, "pain": 25, "competitor": 25,
           "new_role": 15, "funding": 15, "small_company": 15, "buyer_title": 10, "valid_email": 5}
-ROLE_WINDOW_DAYS = 14
+ROLE_WINDOW_DAYS = 30
 TOO_BIG = 200
 TEMPLATE = {"role": "Hiring", "hiring": "Hiring", "pain": "Post", "competitor": "Competitor",
             "new_role": "New role", "funding": "Funding", "": "List only: Sourcing"}
@@ -77,7 +77,7 @@ def score(row, today):
     for t in types:
         if t in POINTS:
             pts += POINTS[t]; reasons.append(f"{t} +{POINTS[t]}")
-            if t in ("role", "hiring") and (age is None or age <= ROLE_WINDOW_DAYS):
+            if t in ("role", "hiring") and (age is not None and 0 <= age <= ROLE_WINDOW_DAYS):
                 recent_role = True
     if size is not None and size <= 50:
         pts += POINTS["small_company"]; reasons.append("50 or fewer +15")
@@ -111,7 +111,7 @@ def main(argv):
         r.update(score=s, tier=tier, template=tmpl, score_reasons=reasons, hold_reason=hold)
         out.append(r)
     rank = {"T1": 0, "T2": 1, "Hold": 2, "Disqualified": 3}
-    out.sort(key=lambda r: (rank[r["tier"]], 0 if (r.get("persona") or "Recruiter") == "Recruiter" else 1, -r["score"]))
+    out.sort(key=lambda r: (rank[r["tier"]], 0 if r.get("audience", "").lower() == "recent agency hiring" and r["tier"] == "T1" and g(r,"signal_link") and days_since(g(r,"signal_date"), today) in range(31) else 1, 0 if (r.get("persona") or "Recruiter") == "Recruiter" else 1, -r["score"]))
     fields = list(rows[0].keys()) if rows else []
     for k in ("score", "tier", "template", "score_reasons", "hold_reason"):
         if k not in fields:

@@ -21,7 +21,7 @@ goal: replies_and_signups      # judged by: positive replies, signups from the t
 cta:
   primary: tracked_link        # free-to-try link with the row's ID: constants.io/<landing page>?r=<ID>
   secondary: demo_link         # demo.booking_link?utm_content=<ID>, in the same last paragraph of E1
-  default_landing: "https://constants.io/people-search"
+  default_landing: "https://www.constants.io/signup?next=/people-search/app"
   landing_pages:               # pick by persona and pain; copy the routing from the Marketing Log's Landing pages tab
     Recruiter: TODO            # e.g. https://constants.io/use-cases/recruiting-hard-roles
     BD: TODO                   # e.g. https://constants.io/use-cases/first-customers-zero-replies
@@ -48,7 +48,7 @@ sender:
   opt_out_line: "Not a fit? Just say so and I won't email again."
 
 audiences:                     # who we source, in this order (source-prospects/references/audiences.md)
-  order: [Princeton recruiters, Princeton BD, Recruiters, BD]
+  order: [Recent agency hiring, Princeton recruiters, Princeton BD, Recruiters, BD]
   alumni_school: "Princeton University"
 
 personas:

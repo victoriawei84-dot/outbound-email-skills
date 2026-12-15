@@ -5,6 +5,9 @@ description: Rank every email prospect, put Princeton alumni and people who just
 
 # Segment and prioritize
 
+First source US independent recruiters and headhunters, or recruiters at agencies with verified headcount below 200, who personally posted a hiring opportunity within the past 30 days. Exclude large-company-backed recruiters from this cohort. Record the post URL, date, and evidence of independence or agency size and ownership. Then source verified Princeton alumni in the existing recruiter and BD audiences, including those without recent posts. Deduplicate overlapping contacts. Use the exact Audience value `Recent agency hiring` for verified first-cohort rows.
+
+
 ## Constants workspace
 
 Use only the Constants Outbound workspace under victoria@constants.io for Constants outreach. Before the first operation in each session and after any account, workspace, or connection change, verify the active workspace on the same access route. In the sidebar, check the account and selected workspace name. For MCP, use a read-only workspace identity check or compare distinctive saved lists with the verified dashboard (previously Princeton headhunters and Outbound). If the connector shows only R-S1 or its workspace is ambiguous, use the verified sidebar instead. If neither route can be verified, pause Constants operations. Credit balances and list counts change and are not identifiers.
@@ -34,7 +37,7 @@ Run `python3 scripts/score.py rows.csv ranked.csv` (the script and this table st
 ## 2. Tier
 | Tier | Who | What happens |
 |---|---|---|
-| **T1** | **Princeton alumni**, or **posted a role or a hiring post in the last 14 days** | Claude drafts each email; **you take a final look** and approve or edit each one before it's scheduled. Up to `limits.t1_review_per_day` a day |
+| **T1** | **Princeton alumni**, or **posted a role or a hiring post in the last 30 days** | Claude drafts each email; **you take a final look** and approve or edit each one before it's scheduled. Up to `limits.t1_review_per_day` a day |
 | **T2** | Everyone else who fits | Claude drafts each email in batches of ~50; **you approve the batch** (summary + 5 samples), then the sending tool sends it automatically |
 
 **Order of sending:** T1 before T2; within a tier, recruiters before BD, then by score. A row can be moved up by hand with a reason in Notes.

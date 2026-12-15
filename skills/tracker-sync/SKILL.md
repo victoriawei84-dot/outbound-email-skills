@@ -50,3 +50,5 @@ Any → Declined | Not now | Bounced | Unsubscribed | Do not contact | Disqualif
 
 ## Report
 "Synced N rows: X sent (open rate O%, reply rate R%), Y replies (Z positive), W clicks, V signups, U demos booked, T bounces. Stopped S sequences. Waiting on you: …"
+
+For sign-in attribution, capture a tagged auth-page visit on arrival, preserve the opaque contact ID and sequence step through the auth flow, and emit login success only after a confirmed session. Count a new signup only when a new account is created. Deduplicate retries. Until the product implements and tests these events, leave them unknown.

@@ -5,6 +5,9 @@ description: Write the cold emails for Constants mass email outbound. Builds eac
 
 # Write outreach
 
+Current first email: three short paragraphs. First personalize from the verified hiring post or alumni background. Second explain Constants with one plain-English example relevant to the role. Third use exactly two links: “Interested? [Try it for free]({{tracked_signin_link}}), or [grab a time here]({{booking_link}}) and we can run a live demo using your search.” Use the sign-in / sign-up page for the first link, including its existing next parameter and a separate r parameter for the opaque contact ID. Apply this structure to all formats below.
+
+
 ## Current direct Gmail workflow
 
 Apply the direct Gmail pre-send check and tracking rules in sending-guardrails. Use the configured physical-address and reply-to-opt-out footer on every email. Record opens as unknown. Keep trial visits, demo-link visits and confirmed bookings separate; missing telemetry stays unknown. Report unique booked demos per 100 sent and show the underlying counts. Apply these rules whenever legacy examples assume an add-on.
