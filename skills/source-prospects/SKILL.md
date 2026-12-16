@@ -7,6 +7,10 @@ description: Build the email list with Constants. Recruiters who posted a hiring
 
 ## Current operating rule
 
+When inventory is short, search LinkedIn within the approved US cohorts. Combine buyer type, one signal below, and a rolling date window. For example: independent staffing owners posting in the past month about Recruiter seat renewals; agency recruiters reposting a named vacancy; technical recruiters discussing a client brief that returned irrelevant applicants. Verify each original post and date. For a repeated vacancy verify both dated posts or the author's explicit duration. A pain post alone does not count as a recent hiring post.
+
+Record the primary observed signal in the contact's signal field, with the evidence, date and URL. Distinguish a new niche assignment, a repeated vacancy, a detailed client brief, irrelevant applicant volume, unanswered outreach, a seat renewal or support issue, search filters missing requirements, and recycled candidate lists. Funding, layoffs, seasonality and creator follows are discovery clues: verify the person's own hiring or sourcing activity before using them in copy. If only alumni status is verified, use that alone.
+
 Apply outbound-run’s inventory check before spending credits. Following Recruiter ICP (Nov–Dec 2026), start with US independent headhunters and agency recruiters with a recent hard-to-fill role. Next consider owners repeatedly posting the same opening, then in-house sourcers. Keep the verified Princeton cohort. Use the current year and dated personal posts; search for a named niche role, unanswered InMails, irrelevant applicants, or a reposted vacancy. Exclude job seekers and career advice. Treat follower networks as discovery leads only. Record the actual signal, author, source URL, date and verification result.
 
 

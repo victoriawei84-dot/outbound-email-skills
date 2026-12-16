@@ -38,7 +38,7 @@ This skill doesn't do the work itself. It checks where things stand and runs the
 ## 2–7. Full pipeline
 | # | Skill | Gate |
 |---|---|---|
-| 2 | `source-prospects`: Constants list + signal searches by audience (Princeton recruiters → Princeton BD → recruiters → BD), emails, rows into the tracker | — |
+| 2 | `source-prospects`: Constants list + signal searches by audience (recent agency hiring → Princeton recruiters → Princeton BD → recruiters → BD), emails, rows into the tracker | — |
 | 3 | `dedupe-enrich`: against the email tracker, Artur's tracker, the CRM sheet, users, do-not-contact; verify emails | — |
 | 4 | `segment-and-prioritize`: rank; T1 = Princeton or posted a role; T2 = the rest; template, format, batch | Glance at the T1 list |
 | 5 | `write-outreach`: E1 per person (template × format × Princeton), follow-ups loaded | **You approve each T1 email · you approve each T2 batch** |

@@ -1,11 +1,20 @@
 ---
 name: write-outreach
-description: Write the cold emails for Constants mass email outbound. Builds each person's first email from their template (signal), their format (F1 Pain, F2 Question, F3 Example, rotated so no two emails of a day match) and the Princeton overlay ("fellow Princeton alum here"), in 3 short paragraphs (personal; what Constants is and why it's better, with an example sentence; free to try + demo link) and Artur's signature, plus the follow-up lifecycle. Prepares the T1 review queue and the T2 batch for approval. Use for "write the emails", "draft today's batch", "show me the T1 drafts", "which format is winning", "new template" or "make this sound more human".
+description: Write the cold emails for Constants mass email outbound. Builds each person's first email from their template (signal), their format (F1 Pain, F2 Question, F3 Example, rotated so no two emails of a day match) and the Princeton overlay ("fellow Princeton alum here"), in 3 short paragraphs (personal; what Constants is and why it's better, with an example sentence; assigned reply-only or booking-link ending) and Artur's signature, plus the follow-up lifecycle. Prepares the T1 review queue and the T2 batch for approval. Use for "write the emails", "draft today's batch", "show me the T1 drafts", "which format is winning", "new template" or "make this sound more human".
 ---
 
 # Write outreach
 
 ## Current operating rule
+
+Choose the opening from what the recruiter actually wrote. Use one angle per email. Adapt these examples to the verified role and criteria:
+- New niche assignment or detailed JD: “Which requirement would rule someone out for this search?” Show how they can paste the brief and review why each person matches.
+- Reposted vacancy: “Saw you’re still looking for a CNC machinist. Which requirement has been hardest to find?” Mention elapsed time only when documented.
+- Too many irrelevant applicants or filters missing people: “What would someone need to have built to make your shortlist?” Use one must-have from their brief as the example search.
+- Unanswered outreach: “What do you usually open with when you reach out?” Show how a candidate’s relevant project gives them something specific to mention; the recruiter writes and sends.
+- Seat renewal: “Saw your post about the renewal. Would it help to try one client search without adding another seat?” For support issues or repeated names, ask which people their current search misses. Avoid pricing comparisons, reply-rate promises and data-freshness claims.
+
+Artur’s five retained angles were the job brief, unanswered outreach, seat commitments, persistent vacancies and shortlist quality. Keep the assigned reply or booking ending independent of the angle. With no verified pain, ask a neutral question about the known role. These examples take precedence over generic recruiter hooks in older template references.
 
 Use Recruiter ICP language only when supported by the recipient’s evidence. For a repeated vacancy, open with the role and ask what requirement has been difficult to find. For irrelevant applicants, show how a brief returns a shortlist with a reason for each match. For low replies, show how a candidate’s work gives the recruiter a specific opening line. Mention seat costs only if raised by the prospect. Never attribute sample quotes, costs or response rates to someone else. Avoid leading with Boolean strings, Claude, or unverified claims of superior data. Preserve assigned A/B ending, team voice and three paragraphs.
 
