@@ -7,6 +7,8 @@ description: The deliverability, volume and compliance rules every send must pas
 
 ## Current operating rule
 
+Before assigning times, read queued sends in both Gmail Scheduled folders and the shared email contact tab. Build one timeline across both inboxes, converting every time to UTC for collision checks. For each message choose a different minute, distribute sends over each recipient’s local weekday 09:00–14:00 window, and keep at least the configured minimum gap (3 minutes) from every reserved send in either direction across both inboxes. Vary the intervals. Reserve each slot before assigning the next; on retry reuse a verified existing reservation. If the window is full, use the next eligible weekday. Store the exact timezone-aware time per contact and confirm it in Gmail Scheduled.
+
 For approved messages use Gmail Schedule send within the existing recipient-local weekday window, converting to the timezone displayed by Gmail. Reconcile replies, opt-outs and bookings across both inboxes first. Check the Scheduled folder for an existing copy before scheduling; verify recipient, date/time and mailbox there afterward, then record Scheduled and the timestamp in Email contact list. Mark Sent only after the message appears in Sent. Cancel any queued follow-up for a reply, opt-out or booking. If scheduling is unavailable, retain the draft and report it.
 
 
