@@ -7,7 +7,7 @@ description: Write the cold emails for Constants mass email outbound. Builds eac
 
 ## Current operating rule
 
-Close A with a direct invitation to reply and an offer to show how it works. Keep the close short and vary the phrasing across drafts. Leave role details and the product name in the preceding paragraphs.
+Close A with a direct invitation to reply and an offer to show how it works. Write the reply invitation in Artur’s first-person singular voice (I, me, my). Keep the close short and vary the phrasing across drafts. Leave role details and the product name in the preceding paragraphs.
 
 For A use the direct People Search URL with ?r=<tracker contact ID>. Verify visits in PostHog project 604824 under Pageview → Current URL by exact r parameter and landing path. Exclude internal test IDs and deduplicate by contact. Keep B on the direct Cal.com booking URL.
 
