@@ -7,6 +7,8 @@ description: Read and write the Constants Email Tracker (a Google Sheet with Con
 
 ## Current operating rule
 
+For A use the direct People Search URL with ?r=<tracker contact ID>. Verify visits in PostHog project 604824 under Pageview → Current URL by exact r parameter and landing path. Exclude internal test IDs and deduplicate by contact. Keep B on the direct Cal.com booking URL.
+
 Use the direct Cal.com event URL for B. Leave click metrics unavailable and reconcile confirmed bookings via the shared calendar.
 
 Canonical spreadsheet is the colleague’s shared Constants Outbound Tracker (config tracker.url). Use only Email contact list for email pipeline records and Email round record for email runs. Its original Contacts tab is read-only history for dedupe. Keep email opt-outs in Email contact list using status Do not contact; preserve prior suppression sources. Record signal, signal source/date, verification result, planned and actual CTA, and scheduled time with timezone. Keep one Email round record row per run ID and update that row on reconciliation. At run start write Run date and Start time (Asia/Shanghai) as native date and time values from the same instant. Preserve both on retry. Record the ICP/query, usable inventory, approved capacity, shortfall, newly found candidates, reviewed and eligible counts, exclusions, credits, drafts, scheduled emails, confirmed Gmail sends, new replies, demos booked, and limits or errors. Count confirmed sends separately from scheduled messages. Leave unknown metrics blank and record verified zeroes explicitly.

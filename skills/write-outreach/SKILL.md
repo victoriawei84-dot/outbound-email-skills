@@ -7,6 +7,8 @@ description: Write the cold emails for Constants mass email outbound. Builds eac
 
 ## Current operating rule
 
+For A use the direct People Search URL with ?r=<tracker contact ID>. Verify visits in PostHog project 604824 under Pageview → Current URL by exact r parameter and landing path. Exclude internal test IDs and deduplicate by contact. Keep B on the direct Cal.com booking URL.
+
 Open paragraph two by explaining what Constants does in language that fits the recipient’s search, then give the example. Vary that opening across both groups. Link the product name to People Search only in A.
 
 For a two-inbox draft batch, take eligible contacts in sheet order, skip missing work emails, and alternate senders until each has its requested count. Use exactly two recruiter E1 subject styles: a short question about a broad role (Hiring a data engineer?) or a short question about making sourcing easier (Spend less time sourcing?). Use plain sentence case and end with a question mark. Keep cities, tool stacks, paired skills, industry experience and other search criteria in the body. Choose the sourcing question when the opening is unverified. Keep verified alumni context in the greeting.
