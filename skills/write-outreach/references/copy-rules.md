@@ -5,6 +5,10 @@ For draft generation, follow the current write-outreach two-arm rule over older 
 
 These rules came from reading 10+ published cold-email skill sets (see the README's credits) and keeping what most of them agree on. Where they disagree, the choice we made is noted. Every draft must pass the QA checklist at the end before it is sent or approved.
 
+## Describe what makes People Search useful
+
+In paragraph two explain one relevant benefit before giving a plain-English search example. Constants can search across LinkedIn, X and Reddit. Use that when it helps the reader understand where candidates can surface. Another angle is letting recruiters describe their brief in ordinary language without writing Boolean strings. Vary those angles and keep the language conversational. Use experience criteria when they fit the verified role, such as “Finance recruiters with 10 years of executive search experience who’ve placed CFOs.” Treat the example as a search prompt and only imply a must-have if the source brief supports it. Describe what the recruiter can evaluate from the results instead of defaulting to a line about matching profiles and contact details. Keep the selected A or B call to action.
+
 ## What moves replies, in order
 1. **List and signal (~40%)**: the right person, at a moment when the problem is live (`segment-and-prioritize`). For recruiters, naming the role they posted this week converts best (Artur's LinkedIn data, Nov 30 to Dec 14, 2026: 3 signups within hours; a list-based batch with no named search brought none).
 2. **Offer (~40%)**: something for them, not a pitch. Ours: a live run on their real search, and a free account (1,000 credits, no card).

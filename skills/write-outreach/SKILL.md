@@ -5,6 +5,10 @@ description: Write the cold emails for Constants mass email outbound. Builds eac
 
 # Write outreach
 
+## Describe what makes People Search useful
+
+In paragraph two explain one relevant benefit before giving a plain-English search example. Constants can search across LinkedIn, X and Reddit. Use that when it helps the reader understand where candidates can surface. Another angle is letting recruiters describe their brief in ordinary language without writing Boolean strings. Vary those angles and keep the language conversational. Use experience criteria when they fit the verified role, such as “Finance recruiters with 10 years of executive search experience who’ve placed CFOs.” Treat the example as a search prompt and only imply a must-have if the source brief supports it. Describe what the recruiter can evaluate from the results instead of defaulting to a line about matching profiles and contact details. Keep the selected A or B call to action.
+
 ## Current operating rule
 
 Close A with a direct invitation to reply and an offer to show how it works. Write the reply invitation in Artur’s first-person singular voice (I, me, my). Keep the close short and vary the phrasing across drafts. Leave role details and the product name in the preceding paragraphs.

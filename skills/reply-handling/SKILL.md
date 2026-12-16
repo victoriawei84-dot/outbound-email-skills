@@ -5,6 +5,10 @@ description: Classify every reply to Constants cold email, stop the sequence the
 
 # Reply handling
 
+## Follow-up and breakup email tracking
+
+In Email contact list use Follow-up time (with timezone) and Follow-up status for E2, and Breakup email time (with timezone) and Breakup email status for E3. After verifying the Gmail queue, record Scheduled and the scheduled time. Once Gmail confirms the send, record Sent and the actual send time. On a reply or confirmed booking, cancel affected pending emails and record Cancelled — reply or Cancelled — booked with the cancellation time after checking that the queued message was removed. For a planned email that was never queued, record cancellation when the step is suppressed. Leave sent steps intact. If Gmail cancellation fails, keep the scheduled state and log the issue. Use timezone-aware timestamps and update the matching step only.
+
 ## Current direct Gmail workflow
 
 Apply the direct Gmail pre-send check and tracking rules in sending-guardrails. Use the configured physical-address footer on every email. Record opens as unknown. Keep trial visits, demo-link visits and confirmed bookings separate; missing telemetry stays unknown. Report unique booked demos per 100 sent and show the underlying counts. Apply these rules whenever legacy examples assume an add-on.

@@ -5,6 +5,10 @@ description: The deliverability, volume and compliance rules every send must pas
 
 # Sending guardrails
 
+## Follow-up and breakup email tracking
+
+In Email contact list use Follow-up time (with timezone) and Follow-up status for E2, and Breakup email time (with timezone) and Breakup email status for E3. After verifying the Gmail queue, record Scheduled and the scheduled time. Once Gmail confirms the send, record Sent and the actual send time. On a reply or confirmed booking, cancel affected pending emails and record Cancelled — reply or Cancelled — booked with the cancellation time after checking that the queued message was removed. For a planned email that was never queued, record cancellation when the step is suppressed. Leave sent steps intact. If Gmail cancellation fails, keep the scheduled state and log the issue. Use timezone-aware timestamps and update the matching step only.
+
 ## Pre-send demo check
 
 Only when an approved daily batch is ready to send or schedule, immediately before handing it to Gmail, read the shared Constants Demo calendar under victoria@constants.io and reconcile new bookings, reschedules and explicit cancellations against Email contact list by event ID and verified attendee email. Use that check for the day’s first emails and follow-ups. Record confirmed bookings, stop the sequence and cancel confirmed pending follow-ups in the assigned Gmail inbox. Verify cancellation; flag any still scheduled. If the calendar cannot be read, hold scheduling until checked. Skip calendar reads on non-sending days and during click sync. Keep this check silent; record outcomes in the tracker without a separate notification. A missing event is not proof of cancellation.
