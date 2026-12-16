@@ -7,6 +7,8 @@ description: Build the email list with Constants. Recruiters who posted a hiring
 
 ## Current operating rule
 
+Choose the specific buyer and signal query from references/audiences.md for both Recruiter and BD runs. Cover direct-hiring founders, owner-operators and HR generalists on the hiring side, and hands-on sales, growth, partnerships and agency client development on the BD side. Select queries to fill the measured shortfall.
+
 In the Recruiters audience run the in-house searches in references/audiences.md as well as the agency searches. Include employer-side TA partners and internal sourcers with verified hiring or sourcing signals; keep the existing company-size and geography filters.
 
 When inventory is short, search LinkedIn within the approved US cohorts. Combine buyer type, one signal below, and a rolling date window. For example: independent staffing owners posting in the past month about Recruiter seat renewals; agency recruiters reposting a named vacancy; technical recruiters discussing a client brief that returned irrelevant applicants. Verify each original post and date. For a repeated vacancy verify both dated posts or the author's explicit duration. A pain post alone does not count as a recent hiring post.

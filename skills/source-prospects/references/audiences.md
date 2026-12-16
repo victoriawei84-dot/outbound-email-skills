@@ -45,6 +45,20 @@ Run an employer-side list query for US talent acquisition partners, internal sou
 
 Run separate LinkedIn signal queries for these people posting in the last 30 days about (1) owning a specialist requisition with a named requirement, (2) building a new team or hiring several people in one function, (3) reviewing many applications with few qualified for interview, or (4) qualified candidates ignoring outreach. Record the author, URL, date and concrete detail. A company careers page corroborates the opening; it cannot establish who owns it or how sourcing is going.
 
+### Other hiring buyers from Recruiter ICP
+
+Select one query per search. Replace the example role with a niche relevant to the current batch.
+
+| Buyer | Constants query |
+|---|---|
+| Retained search partner | Find US retained search partners who personally posted on LinkedIn in the past 30 days about a client mandate with a specific hard-to-find qualification. |
+| Staffing specialist | Find US technical or healthcare staffing recruiters who posted in the past month about a client search for a certified Epic analyst. |
+| Founder hiring directly | Find US startup founders who posted on LinkedIn in the past 30 days that they are personally hiring their first engineer and described what that person will build. |
+| Owner-operator hiring directly | Find US manufacturing business owners who posted in the past month asking again for referrals for a machinist opening at their own business. |
+| HR generalist handling hiring | Find US small-company HR generalists who posted in the past month about reviewing applications for their own team and explained which qualification applicants keep missing. |
+
+Founders and owners qualify here through their hiring activity. Track the role and who is hiring. An open job alone does not establish demand for an external recruiter.
+
 ## 4. BD (everyone else)
 | ID | Kind | Constants query |
 |---|---|---|
@@ -52,6 +66,20 @@ Run separate LinkedIn signal queries for these people posting in the last 30 day
 | B-pain | Signal | `Founders, sales and BD people posting in the last 14 days about how hard prospecting is: building lead lists by hand, can't find the decision-maker, or contact data that bounces` |
 | B-sdr | Signal | `Founders and heads of sales at US B2B startups with 50 or fewer employees posting this month that they're hiring SDRs or BDRs` |
 | B-tool | Signal | `People posting in the last 14 days that Apollo, ZoomInfo, Lusha or Seamless.ai data is outdated, bouncing or too expensive` |
+
+### Additional BD searches
+
+Use one buyer and one observable signal per query. Within the existing US small-B2B audience, try these independently. Include an SDR or BDR only when their own post describes hands-on prospecting. Keep a single contact row when someone qualifies through both hiring and BD; record the use case supported by the post.
+
+| Buyer | Constants query |
+|---|---|
+| Founder doing sales | Find US B2B founders who posted on LinkedIn in the past 30 days asking for introductions to a named buyer persona for their first customer pilots. |
+| Sales or growth lead | Find US B2B sales or growth leads who posted in the past month about entering a named industry and asked how to identify the people responsible for buying their product there. |
+| Partnerships lead | Find US B2B partnerships leads who personally posted in the past month that they are recruiting channel partners and described the type of reseller or integrator they want to meet. |
+| Hands-on SDR or BDR | Find US B2B sales development reps who posted in the past month about manually mapping decision makers at target accounts and described a specific research bottleneck. |
+| Staffing agency owner doing BD | Find US staffing agency owners who posted in the past month about looking for new client companies with hard-to-fill roles in their recruiting specialty. |
+
+For each result capture the prospect's own post, date, and the people they want to reach. A recruiter's client-development post belongs with BD; a client mandate to find candidates belongs with recruiting. Hiring an SDR or announcing funding alone does not demonstrate difficulty finding customers.
 
 ## Signal → template
 | Signal found | Template |

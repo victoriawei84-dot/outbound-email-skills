@@ -52,11 +52,11 @@ audiences:                     # who we source, in this order (source-prospects/
 
 personas:
   Recruiter:
-    titles: ["Independent Recruiter", "Freelance Sourcer", "Fractional Recruiter", "Contract Recruiter", "Recruitment Agency Owner", "Agency Recruiter", "Technical Recruiter", "Talent Sourcer", "Recruiter", "Talent Acquisition Manager", "Head of Talent", "Founder (hiring for own team)"]
+    titles: ["Independent Recruiter", "Freelance Sourcer", "Fractional Recruiter", "Contract Recruiter", "Recruitment Agency Owner", "Agency Recruiter", "Technical Recruiter", "Talent Sourcer", "Recruiter", "Talent Acquisition Manager", "Head of Talent", "Founder (hiring for own team)", "Owner-operator (hiring for own team)", "HR Generalist", "Retained Search Partner", "Talent Acquisition Partner"]
     company_size: [1, 50]         # solo and small teams first: bigger teams already have enterprise tools
     too_big_above: 1000           # over this: Disqualified, reason "too big". Small first; mid-size agencies like JetBridge are fine
   BD:
-    titles: ["Founder", "Co-founder", "Head of Growth", "Head of Sales", "Business Development Manager", "Head of Partnerships", "SDR", "BDR"]
+    titles: ["Founder", "Co-founder", "Head of Growth", "Head of Sales", "Business Development Manager", "Head of Partnerships", "SDR", "BDR", "Channel Partnerships Manager", "Staffing Agency Owner (client development)"]
     company_size: [1, 50]
     too_big_above: 1000
 
