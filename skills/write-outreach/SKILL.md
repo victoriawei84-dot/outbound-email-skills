@@ -11,6 +11,8 @@ In paragraph two explain one relevant benefit before giving a plain-English sear
 
 ## Current operating rule
 
+For selected A drafts, add “It’s free to try.” in the product paragraph when it fits naturally. Keep the existing People Search link. Use “Interested?” as a short lead-in when it fits the reply invitation.
+
 Close A with a direct invitation to reply and an offer to show how it works. Write the reply invitation in Artur’s first-person singular voice (I, me, my). Keep the close short and vary the phrasing across drafts. Leave role details and the product name in the preceding paragraphs.
 Close B with “Interested?” followed by a direct Cal.com booking invitation. Use Artur’s first-person singular voice and vary the short demo offer.
 
