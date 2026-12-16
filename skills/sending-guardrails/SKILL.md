@@ -5,6 +5,10 @@ description: The deliverability, volume and compliance rules every send must pas
 
 # Sending guardrails
 
+## Pre-send demo check
+
+Before scheduling each day’s batch, read the shared Constants Demo calendar under victoria@constants.io and reconcile new bookings, reschedules and explicit cancellations against Email contact list by event ID and verified attendee email. Recheck before releasing follow-ups. Record confirmed bookings, stop the sequence and cancel confirmed pending follow-ups in the assigned Gmail inbox. Verify cancellation; flag any still scheduled. If the calendar cannot be read, hold scheduling until checked. The 15-minute device monitor supplements this check. A missing event is not proof of cancellation.
+
 ## Current operating rule
 
 Before assigning times, read queued sends in both Gmail Scheduled folders and the shared email contact tab. Build one timeline across both inboxes, converting every time to UTC for collision checks. For each message choose a different minute, distribute sends over each recipient’s local weekday 09:00–14:00 window, and keep at least the configured minimum gap (3 minutes) from every reserved send in either direction across both inboxes. Vary the intervals. Reserve each slot before assigning the next; on retry reuse a verified existing reservation. If the window is full, use the next eligible weekday. Store the exact timezone-aware time per contact and confirm it in Gmail Scheduled.
@@ -81,7 +85,6 @@ Log each pause in the tracker's Runs tab with the date and reason.
 ## 6. Content rules
 - Plain text. No images, attachments or HTML templates.
 A invites a reply (zero links). B invites the recipient to book a live demo (one tracked Cal.com link). Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
-- **Open tracking on, through a custom tracking domain** (config `tracking`). The tool's shared tracking domain hurts deliverability. Opens are directional only (see section 9).
 - **No identical bodies:** formats rotate, wordings rotate, and every E1 has a personal first line. No single body text more than once a day.
 - **Subjects:** sentence case, clear about what the email is, never the same subject twice in a day, never a bare company name; no "free", `$ % !`, numbers, first names, fake "re:" (rules in `write-outreach/references/copy-rules.md`). "Free to try" appears once in the body only.
 - No unfilled merge fields: a row with a missing required variable is skipped.
@@ -97,10 +100,9 @@ A invites a reply (zero links). B invites the recipient to book a live demo (one
 - [ ] Today's ramp limit from `send_plan.py`; window 9–2 recipient time, weekdays
 - [ ] Emails verified within 30 days; no Invalid; catch-alls in their own small batch
 - [ ] Deduped against the email tracker, Artur's tracker, the CRM sheet, users and do-not-contact
-- [ ] Formats rotated; no identical bodies; tracked link and demo link with the right ID on every row; signature has Artur's full name and title
+- [ ] Formats rotated; no identical bodies; A has no links; B has one booking link with the correct contact ID; signature has Artur's full name and title
 - [ ] Stop on reply on; demo-booked and signup stops wired (or the daily check scheduled)
 - [ ] Verify the footer (physical address) and shared suppression check.
-- [ ] Open tracking on through the custom tracking domain
 - [ ] The user approved this batch (T2) or each email (T1) in chat
 
 ## 9. Direct Gmail tracking

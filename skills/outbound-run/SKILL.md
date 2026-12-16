@@ -5,6 +5,10 @@ description: Start here. Runs the Constants email outbound end to end (source wi
 
 # Outbound run (orchestrator)
 
+## Pre-send demo check
+
+Before scheduling each day’s batch, read the shared Constants Demo calendar under victoria@constants.io and reconcile new bookings, reschedules and explicit cancellations against Email contact list by event ID and verified attendee email. Recheck before releasing follow-ups. Record confirmed bookings, stop the sequence and cancel confirmed pending follow-ups in the assigned Gmail inbox. Verify cancellation; flag any still scheduled. If the calendar cannot be read, hold scheduling until checked. The 15-minute device monitor supplements this check. A missing event is not proof of cancellation.
+
 ## Current operating rule
 
 Start every run with available inventory. In Email contact list count distinct unsent, unblocked, verified contacts eligible for the next round, excluding scheduled rows and historical Contacts matches. Record usable count, next round’s approved capacity and shortfall in Email round record. Work existing rows first. If pending verification would fill the shortfall, verify those first. Search only for the remaining gap. Resume source-prospects’ saved prompt cycle from Email round record; a run with enough inventory leaves the rotation in place.

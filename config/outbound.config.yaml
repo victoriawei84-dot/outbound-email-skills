@@ -27,8 +27,8 @@ cta:
   never_link_to: ["/people-search/app"]
 
 demo:
-  booking_link: TODO           # Calendly / Cal.com on Artur's calendar; in E1's last paragraph, E3 and replies
-  calendar_tool: TODO          # Calendly or Cal.com: a booking stops the sequence (webhook, or the daily check)
+  booking_link: "https://cal.com/artur-filipowicz-v5qdgn/meet"
+  calendar_tool: "Google Calendar: Constants Demo"
   length_min: 20
   what_they_see: "we run their real search live together (a role they're hiring for, or a target list)"
 
