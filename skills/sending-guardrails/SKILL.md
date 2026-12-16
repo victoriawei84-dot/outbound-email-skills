@@ -84,7 +84,7 @@ Log each pause in the tracker's Runs tab with the date and reason.
 
 ## 6. Content rules
 - Plain text. No images, attachments or HTML templates.
-A invites a reply (zero links). B invites the recipient to book a live demo (one tracked Cal.com link). Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
+A links the product name in paragraph two to https://www.constants.io/people-search and invites a reply without a demo link. B uses one direct Cal.com booking link without a tracking redirect or parameters. Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
 - **No identical bodies:** formats rotate, wordings rotate, and every E1 has a personal first line. No single body text more than once a day.
 - **Subjects:** sentence case, clear about what the email is, never the same subject twice in a day, never a bare company name; no "free", `$ % !`, numbers, first names, fake "re:" (rules in `write-outreach/references/copy-rules.md`). "Free to try" appears once in the body only.
 - No unfilled merge fields: a row with a missing required variable is skipped.
@@ -100,7 +100,7 @@ A invites a reply (zero links). B invites the recipient to book a live demo (one
 - [ ] Today's ramp limit from `send_plan.py`; window 9–2 recipient time, weekdays
 - [ ] Emails verified within 30 days; no Invalid; catch-alls in their own small batch
 - [ ] Deduped against the email tracker, Artur's tracker, the CRM sheet, users and do-not-contact
-- [ ] Formats rotated; no identical bodies; A has no links; B has one booking link with the correct contact ID; signature has Artur's full name and title
+- [ ] Formats rotated; no identical bodies; A has one People Search link in paragraph two; B has one direct Cal.com booking link; signature has Artur's full name and title
 - [ ] Stop on reply on; demo-booked and signup stops wired (or the daily check scheduled)
 - [ ] Verify the footer (physical address) and shared suppression check.
 - [ ] The user approved this batch (T2) or each email (T1) in chat

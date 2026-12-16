@@ -103,3 +103,11 @@ For each result capture the prospect's own post, date, and the people they want 
 - **Retune** a query with under 50% relevant results (log it in Search quality with the date).
 - When a prompt yields fewer than five new people in three turns, retune one filter for its next turn.
 - **Recruiters with a named open role convert best.** In Artur's LinkedIn data (Nov 30 to Dec 14, 2026), notes that named the person's search from this week brought 3 signups within hours; a list-based batch with no named search brought none. Start a new rotation with the recent agency hiring query.
+
+## Recruiter ICP examples for product demos
+
+Rotate between candidate discovery and client discovery as the recipient's work warrants. These are examples of searches a recruiter can run in People Search. Keep job seekers out of the outreach recipient list.
+
+- For candidate discovery, try “Software engineers posting this month that they were laid off and are open to new roles.” Use the current month and verify recent self-authored posts before describing candidates as available.
+- For agency client discovery, try “Startup founders posting this month that they are hiring their first engineer” or “Founders posting recently that they are struggling to hire a GTM engineer.” Confirm whether the author explicitly asked for recruiter help before making that claim.
+- The ICP's blue-collar job-seeker search produced stale and irrelevant posts, and the SaaS sales candidate search returned only one result. Check recency and relevance before reusing those angles. Rotate the role, buyer, and signal based on the recipient's actual work.
