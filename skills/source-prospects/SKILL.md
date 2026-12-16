@@ -5,6 +5,11 @@ description: Build the email list with Constants. Recruiters who posted a hiring
 
 # Source prospects (Constants → email tracker)
 
+## Current operating rule
+
+Apply outbound-run’s inventory check before spending credits. Following Recruiter ICP (Nov–Dec 2026), start with US independent headhunters and agency recruiters with a recent hard-to-fill role. Next consider owners repeatedly posting the same opening, then in-house sourcers. Keep the verified Princeton cohort. Use the current year and dated personal posts; search for a named niche role, unanswered InMails, irrelevant applicants, or a reposted vacancy. Exclude job seekers and career advice. Treat follower networks as discovery leads only. Record the actual signal, author, source URL, date and verification result.
+
+
 First source US independent recruiters and headhunters, or recruiters at agencies (small agencies preferred; mid-size agencies like JetBridge are fine; no recruiters at large corporations like Apple), who personally posted a hiring opportunity within the past 30 days. Exclude large-company-backed recruiters from this cohort. Record the post URL, date, and evidence of independence or agency size and ownership. Then source verified Princeton alumni in the existing recruiter and BD audiences, including those without recent posts. Deduplicate overlapping contacts. Use the exact Audience value `Recent agency hiring` for verified first-cohort rows.
 
 

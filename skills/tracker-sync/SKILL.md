@@ -5,6 +5,11 @@ description: Read and write the Constants Email Tracker (a Google Sheet with Con
 
 # Tracker sync
 
+## Current operating rule
+
+Canonical spreadsheet is the colleague’s shared Constants Outbound Tracker (config tracker.url). Use only Email contact list for email pipeline records and Email round record for email runs. Its original Contacts tab is read-only history for dedupe. Keep email opt-outs in Email contact list using status Do not contact; preserve prior suppression sources. Record signal, signal source/date, verification result, planned and actual CTA, and scheduled time with timezone. Log inventory, gap, query, credits, dedupe and send counts in Email round record.
+
+
 Use dedicated Contacts columns Planned E1 CTA and Sent E1 CTA. Assign A (reply only), B (trial + demo), or C (demo only) before drafting. Use Unassigned until a decision is made. Populate only links actually planned: A neither, B both, C demo only. When a draft changes, update its plan and remove unused draft links. On confirmed send, record the actual variant from the sent message and preserve it. Leave inapplicable visit metrics blank; report N/A rather than zero. Track confirmed signups and bookings for all variants, including bookings arranged by reply.
 
 
@@ -20,7 +25,7 @@ Apply the direct Gmail pre-send check and tracking rules in sending-guardrails. 
 Use only the Constants Outbound workspace under victoria@constants.io for Constants outreach. Before the first operation in each session and after any account, workspace, or connection change, verify the active workspace on the same access route. In the sidebar, check the account and selected workspace name. For MCP, use a read-only workspace identity check or compare distinctive saved lists with the verified dashboard (previously Princeton headhunters and Outbound). If the connector shows only R-S1 or its workspace is ambiguous, use the verified sidebar instead. If neither route can be verified, pause Constants operations. Credit balances and list counts change and are not identifiers.
 
 
-The email tracker is a **Google Sheet, "Constants Email Tracker"** (config `tracker.url`), with three tabs for contacts, rounds and blocked contacts. It's the source of truth for email; the sending tool is where emails go out.
+Use the shared tracker and email tabs specified above. It's the source of truth for email; the sending tool is where emails go out.
 
 **Access:** through a Google Drive / Sheets connector when one is connected. Until then, Claude keeps the tabs as CSVs in `data/email-tracker/` (git-ignored) and tells the user which rows to paste or import. The empty tabs are in `examples/tracker/` to import into a new sheet.
 

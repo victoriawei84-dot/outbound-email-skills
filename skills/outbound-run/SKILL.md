@@ -5,6 +5,11 @@ description: Start here. Runs the Constants email outbound end to end (source wi
 
 # Outbound run (orchestrator)
 
+## Current operating rule
+
+Start every run with available inventory. In Email contact list count distinct unsent, unblocked, verified contacts eligible for the next round, excluding scheduled rows and historical Contacts matches. Record usable count, next round’s approved capacity and shortfall in Email round record. Work existing rows first. If pending verification would fill the shortfall, verify those first. Search only for the remaining gap.
+
+
 ## Current direct Gmail workflow
 
 Apply the direct Gmail pre-send check and tracking rules in sending-guardrails. Use the configured physical-address footer on every email. Record opens as unknown. Keep trial visits, demo-link visits and confirmed bookings separate; missing telemetry stays unknown. Report unique booked demos per 100 sent and show the underlying counts. Apply these rules whenever legacy examples assume an add-on.
@@ -24,7 +29,7 @@ This skill doesn't do the work itself. It checks where things stand and runs the
 ## 1. Pick the mode
 | The user says / the situation | Run |
 |---|---|
-| "new batch", or fewer than 3 days of approved emails queued | full pipeline: steps 2–7 |
+| "new batch", after the inventory check identifies a shortfall | full pipeline: steps 2–7 |
 | "what's today", or a weekday morning | the daily rhythm |
 | a pasted reply, or "handle replies" | `reply-handling` → `tracker-sync` |
 | Monday, or "what's working" | `weekly-review` |

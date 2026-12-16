@@ -5,6 +5,11 @@ description: Write the cold emails for Constants mass email outbound. Builds eac
 
 # Write outreach
 
+## Current operating rule
+
+Use Recruiter ICP language only when supported by the recipient’s evidence. For a repeated vacancy, open with the role and ask what requirement has been difficult to find. For irrelevant applicants, show how a brief returns a shortlist with a reason for each match. For low replies, show how a candidate’s work gives the recruiter a specific opening line. Mention seat costs only if raised by the prospect. Never attribute sample quotes, costs or response rates to someone else. Avoid leading with Boolean strings, Claude, or unverified claims of superior data. Preserve assigned A/B/C ending, team voice and three paragraphs.
+
+
 Use dedicated Contacts columns Planned E1 CTA and Sent E1 CTA. Assign A (reply only), B (trial + demo), or C (demo only) before drafting. Use Unassigned until a decision is made. Populate only links actually planned: A neither, B both, C demo only. When a draft changes, update its plan and remove unused draft links. On confirmed send, record the actual variant from the sent message and preserve it. Leave inapplicable visit metrics blank; report N/A rather than zero. Track confirmed signups and bookings for all variants, including bookings arranged by reply.
 
 

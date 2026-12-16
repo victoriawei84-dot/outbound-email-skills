@@ -73,7 +73,9 @@ constants:
 
 tracker:
   kind: google_sheet           # permanent email tracker: Contacts / Runs / Unsubscribe
-  url: "https://docs.google.com/spreadsheets/d/1UhubwjcK6vXPxdA_en7ju2X_XjflRe5Wb3Smh_VegCk/edit"
+  url: "https://docs.google.com/spreadsheets/d/1Y2pSobCf6QGwmiViLmA-Onw5BONVqmd-kDu93B6QzzY/edit"
+  email_contacts_tab: "Email contact list"
+  email_runs_tab: "Email round record"
   historical_outbound_url: "https://docs.google.com/spreadsheets/d/1Y2pSobCf6QGwmiViLmA-Onw5BONVqmd-kDu93B6QzzY/edit"
   local_fallback: data/email-tracker/   # CSVs per tab while no Google Sheets connector is connected (git-ignored)
   dedupe_against:              # nobody already contacted or already a user gets a cold email

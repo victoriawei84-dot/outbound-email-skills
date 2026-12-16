@@ -5,6 +5,11 @@ description: The deliverability, volume and compliance rules every send must pas
 
 # Sending guardrails
 
+## Current operating rule
+
+For approved messages use Gmail Schedule send within the existing recipient-local weekday window, converting to the timezone displayed by Gmail. Reconcile replies, opt-outs and bookings across both inboxes first. Check the Scheduled folder for an existing copy before scheduling; verify recipient, date/time and mailbox there afterward, then record Scheduled and the timestamp in Email contact list. Mark Sent only after the message appears in Sent. Cancel any queued follow-up for a reply, opt-out or booking. If scheduling is unavailable, retain the draft and report it.
+
+
 For draft generation, follow the current write-outreach three-arm rule over older examples. End drafts at Artur’s signature. Check A/B/C link counts (0/2/1).
 
 
@@ -19,7 +24,7 @@ These rules aren't optional, and no outreach goal overrides them. A burned domai
 
 Before each first email or follow-up, review new replies in both sender inboxes. If either inbox cannot be checked, hold the send. Record opt-out replies from either inbox in the shared local `data/do_not_contact.csv` (columns `email,domain`). Enter the address for a personal opt-out. Enter a domain-only row for an explicit company-wide request. Reconcile existing tracker opt-outs before first use. If replies or the tracker have not been reconciled, hold the send.
 
-Run `python3 scripts/dedupe.py eligible.csv queued.csv` from the repository with the current recipients, including previously drafted follow-ups. Only send recipients from the freshly generated eligible file, with the footer in config. Do not schedule unattended sends through this manual process.
+Run `python3 scripts/dedupe.py eligible.csv queued.csv` from the repository with the current recipients, including previously drafted follow-ups. Only send recipients from the freshly generated eligible file, with the footer in config. Use the approved Gmail scheduling procedure above.
 
 ## 1. Infrastructure (once, then weekly)
 - **Never send cold email from `constants.io`.** Use lookalike domains whose root redirects to constants.io. Inbox 1 is `arturf@tryconstants.io` (Google Workspace).
