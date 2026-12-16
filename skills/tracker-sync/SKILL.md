@@ -1,9 +1,20 @@
 ---
 name: tracker-sync
-description: Read and write the Constants Email Tracker (a Google Sheet with Contacts, Runs, Search quality and Learnings tabs) using the allowed status moves, keep it in step with the sending tool every day (sends, clicks, replies, bounces), match signups and booked demos so sequences stop, and log each run. Use whenever a step adds people, moves a status, logs a send or reply, or at the end of the day.
+description: Read and write the Constants Email Tracker (a Google Sheet with Contacts, Runs and Unsubscribe tabs) using the allowed status moves, keep it in step with the sending tool every day (sends, clicks, replies, bounces), match signups and booked demos so sequences stop, and log each run. Use whenever a step adds people, moves a status, logs a send or reply, or at the end of the day.
 ---
 
 # Tracker sync
+
+## Current operating rule
+
+Canonical spreadsheet is the colleague’s shared Constants Outbound Tracker (config tracker.url). Use only Email contact list for email pipeline records and Email round record for email runs. Its original Contacts tab is read-only history for dedupe. Keep email opt-outs in Email contact list using status Do not contact; preserve prior suppression sources. Record signal, signal source/date, verification result, planned and actual CTA, and scheduled time with timezone. Keep one Email round record row per run ID and update that row on reconciliation. Record start time with timezone, ICP/query, usable inventory, approved capacity, shortfall, newly found candidates, reviewed and eligible counts, exclusions, credits, drafts, scheduled emails, confirmed Gmail sends, new replies, demos booked, and limits or errors. Count confirmed sends separately from scheduled messages. Leave unknown metrics blank and record verified zeroes explicitly.
+
+
+Use dedicated Contacts columns Planned E1 CTA and Sent E1 CTA. A invites a reply (zero links). B invites the recipient to book a live demo (one tracked Cal.com link). Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry. Leave unassigned contacts blank until drafting. When a draft changes, update its plan and remove unused draft links. On confirmed send, record the actual variant from the sent message and preserve it. Leave inapplicable visit metrics blank; report N/A rather than zero. Track confirmed signups and bookings for all variants, including bookings arranged by reply.
+
+
+Use the single permanent email tracker in Victoria’s Drive at config tracker.url for every outbound email run. Keep the initial 56 contacts and append new unique prospects to Contacts. Before enrichment or adding a new prospect, compare against Contacts, Unsubscribe, and the separate LinkedIn/X Contacts history. Exclude anyone previously contacted on LinkedIn at any date. Match normalized profile URL or work email, then full name plus company; hold ambiguous identities. Keep historical records in their source tracker. Recheck exclusions before sending.
+
 
 ## Current direct Gmail workflow
 
@@ -14,7 +25,7 @@ Apply the direct Gmail pre-send check and tracking rules in sending-guardrails. 
 Use only the Constants Outbound workspace under victoria@constants.io for Constants outreach. Before the first operation in each session and after any account, workspace, or connection change, verify the active workspace on the same access route. In the sidebar, check the account and selected workspace name. For MCP, use a read-only workspace identity check or compare distinctive saved lists with the verified dashboard (previously Princeton headhunters and Outbound). If the connector shows only R-S1 or its workspace is ambiguous, use the verified sidebar instead. If neither route can be verified, pause Constants operations. Credit balances and list counts change and are not identifiers.
 
 
-The email tracker is a **Google Sheet, "Constants Email Tracker"** (config `tracker.url`), with the same tabs as Artur's Constants Outbound Tracker. It's the source of truth for email; the sending tool is where emails go out.
+Use the shared tracker and email tabs specified above. It's the source of truth for email; the sending tool is where emails go out.
 
 **Access:** through a Google Drive / Sheets connector when one is connected. Until then, Claude keeps the tabs as CSVs in `data/email-tracker/` (git-ignored) and tells the user which rows to paste or import. The empty tabs are in `examples/tracker/` to import into a new sheet.
 
@@ -23,8 +34,9 @@ The email tracker is a **Google Sheet, "Constants Email Tracker"** (config `trac
 |---|---|---|
 | **Contacts** | person | ID, Added, Audience, Persona, Tier, Princeton, First name, Last name, Title, Company, Company size, LinkedIn, Email, Email status, Location, Timezone, Signal, Signal link, Signal date, Template, Format, Subject, Batch, Tracked link, Inbox, Status, Step, E1 sent, E2 sent, E3 sent, Next send, Opened, Clicked link, Reply date, Reply type, Reply, Demo booked, Demo date, Signed up, Active, Paid, Notes |
 | **Runs** | run (each sourcing or sending day) | Date, Run, Audience, Searched, Kept, With email, Disqualified, T1 drafted, T2 drafted, Approved, Sent, Opened, Replies, Positive, Demos booked, Signups, Bounces, Unsubscribed, Credits used, Stopped at, Notes |
-| **Search quality** | Constants query | Date, Audience, Query, Results, Relevant, With email, Credits, Issues, Best example, Worst example |
-| **Learnings** | lesson | Date, Area, Learning, Evidence (IDs, counts), Rule now |
+| **Unsubscribe** | blocked person or explicitly blocked domain | Email, Domain, Scope, Requested at, Received by inbox, Contact ID, Gmail thread ID, Notes |
+
+For each round append one Runs row with run ID, audience, sources, dedupe counts by reason, actions, results and pending checks. Use Notes for query quality and lessons.
 
 **IDs:** `e1`, `e2`, … continuing from the highest in Contacts (LinkedIn uses `li`, X uses `x`, so IDs never clash). The ID is also the `r=` code in the tracked link.
 

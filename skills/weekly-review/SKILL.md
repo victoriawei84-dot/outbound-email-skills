@@ -5,6 +5,9 @@ description: The weekly email readout for Constants. Counts sends, replies, posi
 
 # Weekly review
 
+Report A (reply only), B (booking only) separately.
+
+
 ## Current direct Gmail workflow
 
 Apply the direct Gmail pre-send check and tracking rules in sending-guardrails. Use the configured physical-address footer on every email. Record opens as unknown. Keep trial visits, demo-link visits and confirmed bookings separate; missing telemetry stays unknown. Report unique booked demos per 100 sent and show the underlying counts. Apply these rules whenever legacy examples assume an add-on.
@@ -43,3 +46,7 @@ Bounces, complaints, unsubscribes, any pause and its cause, and per-inbox reply 
 
 ## Output
 The table, the decisions (keep / replace / rewrite / step up), what's waiting on the user, and the plan for this week's audiences and volume.
+
+## First-email CTA test
+
+Group by Sent E1 CTA. Planned E1 CTA is for pipeline counts only. For clicks use only recipients actually sent that type of link. Compare unique confirmed bookings within 14 days per contact sent E1 in each arm, including demos booked manually after replies. Deduplicate reschedules. Compare mature cohorts, showing counts and positive replies. Compare A (reply only), B (booking only).

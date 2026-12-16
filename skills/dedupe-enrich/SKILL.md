@@ -19,7 +19,7 @@ Check every new person against all of these (names in `config tracker.dedupe_aga
 | List | Why | What happens |
 |---|---|---|
 | Email tracker, Contacts tab | Already in the email pipeline | Skip. If they have a new signal, add it to their row's Notes instead |
-| Artur's Constants Outbound Tracker (LinkedIn/X Contacts) | Already contacted on another channel | Skip if contacted in the last 30 days, replied, signed up, or `Do not contact` |
+| Artur's Constants Outbound Tracker (LinkedIn/X Contacts) | Already contacted on another channel | Skip every previously contacted person, regardless of date, including replies, signups and do-not-contact records |
 | Constants CRM sheet, Pipeline tab | Already in talks | Skip |
 | Constants users (Supabase export) | Already a user | Skip |
 | Do-not-contact list | Unsubscribed, bounced, declined, asked to stop | Skip, at person and domain level |

@@ -5,6 +5,16 @@ description: The deliverability, volume and compliance rules every send must pas
 
 # Sending guardrails
 
+## Current operating rule
+
+Before assigning times, read queued sends in both Gmail Scheduled folders and the shared email contact tab. Build one timeline across both inboxes, converting every time to UTC for collision checks. For each message choose a different minute, distribute sends over each recipient’s local weekday 09:00–14:00 window, and keep at least the configured minimum gap (3 minutes) from every reserved send in either direction across both inboxes. Vary the intervals. Reserve each slot before assigning the next; on retry reuse a verified existing reservation. If the window is full, use the next eligible weekday. Store the exact timezone-aware time per contact and confirm it in Gmail Scheduled.
+
+For approved messages use Gmail Schedule send within the existing recipient-local weekday window, converting to the timezone displayed by Gmail. Reconcile replies, opt-outs and bookings across both inboxes first. Check the Scheduled folder for an existing copy before scheduling; verify recipient, date/time and mailbox there afterward, then record Scheduled and the timestamp in Email contact list. Mark Sent only after the message appears in Sent. Cancel any queued follow-up for a reply, opt-out or booking. If scheduling is unavailable, retain the draft and report it.
+
+
+For draft generation, follow the current write-outreach two-arm rule over older examples. End drafts at Artur’s signature. Check A/B link counts (0/1).
+
+
 ## Constants workspace
 
 Use only the Constants Outbound workspace under victoria@constants.io for Constants outreach. Before the first operation in each session and after any account, workspace, or connection change, verify the active workspace on the same access route. In the sidebar, check the account and selected workspace name. For MCP, use a read-only workspace identity check or compare distinctive saved lists with the verified dashboard (previously Princeton headhunters and Outbound). If the connector shows only R-S1 or its workspace is ambiguous, use the verified sidebar instead. If neither route can be verified, pause Constants operations. Credit balances and list counts change and are not identifiers.
@@ -16,7 +26,7 @@ These rules aren't optional, and no outreach goal overrides them. A burned domai
 
 Before each first email or follow-up, review new replies in both sender inboxes. If either inbox cannot be checked, hold the send. Record opt-out replies from either inbox in the shared local `data/do_not_contact.csv` (columns `email,domain`). Enter the address for a personal opt-out. Enter a domain-only row for an explicit company-wide request. Reconcile existing tracker opt-outs before first use. If replies or the tracker have not been reconciled, hold the send.
 
-Run `python3 scripts/dedupe.py eligible.csv queued.csv` from the repository with the current recipients, including previously drafted follow-ups. Only send recipients from the freshly generated eligible file, with the footer in config. Do not schedule unattended sends through this manual process.
+Run `python3 scripts/dedupe.py eligible.csv queued.csv` from the repository with the current recipients, including previously drafted follow-ups. Only send recipients from the freshly generated eligible file, with the footer in config. Use the approved Gmail scheduling procedure above.
 
 ## 1. Infrastructure (once, then weekly)
 - **Never send cold email from `constants.io`.** Use lookalike domains whose root redirects to constants.io. Inbox 1 is `arturf@tryconstants.io` (Google Workspace).
@@ -70,7 +80,7 @@ Log each pause in the tracker's Runs tab with the date and reason.
 
 ## 6. Content rules
 - Plain text. No images, attachments or HTML templates.
-- **Two links in the body, both in E1's last paragraph:** the tracked free-to-try link (`?r=ID`) and the demo link (`?utm_content=ID`). E2 has none; E3 has the demo link once. No other links; none in the signature or footer.
+A invites a reply (zero links). B invites the recipient to book a live demo (one tracked Cal.com link). Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
 - **Open tracking on, through a custom tracking domain** (config `tracking`). The tool's shared tracking domain hurts deliverability. Opens are directional only (see section 9).
 - **No identical bodies:** formats rotate, wordings rotate, and every E1 has a personal first line. No single body text more than once a day.
 - **Subjects:** sentence case, clear about what the email is, never the same subject twice in a day, never a bare company name; no "free", `$ % !`, numbers, first names, fake "re:" (rules in `write-outreach/references/copy-rules.md`). "Free to try" appears once in the body only.

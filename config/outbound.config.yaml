@@ -19,8 +19,7 @@ product:
 goal: replies_and_signups      # judged by: positive replies, signups from the tracked link, demos booked
 
 cta:
-  primary: tracked_link        # free-to-try link with the row's ID: constants.io/<landing page>?r=<ID>
-  secondary: demo_link         # demo.booking_link?utm_content=<ID>, in the same last paragraph of E1
+  variants: {A: reply_only, B: demo_link_only}
   default_landing: "https://www.constants.io/signup?next=/people-search/app"
   landing_pages:               # pick by persona and pain; copy the routing from the Marketing Log's Landing pages tab
     Recruiter: TODO            # e.g. https://constants.io/use-cases/recruiting-hard-roles
@@ -72,8 +71,11 @@ constants:
   list_prefix: "Email · "      # Constants list per audience, e.g. "Email · Princeton recruiters"
 
 tracker:
-  kind: google_sheet           # a new Google Sheet "Constants Email Tracker", tabs Contacts / Runs / Search quality / Learnings
-  url: TODO                    # paste the sheet link once it's created
+  kind: google_sheet           # permanent email tracker: Contacts / Runs / Unsubscribe
+  url: "https://docs.google.com/spreadsheets/d/1Y2pSobCf6QGwmiViLmA-Onw5BONVqmd-kDu93B6QzzY/edit"
+  email_contacts_tab: "Email contact list"
+  email_runs_tab: "Email round record"
+  historical_outbound_url: "https://docs.google.com/spreadsheets/d/1Y2pSobCf6QGwmiViLmA-Onw5BONVqmd-kDu93B6QzzY/edit"
   local_fallback: data/email-tracker/   # CSVs per tab while no Google Sheets connector is connected (git-ignored)
   dedupe_against:              # nobody already contacted or already a user gets a cold email
     - "Constants Outbound Tracker (Artur's LinkedIn/X Contacts tab)"
