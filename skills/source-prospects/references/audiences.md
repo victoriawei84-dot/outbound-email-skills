@@ -7,7 +7,7 @@ Run in this order. Each audience has one **list query** (who they are) and **sig
 
 Who we target: solo recruiters and small teams first (50 or fewer score highest), founders hiring for their own team, and small B2B teams doing their own prospecting. Mid-size agencies up to about 1,000 people (like JetBridge, a past customer) are fine. Over 1,000 people, or an in-house recruiter at a large corporation like Apple, is Disqualified.
 
-**Who qualifies: posted a hiring post OR is a Princeton alumnus (undergrad or grad, as long as their LinkedIn education lists Princeton University in a degree Princeton offers). Either one is enough; never require both.** A Princeton alumnus needs no post, and a poster needs no Princeton. Never run a search that asks for both at once (a 2026-12-15 test spent 818 credits for 1 person). People who are both show up in both searches and are merged by dedupe.
+**Who qualifies for T1: posted a hiring post OR is a Princeton alumnus (undergrad or grad, as long as their LinkedIn education lists Princeton University in a degree Princeton offers). Either one is enough; never require both.** A Princeton alumnus needs no post, and a poster needs no Princeton. Never run a search that asks for both at once (a 2026-12-15 test spent 818 credits for 1 person). People who are both show up in both searches and are merged by dedupe.
 
 ## 0. Recent agency hiring (first)
 | ID | Kind | Constants query |
@@ -38,6 +38,12 @@ Page through with "Find more" on the same search. Record the post URL, date and 
 | R-open | Signal | `Recruiters and hiring managers posting in the last 14 days that a role is still open, reposted, or has been open for months` |
 | R-pain | Signal | `Recruiters posting in the last 14 days about how hard sourcing is: not enough qualified candidates, the same candidates in every search, Boolean fatigue, low InMail replies, or emails that bounce` |
 | R-tool | Signal | `Recruiters posting in the last 14 days that LinkedIn Recruiter, hireEZ, SeekOut, Juicebox or ContactOut is too expensive, inaccurate or not worth it` |
+
+### In-house recruiting within the Recruiters audience
+
+Run an employer-side list query for US talent acquisition partners, internal sourcers, founding recruiters and recruiting leads at small or midsize employers. Verify that their current job involves hiring for their own employer. Log “in-house” in Notes so results can be compared with agency outreach.
+
+Run separate LinkedIn signal queries for these people posting in the last 30 days about (1) owning a specialist requisition with a named requirement, (2) building a new team or hiring several people in one function, (3) reviewing many applications with few qualified for interview, or (4) qualified candidates ignoring outreach. Record the author, URL, date and concrete detail. A company careers page corroborates the opening; it cannot establish who owns it or how sourcing is going.
 
 ## 4. BD (everyone else)
 | ID | Kind | Constants query |

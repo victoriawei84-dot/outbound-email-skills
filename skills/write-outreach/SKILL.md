@@ -7,6 +7,8 @@ description: Write the cold emails for Constants mass email outbound. Builds eac
 
 ## Current operating rule
 
+For in-house recruiters use “your team,” “the hiring manager,” or the named function. For a team build, ask which role they are filling first. For applicant overload, ask which requirement separates an interview from a pass. Example for a verified HL7 opening: “Saw your team is hiring an integration engineer. Does the hiring manager need someone who has shipped an HL7 interface?” Then show a search using the confirmed brief. Reserve “your client” and “job order” for agency work.
+
 Choose the opening from what the recruiter actually wrote. Use one angle per email. Adapt these examples to the verified role and criteria:
 - New niche assignment or detailed JD: “Which requirement would rule someone out for this search?” Show how they can paste the brief and review why each person matches.
 - Reposted vacancy: “Saw you’re still looking for a CNC machinist. Which requirement has been hardest to find?” Mention elapsed time only when documented.

@@ -7,6 +7,8 @@ description: Build the email list with Constants. Recruiters who posted a hiring
 
 ## Current operating rule
 
+In the Recruiters audience run the in-house searches in references/audiences.md as well as the agency searches. Include employer-side TA partners and internal sourcers with verified hiring or sourcing signals; keep the existing company-size and geography filters.
+
 When inventory is short, search LinkedIn within the approved US cohorts. Combine buyer type, one signal below, and a rolling date window. For example: independent staffing owners posting in the past month about Recruiter seat renewals; agency recruiters reposting a named vacancy; technical recruiters discussing a client brief that returned irrelevant applicants. Verify each original post and date. For a repeated vacancy verify both dated posts or the author's explicit duration. A pain post alone does not count as a recent hiring post.
 
 Record the primary observed signal in the contact's signal field, with the evidence, date and URL. Distinguish a new niche assignment, a repeated vacancy, a detailed client brief, irrelevant applicant volume, unanswered outreach, a seat renewal or support issue, search filters missing requirements, and recycled candidate lists. Funding, layoffs, seasonality and creator follows are discovery clues: verify the person's own hiring or sourcing activity before using them in copy. If only alumni status is verified, use that alone.

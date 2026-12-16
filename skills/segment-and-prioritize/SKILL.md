@@ -18,6 +18,8 @@ This step decides **who goes first** and **where your review time goes**. Every 
 Input: deduplicated rows with verified emails (`dedupe-enrich`). Output: Tier, Template, Format and Batch on every row in the tracker, Status `Qualified`.
 
 ## 1. Rank
+
+For in-house contacts keep persona Recruiter. Map a personally posted specialist vacancy to role, a personal team hiring announcement to hiring, and applicant quality or low outreach response to pain. Keep a pain-only contact in T2 unless independently eligible for T1. Record the specific observation in the signal field.
 Run `python3 scripts/score.py rows.csv ranked.csv` (the script and this table stay in step).
 
 | What we know | Points |
