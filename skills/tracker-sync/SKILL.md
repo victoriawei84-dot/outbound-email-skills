@@ -7,6 +7,8 @@ description: Read and write the Constants Email Tracker (a Google Sheet with Con
 
 ## Current operating rule
 
+For B first emails use https://constants-demo-links.constants-1798.chatgpt.site/b/ followed by a cryptographically random 32-character lowercase hex token (Python secrets.token_hex(16)). Save the unique URL in Demo link and reuse it on retries. Keep A link-free. Use a separate token for internal previews. If a prospect token was opened before send, rotate it in the sheet and draft before scheduling. The demo sync reads Sites DB/demo_visits, matches only sent B rows by exact token, and records the observed first_visit in Demo link visited at. Clicks alone never stop follow-ups.
+
 Canonical spreadsheet is the colleague’s shared Constants Outbound Tracker (config tracker.url). Use only Email contact list for email pipeline records and Email round record for email runs. Its original Contacts tab is read-only history for dedupe. Keep email opt-outs in Email contact list using status Do not contact; preserve prior suppression sources. Record signal, signal source/date, verification result, planned and actual CTA, and scheduled time with timezone. Keep one Email round record row per run ID and update that row on reconciliation. At run start write Run date and Start time (Asia/Shanghai) as native date and time values from the same instant. Preserve both on retry. Record the ICP/query, usable inventory, approved capacity, shortfall, newly found candidates, reviewed and eligible counts, exclusions, credits, drafts, scheduled emails, confirmed Gmail sends, new replies, demos booked, and limits or errors. Count confirmed sends separately from scheduled messages. Leave unknown metrics blank and record verified zeroes explicitly.
 
 
