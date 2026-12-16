@@ -19,6 +19,12 @@ Use only the Constants Outbound workspace under victoria@constants.io for Consta
 
 Rules for reading results: `write-outreach/references/results.md`. Data: the tracker's Contacts and Runs tabs (`tracker-sync`).
 
+## Weekly People Search visit check
+
+During Monday's review, use the signed-in Constants PostHog project 604824 to review Pageview events for https://www.constants.io/people-search. Extract r from Current URL and require an exact match to the tracker contact ID and People Search link for a confirmed A send. Use the earliest event at or after Sent at. Check from the earliest sent date among unresolved A rows so missed weekly checks and late visits can be caught. Fill only blank People Search first visited at cells, using a timezone-aware timestamp. Exclude QA codes, unsent drafts and ambiguous matches. If PostHog is unavailable, report the gap in the weekly review and leave the cells blank.
+
+Count unique contacts with an observed visit. Visits can include security scanners. B uses the direct Cal.com URL and has no comparable website visit metric. Compare both arms by replies and confirmed bookings.
+
 ## 1. Count (last week and all time)
 | Group | Sent | Open rate | Reply rate | Positive | Clicked | Signed up | Demos booked | Unsubscribed |
 |---|---|---|---|---|---|---|---|---|
@@ -49,4 +55,4 @@ The table, the decisions (keep / replace / rewrite / step up), what's waiting on
 
 ## First-email CTA test
 
-Group by Sent E1 CTA. Planned E1 CTA is for pipeline counts only. For clicks use only recipients actually sent that type of link. Compare unique confirmed bookings within 14 days per contact sent E1 in each arm, including demos booked manually after replies. Deduplicate reschedules. Compare mature cohorts, showing counts and positive replies. Compare A (reply only), B (booking only).
+Group by Sent E1 CTA. Planned E1 CTA is for pipeline counts only. For clicks use only recipients actually sent that type of link. Compare unique confirmed bookings within 14 days per contact sent E1 in each arm, including demos booked manually after replies. Deduplicate reschedules. Compare mature cohorts, showing counts and positive replies. Compare A (People Search link and reply invitation) with B (direct booking link).
