@@ -3,7 +3,7 @@
 First source US independent recruiters and headhunters, or recruiters at agencies (small agencies preferred; mid-size agencies like JetBridge are fine; no recruiters at large corporations like Apple), who personally posted a hiring opportunity within the past 30 days. Exclude large-company-backed recruiters from this cohort. Record the post URL, date, and evidence of independence or agency size and ownership. Then source verified Princeton alumni in the existing recruiter and BD audiences, including those without recent posts. Deduplicate overlapping contacts. Use the exact Audience value `Recent agency hiring` for verified first-cohort rows.
 
 
-Run in this order. Each audience has one **list query** (who they are) and **signal queries** (who in that group did something recently). Defaults per search: `max_results: 20`, `max_credits: 20`. Write queries the way you'd brief a sourcer and change one thing at a time when tuning.
+Use the cross-run rotation in SKILL.md; these sections define the queues. Each audience has one **list query** (who they are) and **signal queries** (who in that group did something recently). Defaults per search: `max_results: 20`, `max_credits: 20`. Write queries the way you'd brief a sourcer and change one thing at a time when tuning.
 
 Who we target: solo recruiters and small teams first (50 or fewer score highest), founders hiring for their own team, and small B2B teams doing their own prospecting. Mid-size agencies up to about 1,000 people (like JetBridge, a past customer) are fine. Over 1,000 people, or an in-house recruiter at a large corporation like Apple, is Disqualified.
 
@@ -14,7 +14,7 @@ Who we target: solo recruiters and small teams first (50 or fewer score highest)
 |---|---|---|
 | RAH | Signal | `US independent recruiters and headhunters, or recruiters at small and mid-size agencies (not large corporations), who personally posted on LinkedIn in the last 30 days about a specific role they're hiring for` |
 
-Page through with "Find more" on the same search. Record the post URL, date and size evidence.
+Resume with "Find more" on the next turn for this prompt when available. Record the post URL, date and size evidence.
 
 ## 1. Princeton recruiters (after Recent agency hiring)
 | ID | Kind | Constants query |
@@ -45,17 +45,25 @@ Run an employer-side list query for US talent acquisition partners, internal sou
 
 Run separate LinkedIn signal queries for these people posting in the last 30 days about (1) owning a specialist requisition with a named requirement, (2) building a new team or hiring several people in one function, (3) reviewing many applications with few qualified for interview, or (4) qualified candidates ignoring outreach. Record the author, URL, date and concrete detail. A company careers page corroborates the opening; it cannot establish who owns it or how sourcing is going.
 
+| ID | In-house prompt (use the buyer, geography and dates above) |
+|---|---|
+| R-internal-list | Employer-side list query above |
+| R-internal-role | Named specialist requisition |
+| R-internal-team | New team or multiple hires |
+| R-internal-fit | Too few qualified applicants |
+| R-internal-replies | Qualified candidates ignoring outreach |
+
 ### Other hiring buyers from Recruiter ICP
 
 Select one query per search. Replace the example role with a niche relevant to the current batch.
 
 | Buyer | Constants query |
 |---|---|
-| Retained search partner | Find US retained search partners who personally posted on LinkedIn in the past 30 days about a client mandate with a specific hard-to-find qualification. |
-| Staffing specialist | Find US technical or healthcare staffing recruiters who posted in the past month about a client search for a certified Epic analyst. |
-| Founder hiring directly | Find US startup founders who posted on LinkedIn in the past 30 days that they are personally hiring their first engineer and described what that person will build. |
-| Owner-operator hiring directly | Find US manufacturing business owners who posted in the past month asking again for referrals for a machinist opening at their own business. |
-| HR generalist handling hiring | Find US small-company HR generalists who posted in the past month about reviewing applications for their own team and explained which qualification applicants keep missing. |
+| R-retained · Retained search partner | Find US retained search partners who personally posted on LinkedIn in the past 30 days about a client mandate with a specific hard-to-find qualification. |
+| R-staff · Staffing specialist | Find US technical or healthcare staffing recruiters who posted in the past month about a client search for a certified Epic analyst. |
+| R-founder · Founder hiring directly | Find US startup founders who posted on LinkedIn in the past 30 days that they are personally hiring their first engineer and described what that person will build. |
+| R-owner · Owner-operator hiring directly | Find US manufacturing business owners who posted in the past month asking again for referrals for a machinist opening at their own business. |
+| R-hr · HR generalist handling hiring | Find US small-company HR generalists who posted in the past month about reviewing applications for their own team and explained which qualification applicants keep missing. |
 
 Founders and owners qualify here through their hiring activity. Track the role and who is hiring. An open job alone does not establish demand for an external recruiter.
 
@@ -73,11 +81,11 @@ Use one buyer and one observable signal per query. Within the existing US small-
 
 | Buyer | Constants query |
 |---|---|
-| Founder doing sales | Find US B2B founders who posted on LinkedIn in the past 30 days asking for introductions to a named buyer persona for their first customer pilots. |
-| Sales or growth lead | Find US B2B sales or growth leads who posted in the past month about entering a named industry and asked how to identify the people responsible for buying their product there. |
-| Partnerships lead | Find US B2B partnerships leads who personally posted in the past month that they are recruiting channel partners and described the type of reseller or integrator they want to meet. |
-| Hands-on SDR or BDR | Find US B2B sales development reps who posted in the past month about manually mapping decision makers at target accounts and described a specific research bottleneck. |
-| Staffing agency owner doing BD | Find US staffing agency owners who posted in the past month about looking for new client companies with hard-to-fill roles in their recruiting specialty. |
+| B-pilot · Founder doing sales | Find US B2B founders who posted on LinkedIn in the past 30 days asking for introductions to a named buyer persona for their first customer pilots. |
+| B-expansion · Sales or growth lead | Find US B2B sales or growth leads who posted in the past month about entering a named industry and asked how to identify the people responsible for buying their product there. |
+| B-channel · Partnerships lead | Find US B2B partnerships leads who personally posted in the past month that they are recruiting channel partners and described the type of reseller or integrator they want to meet. |
+| B-research · Hands-on SDR or BDR | Find US B2B sales development reps who posted in the past month about manually mapping decision makers at target accounts and described a specific research bottleneck. |
+| B-staffing · Staffing agency owner doing BD | Find US staffing agency owners who posted in the past month about looking for new client companies with hard-to-fill roles in their recruiting specialty. |
 
 For each result capture the prospect's own post, date, and the people they want to reach. A recruiter's client-development post belongs with BD; a client mandate to find candidates belongs with recruiting. Hiring an SDR or announcing funding alone does not demonstrate difficulty finding customers.
 
@@ -93,5 +101,5 @@ For each result capture the prospect's own post, date, and the people they want 
 
 ## Keeping it healthy
 - **Retune** a query with under 50% relevant results (log it in Search quality with the date).
-- **Move on** to the next audience when a list query brings under 5 new people in 3 runs.
-- **Recruiters with a named open role convert best.** In Artur's LinkedIn data (Nov 30 to Dec 14, 2026), notes that named the person's search from this week brought 3 signups within hours; a list-based batch with no named search brought none. So run the `-role` signal queries every time.
+- When a prompt yields fewer than five new people in three turns, retune one filter for its next turn.
+- **Recruiters with a named open role convert best.** In Artur's LinkedIn data (Nov 30 to Dec 14, 2026), notes that named the person's search from this week brought 3 signups within hours; a list-based batch with no named search brought none. Start a new rotation with the recent agency hiring query.

@@ -7,7 +7,7 @@ description: Start here. Runs the Constants email outbound end to end (source wi
 
 ## Current operating rule
 
-Start every run with available inventory. In Email contact list count distinct unsent, unblocked, verified contacts eligible for the next round, excluding scheduled rows and historical Contacts matches. Record usable count, next round’s approved capacity and shortfall in Email round record. Work existing rows first. If pending verification would fill the shortfall, verify those first. Search only for the remaining gap.
+Start every run with available inventory. In Email contact list count distinct unsent, unblocked, verified contacts eligible for the next round, excluding scheduled rows and historical Contacts matches. Record usable count, next round’s approved capacity and shortfall in Email round record. Work existing rows first. If pending verification would fill the shortfall, verify those first. Search only for the remaining gap. Resume source-prospects’ saved prompt cycle from Email round record; a run with enough inventory leaves the rotation in place.
 
 
 ## Current direct Gmail workflow
