@@ -7,6 +7,8 @@ description: Write the cold emails for Constants mass email outbound. Builds eac
 
 ## Current operating rule
 
+Close A with a direct invitation to reply and an offer to show how Constants can help run the specific search described in the email. Vary the wording and role reference across drafts while keeping the reply request clear.
+
 For A use the direct People Search URL with ?r=<tracker contact ID>. Verify visits in PostHog project 604824 under Pageview → Current URL by exact r parameter and landing path. Exclude internal test IDs and deduplicate by contact. Keep B on the direct Cal.com booking URL.
 
 Open paragraph two by explaining what Constants does in language that fits the recipient’s search, then give the example. Vary that opening across both groups. Link the product name to People Search only in A.
