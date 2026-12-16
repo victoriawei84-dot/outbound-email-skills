@@ -7,7 +7,7 @@ description: Write the cold emails for Constants mass email outbound. Builds eac
 
 ## Current operating rule
 
-For a two-inbox draft batch, take eligible contacts in sheet order, skip missing work emails, and alternate senders until each has its requested count. Vary subject structure within each inbox: use the role, location, buyer or concrete work detail, switching naturally between short phrases, statements and occasional questions. Review the subjects side by side and rewrite repeated openings.
+For a two-inbox draft batch, take eligible contacts in sheet order, skip missing work emails, and alternate senders until each has its requested count. Keep each subject clear at a glance and brief enough to scan. Spark curiosity with a specific question the recipient already has about the role or the search. The first line should pick up that question. Choose wording for the individual recipient before checking for repetition across the batch.
 
 For B first emails use https://constants-demo-links.constants-1798.chatgpt.site/b/ followed by a cryptographically random 32-character lowercase hex token (Python secrets.token_hex(16)). Save the unique URL in Demo link and reuse it on retries. Keep A link-free. Use a separate token for internal previews. If a prospect token was opened before send, rotate it in the sheet and draft before scheduling. The demo sync reads Sites DB/demo_visits, matches only sent B rows by exact token, and records the observed first_visit in Demo link visited at. Clicks alone never stop follow-ups.
 

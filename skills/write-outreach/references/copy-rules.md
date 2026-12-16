@@ -51,6 +51,8 @@ Artur's voice (his account): "we're building Constants". **Live search yes, prom
 A invites a reply (zero links). B invites the recipient to book a live demo (one tracked Cal.com link). Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
 
 ## Subject lines
+
+Start with one verified detail. Ask what the recipient would want to find out about it, then cut words until the subject is easy to scan. For an agency looking for a finance recruiter, “Hiring a Chicago finance recruiter?” gives the reader more reason to open than “A Chicago question.” Use a sourcing question when the role itself is unverified.
 Researched December 2026. Mostly vendor data, so read it as direction, not law:
 - **Short wins, but clear beats short.** Reply.io (712K first emails): replies fall once a subject has 5+ words. Gong: 1–4 words open best. Belkins (5.5M B2B cold emails): 2–4 words opened at 46%.
 - **Say what the email is about.** Lavender: describe the topic; vague or salesy subjects lose. A recruiter should see "this is about finding candidates for my role faster" in one glance.
