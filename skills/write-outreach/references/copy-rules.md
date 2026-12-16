@@ -23,7 +23,7 @@ Then the signature (`Best,` / `Artur Filipowicz` / `Co-founder & CPO, Constants`
 - **Company names:** exactly as the company writes them (`Two Chairs`, `JetBridge`). Drop "LLC", "Inc." and similar.
 - **Roles in the body:** lowercase in a sentence (`Saw you're looking for an account executive.`). Name the role only: no seniority detail, stack, client type, city or "urgent".
 - **Acronyms keep their capitals** everywhere: SDR, BDR, COO, VP, RIA, CRM, AI, SAP, HR, PE, IB.
-- **Subjects are sentence case:** capital first letter, the rest lowercase except names and acronyms (`Hiring a Java developer?`, `Searching for a VP, Controller?`).
+- **Subjects are sentence case:** capital first letter, the rest lowercase except names and acronyms (`Hiring a developer?`, `Searching for a VP, Controller?`).
 - **Princeton:** always "Princeton", never "Tiger"; "fellow Princeton alum here" in the greeting.
 
 ## Length
@@ -52,33 +52,7 @@ A invites a reply (zero links). B invites the recipient to book a live demo (one
 
 ## Subject lines
 
-Start with one verified detail. Ask what the recipient would want to find out about it, then cut words until the subject is easy to scan. For an agency looking for a finance recruiter, “Hiring a Chicago finance recruiter?” gives the reader more reason to open than “A Chicago question.” Use a sourcing question when the role itself is unverified.
-Researched December 2026. Mostly vendor data, so read it as direction, not law:
-- **Short wins, but clear beats short.** Reply.io (712K first emails): replies fall once a subject has 5+ words. Gong: 1–4 words open best. Belkins (5.5M B2B cold emails): 2–4 words opened at 46%.
-- **Say what the email is about.** Lavender: describe the topic; vague or salesy subjects lose. A recruiter should see "this is about finding candidates for my role faster" in one glance.
-- **Personalize on their situation, not their name.** Subjects that name their role or signal beat generic ones (Belkins: 46% vs 35% opens, replies 3% to 7%); a first name in the subject is banned here anyway.
-- **Don't sell, don't bait.** Gong: buzzwords and numbers cut opens (up to about 18%), and curiosity-bait raised opens but cut replies. The first line has to pay the subject off.
-- **Questions are mixed.** Some data favors them, Gong advises against relying on them. Mix questions and plain statements.
-- **Variety.** Many emails with the same subject and body look like a blast to filters (content fingerprinting); Google's bulk-sender rules ban deceptive subjects. Every subject in a day is different.
-- **Opens are a weak measure** (Apple Mail Privacy Protection inflates them), so subjects are judged by replies and demos, not opens.
-
-Our rules:
-1. **Sentence case.** Capital first letter, the rest lowercase except names (`Finding data engineers faster?`, `Princeton alum building for recruiters`). It's a subject line, not a chat message.
-2. **Clear at a glance, and worth opening.** The reader should know in one second what the email is about (finding candidates for their role, or sourcing in general) and want to open it. Short is good (3–5 words; Reply.io saw replies fall past 5, Gong found 1–4 open best), but clear beats short.
-3. **The self-check. Ask it of every subject before keeping it:**
-   - Would a busy recruiter know what this email is about without opening it?
-   - Would they want to open it?
-   - Does it sound like a person wrote it, not a template or a pitch?
-   - Is it free of promises (no "in minutes", "guaranteed", "the perfect hire")?
-   If any answer is no, rewrite it. Examples that fail: `Sharper shortlists?` (unclear, odd), `Your HR director search` (reads like a fragment), `Sourcing at {{company_name}}?` and `Searches at {{company_name}}?` (a company name says nothing about what we do), `Data engineers by what they've built` (a phrase, not a reason to open), `From a fellow tiger` (vague), `Your hardest role` (bait).
-4. **Name the topic, don't sell.** Gong: selling or buzzwords in the subject cost opens. Mix questions and plain statements; the evidence on questions is mixed.
-5. **The first line pays it off.** If the subject is about sourcing time, the first lines are about sourcing time.
-6. **Banned:** "quick question", "checking in", "following up", "touching base", a fake "re:" or "fwd:", the recipient's first name, numbers, `$ % !`, spam-tier words such as "free", "guarantee" or "offer", and vague bait ("a thought", "idea for you", "this caught my eye").
-7. **Princeton:** reserve `Princeton alum building for recruiters` for Erin when her alumni status is verified. For this campaign use role-specific subjects backed by a current opening (e.g. `Hiring a Java developer?` or `Running a COO search?`) and sourcing-efficiency subjects otherwise (e.g. `Spend less time sourcing?`). The sample query in the email is never evidence of an open role.
-8. **No two subjects alike in a day.** Many emails with one subject look like a blast. No subject text more than once a day, and put the person's role or niche in it whenever we know it. Never just a company name.
-9. **Mix two kinds** (about 60/40), plus the rare Princeton one:
-   - **Their role, clearly:** `Hiring a Java developer?`, `Finding data engineers faster?`, `Searching for an HR director?`, `Running a COO search?`
-   - **The benefit, clearly:** `Want to source candidates faster?`, `Finding candidates faster?`, `Spend less time sourcing?`, `Sourcing without boolean strings`, `Search candidates in plain English`, `Search by skills, not titles`, `Less time on candidate research?`. Write new ones in the same spirit, each passing the self-check.
+Use exactly two recruiter E1 subject styles: a short question about a broad role (Hiring a data engineer?) or a short question about making sourcing easier (Spend less time sourcing?). Use plain sentence case and end with a question mark. Keep cities, tool stacks, paired skills, industry experience and other search criteria in the body. Choose the sourcing question when the opening is unverified. Keep verified alumni context in the greeting. Vary natural wording across the batch. Each opening paragraph should answer the question raised by its subject.
 
 ## Banned words and phrases (auto-reject)
 - **Openers:** "I hope this finds you well", "I came across your profile", "I wanted to reach out", "My name is…", "I know you're busy", "Quick question".
