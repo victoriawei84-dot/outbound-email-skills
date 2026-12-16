@@ -9,6 +9,15 @@ These rules came from reading 10+ published cold-email skill sets (see the READM
 
 In paragraph two explain one relevant benefit before giving a plain-English search example. Constants can search across LinkedIn, X and Reddit. Use that when it helps the reader understand where candidates can surface. Another angle is letting recruiters describe their brief in ordinary language without writing Boolean strings. Rotate these angles across drafts. Pick one that fits the recipient, or combine two when they naturally support the same example. Use experience criteria selectively and keep the language conversational. For a relevant candidate search, another example is “Software engineers who posted this month that they were laid off and are open to new roles.” Use recent self-authored posts as the availability signal. Use experience criteria when they fit the verified role, such as “Finance recruiters with 10 years of executive search experience who’ve placed CFOs.” Treat the example as a search prompt and only imply a must-have if the source brief supports it. Describe what the recruiter can evaluate from the results instead of defaulting to a line about matching profiles and contact details. Keep the selected A or B call to action.
 
+Rotate examples from Recruiter ICP according to what the recipient is trying to do:
+- Find candidates who are available now. Search for relevant people whose own recent posts say they are open to work.
+- Fill a niche role. Example: “Integration engineers in New England who’ve shipped HL7 or FHIR interfaces.”
+- Get a shortlist from a long client brief. Show one must-have and explain how the recruiter can review why each profile matches.
+- Personalize candidate outreach. Use a relevant project or public post as a conversation opener when unanswered outreach is the observed pain.
+- Find new clients for a search firm. Search for founders recruiting their first engineer or struggling to fill a GTM role. Use this angle when the recruiter is prospecting for clients.
+- Revisit a long-running vacancy. Tie the example to the missing qualification when the recruiter has confirmed the role is still open.
+- Review a tool renewal. Mention trying one client search before adding another seat when that concern is supported by the prospect’s own post.
+
 ## What moves replies, in order
 1. **List and signal (~40%)**: the right person, at a moment when the problem is live (`segment-and-prioritize`). For recruiters, naming the role they posted this week converts best (Artur's LinkedIn data, Nov 30 to Dec 14, 2026: 3 signups within hours; a list-based batch with no named search brought none).
 2. **Offer (~40%)**: something for them, not a pitch. Ours: a live run on their real search, and a free account (1,000 credits, no card).
