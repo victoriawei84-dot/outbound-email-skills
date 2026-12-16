@@ -7,7 +7,7 @@ description: Start here. Runs the Constants email outbound end to end (source wi
 
 ## Pre-send demo check
 
-Before scheduling each day’s batch, read the shared Constants Demo calendar under victoria@constants.io and reconcile new bookings, reschedules and explicit cancellations against Email contact list by event ID and verified attendee email. Recheck before releasing follow-ups. Record confirmed bookings, stop the sequence and cancel confirmed pending follow-ups in the assigned Gmail inbox. Verify cancellation; flag any still scheduled. If the calendar cannot be read, hold scheduling until checked. The 15-minute device monitor supplements this check. A missing event is not proof of cancellation.
+Only when an approved daily batch is ready to send or schedule, immediately before handing it to Gmail, read the shared Constants Demo calendar under victoria@constants.io and reconcile new bookings, reschedules and explicit cancellations against Email contact list by event ID and verified attendee email. Use that check for the day’s first emails and follow-ups. Record confirmed bookings, stop the sequence and cancel confirmed pending follow-ups in the assigned Gmail inbox. Verify cancellation; flag any still scheduled. If the calendar cannot be read, hold scheduling until checked. Skip calendar reads on non-sending days and during click sync. Keep this check silent; record outcomes in the tracker without a separate notification. A missing event is not proof of cancellation.
 
 ## Current operating rule
 
