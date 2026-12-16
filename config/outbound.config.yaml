@@ -66,6 +66,7 @@ geography:
 
 constants:
   access: mcp                  # MCP server constants-people-search (see .mcp.json)
+  round_credit_budget: 1000
   daily_credit_budget: 150
   max_credits_per_search: 20
   list_prefix: "Email · "      # Constants list per audience, e.g. "Email · Princeton recruiters"
