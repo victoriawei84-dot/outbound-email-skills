@@ -57,12 +57,12 @@ Any → Declined | Not now | Bounced | Unsubscribed | Do not contact | Disqualif
 ## Daily sync (end of every sending day)
 1. **From the sending tool:** sends (E1/E2/E3 dates, inbox), opens, replies, bounces, opt-out replies (Status `Unsubscribed` + do-not-contact the same day), OOO.
 2. **Clicks and signups:** clicks on the tracked link; signups matched by `r=` code (from the team's PostHog matching in Artur's tracker) or by name/email. Set `Clicked link`, `Signed up`, `Active`, `Paid`.
-3. **Demos:** read the calendar (config `demo.calendar_tool`) for bookings by these people; set `Demo booked` and Demo date.
-4. **Stop what must stop:** anyone replied, declined, booked or signed up and still active in the sending tool → stop them there, and say so.
+3. **Demos:** Use bookings already reconciled by the silent pre-send check in sending-guardrails. Read the calendar only once immediately before the day’s approved Gmail batch. Skip calendar reads during end-of-day reporting and the separate 15-minute B-link click sync.
+4. **Stop what must stop:** anyone replied, declined, booked or signed up and still active in the sending tool → stop them there and record the outcome in the tracker. Keep routine booking checks silent.
 5. **Runs row:** today's counts, credits used, where it stopped, any pause.
 6. **Learnings:** add a row only for something lasting (what got replies, what to avoid), with the IDs as evidence.
 
 ## Report
-"Synced N rows: X sent (open rate O%, reply rate R%), Y replies (Z positive), W clicks, V signups, U demos booked, T bounces. Stopped S sequences. Waiting on you: …"
+"Synced N rows: X sent (opens unknown, reply rate R%), Y replies (Z positive), W clicks, V signups, U demos booked, T bounces. Stopped S sequences. Waiting on you: …"
 
 For sign-in attribution, capture a tagged auth-page visit on arrival, preserve the opaque contact ID and sequence step through the auth flow, and emit login success only after a confirmed session. Count a new signup only when a new account is created. Deduplicate retries. Until the product implements and tests these events, leave them unknown.

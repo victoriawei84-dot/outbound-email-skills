@@ -53,7 +53,7 @@
     {
       "id": 5,
       "prompt": "Someone replied 'not interested'. Also, someone else booked a demo yesterday but got E2 today. What do we do?",
-      "expected_output": "Decline: polite one line, Declined + do-not-contact, sequence stopped. Booked demo: stop the sequence immediately, apologize only if they mention it, set Demo booked, and fix the demo-booked stop (calendar webhook or daily check).",
+      "expected_output": "Decline: polite one line, Declined + do-not-contact, sequence stopped. Booked demo: stop the sequence immediately, apologize only if they mention it, set Demo booked, and fix the demo-booked stop (silent booking check before the approved daily Gmail batch).",
       "assertions": [
         "Stops both sequences",
         "Adds the decliner to do-not-contact",
