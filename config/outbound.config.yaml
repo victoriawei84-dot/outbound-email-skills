@@ -19,8 +19,7 @@ product:
 goal: replies_and_signups      # judged by: positive replies, signups from the tracked link, demos booked
 
 cta:
-  primary: tracked_link        # free-to-try link with the row's ID: constants.io/<landing page>?r=<ID>
-  secondary: demo_link         # demo.booking_link?utm_content=<ID>, in the same last paragraph of E1
+  variants: {A: reply_only, B: demo_link_only}
   default_landing: "https://www.constants.io/signup?next=/people-search/app"
   landing_pages:               # pick by persona and pain; copy the routing from the Marketing Log's Landing pages tab
     Recruiter: TODO            # e.g. https://constants.io/use-cases/recruiting-hard-roles

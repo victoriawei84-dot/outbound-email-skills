@@ -1,6 +1,6 @@
 # Email templates, formats and follow-ups
 
-Current first email: three short paragraphs. First personalize from the verified hiring post or alumni background. Second explain Constants with one plain-English example relevant to the role. E1 has three CTA variants. A (Gary) has no links: “If this is something that interests you, respond to this email. We will be more than happy to run a live search to show you the process.” B (Erin) has two links: “Interested? It’s [free to try]. We’re also happy to run a live demo. [Book a time here].” C (Jon) has one booking link: “Interested? [Grab a time here] and we can run a live demo using your search.” Hyperlink the bracketed phrases using that contact’s tracked URLs. Keep Artur’s signature as the last line of the draft; omit the address and its placeholder. Record the variant and keep it stable across retries. Balance new assignments in shuffled groups of three within audience and sender.
+Current first email: three short paragraphs. First personalize from the verified hiring post or alumni background. Second explain Constants with one plain-English example relevant to the role. A invites a reply (zero links). B invites the recipient to book a live demo (one tracked Cal.com link). Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
 
 
 Every first email (E1) is built from three choices on the row:
@@ -10,13 +10,13 @@ Every first email (E1) is built from three choices on the row:
 
 Every claim comes from `config/outbound.config.yaml`. Every email passes `copy-rules.md`.
 
-Use first-person plural for the team (we, our, us), with Artur's individual signature. Follow the greeting with three short paragraphs: the recipient's sourcing situation, a plain-English example tailored to their search and what they get back, then the assigned CTA. Use clickable anchor text in B and C. Use the alumni greeting only with verified education. Check the previous sending day's drafts and vary the opening, question and search example while preserving factual claims and the assigned CTA across days.
+Use first-person plural for the team (we, our, us), with Artur's individual signature. Follow the greeting with three short paragraphs: the recipient's sourcing situation, a plain-English example tailored to their search and what they get back, then the assigned CTA. Use clickable anchor text in B. Use the alumni greeting only with verified education. Check the previous sending day's drafts and vary the opening, question and search example while preserving factual claims and the assigned CTA across days.
 
 ## Rules for every E1
 - **Greeting on its own line**, then **3 short paragraphs**, then the signature. 60–100 words before the signature.
 - **Artur's voice.** He sends from his own account: "we're building Constants", "happy to run it with you". Never Artur in the third person.
 - **Say plainly it's a tool they run themselves.** They still do the outreach. Several early declines read our notes as a service that supplies people.
-- **B only, both links in paragraph 3:** the tracked free-to-try link (`{{tracked_link}}` = landing page + `?r={{id}}`) and the demo link (`{{booking_link}}`, tagged `?utm_content={{id}}`). No other links: no website link, nothing in the footer.
+A invites a reply (zero links). B invites the recipient to book a live demo (one tracked Cal.com link). Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
 - **Name the role, nothing more.** The opening says only the role title, lowercase: "Saw you're looking for an account executive." No seniority details, stack, client type, city, "urgent" or what the post said about it.
 - **Live search yes, promised results no.** "We can run it live together and find some hidden gems" is fine. "I'll find your next {{open_role}}", "I'll build your list" and result counts are not.
 - **No em dashes.** Plain text.
@@ -24,7 +24,7 @@ Use first-person plural for the team (we, our, us), with Artur's individual sign
 ## The 3 paragraphs
 1. **Personal:** their signal (posted role, post, competitor, new role, funding) or, with no signal, a line about their job.
 2. **What Constants is and why it's better:** we're building Constants; you describe who you need in one sentence of plain English, for example "{{example_query}}", and get the people with contact info, found by what they post and build, not just their title.
-3. **Free to try + a demo:** 1,000 free credits, no card, with the tracked link; or 20 minutes to run their search live together, with the demo link.
+A invites a reply (zero links). B invites the recipient to book a live demo (one tracked Cal.com link). Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
 
 ## Signature and footer
 ```
@@ -52,7 +52,7 @@ Each format arranges the same 3 paragraphs differently. `{{opening}}`, `{{pain}}
 >
 > We're building Constants: you describe who you need in one sentence, like "{{example_query}}", and get the people with contact info. {{better_than}}
 >
-> It's free to try, 1,000 credits and no card: {{tracked_link}}. Or grab 20 minutes and we'll run your search live together: {{booking_link}}
+> {{assigned_cta}}
 >
 > Best,
 > Artur Filipowicz
@@ -65,7 +65,7 @@ Each format arranges the same 3 paragraphs differently. `{{opening}}`, `{{pain}}
 >
 > Asking because we're building Constants. You describe who you need in plain English, for example "{{example_query}}", and it finds the people by what they post and build, with contact info. It's a tool you run yourself, so you still do the outreach.
 >
-> Free to try, 1,000 credits and no card: {{tracked_link}}. Happy to run it live with you too and find some hidden gems: {{booking_link}}
+> {{assigned_cta}}
 >
 > Best,
 > Artur Filipowicz
@@ -78,7 +78,7 @@ Each format arranges the same 3 paragraphs differently. `{{opening}}`, `{{pain}}
 >
 > We're building Constants for searches like that. You'd type something like "{{example_query}}" and get the people back with contact info, found by what they post and build, not just their title.
 >
-> Try it free (1,000 credits, no card): {{tracked_link}}. Or if you'd rather see it first, pick a time and we'll run one live: {{booking_link}}
+> {{assigned_cta}}
 >
 > Best,
 > Artur Filipowicz
@@ -162,7 +162,7 @@ Subject: `{{use_case_subject}}` (3 to 5 words, sentence case, names the outcome)
 >
 > {{use_case_how}} It's a tool you run yourself, so you still do the outreach.
 >
-> Free to try, 1,000 credits and no card: {{tracked_link}}. Or grab 20 minutes and we'll run it live on a real example: {{booking_link}}
+> {{assigned_cta}}
 >
 > Best,
 > Artur Filipowicz
@@ -183,7 +183,7 @@ Subject: `{{use_case_subject}}` (3 to 5 words, sentence case, names the outcome)
 >
 > Asking because we're building Constants. You describe who you need in plain English, for example "ML engineers in NYC who've shipped an LLM product", and it finds the people by what they post and build, with contact info. It's a tool you run yourself, so you still do the outreach.
 >
-> Free to try, 1,000 credits and no card: constants.io/people-search?r=e12. Happy to run it live with you too and find some hidden gems: {booking link}
+> {{assigned_cta}}
 >
 > Best,
 > Artur Filipowicz

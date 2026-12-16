@@ -5,7 +5,7 @@ description: The weekly email readout for Constants. Counts sends, replies, posi
 
 # Weekly review
 
-Report A (reply only), B (trial and booking) and C (booking only) separately.
+Report A (reply only), B (booking only) separately.
 
 
 ## Current direct Gmail workflow
@@ -49,4 +49,4 @@ The table, the decisions (keep / replace / rewrite / step up), what's waiting on
 
 ## First-email CTA test
 
-Group by Sent E1 CTA. Planned E1 CTA is for pipeline counts only. For clicks use only recipients actually sent that type of link. Compare unique confirmed bookings within 14 days per contact sent E1 in each arm, including demos booked manually after replies. Deduplicate reschedules. Compare mature cohorts, showing counts and positive replies. Compare A (reply only), B (trial and booking), and C (booking only).
+Group by Sent E1 CTA. Planned E1 CTA is for pipeline counts only. For clicks use only recipients actually sent that type of link. Compare unique confirmed bookings within 14 days per contact sent E1 in each arm, including demos booked manually after replies. Deduplicate reschedules. Compare mature cohorts, showing counts and positive replies. Compare A (reply only), B (booking only).
