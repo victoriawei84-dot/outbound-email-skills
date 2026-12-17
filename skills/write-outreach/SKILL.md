@@ -13,7 +13,9 @@ In paragraph two explain one relevant benefit before giving a plain-English sear
 
 Lead with the verified hiring post and give every E1 one concrete reason to choose Constants over manual LinkedIn sourcing. For a specialist vacancy, explain how looking for evidence of the work uncovers candidates a title filter can miss. For candidate outreach, explain how recent relevant posts can identify people open to a conversation or give the recruiter a stronger opening line. Use one relevant example of work, a public project or a recent self-authored post that can surface specialized candidates a title search might miss. For response relevance, explain how that evidence gives the recruiter a concrete opener. Avoid promising higher reply rates. Use a result list or one or two examples only if a search was run and the results were verified. For a clean A/B test, use comparable openings and product paragraphs in each arm and vary the closing CTA.
 
-Standardize the signature with Artur’s name and title, a “Constants People Search” link on the next line, then the configured postal address and a clear reply-to-opt-out line. Use the same signature in both arms. Track tagged People Search visits separately from replies and confirmed bookings.
+After explaining the benefit, say briefly that Constants finds candidates and the recruiter chooses whom to contact and sends the outreach. Vary that wording.
+
+Standardize the signature with Artur’s name and title, a “Website: www.constants.io” line on the next line, with the visible domain linked to People Search and tagged with the contact’s r parameter, then the configured postal address and a clear reply-to-opt-out line. Use the same signature in both arms. Track tagged People Search visits separately from replies and confirmed bookings.
 
 
 For selected A drafts, add “It’s free to try.” in the product paragraph when it fits naturally. Keep the existing People Search link. Use “Interested?” as a short lead-in when it fits the reply invitation.
