@@ -7,7 +7,7 @@ description: Write the cold emails for Constants mass email outbound. Builds eac
 
 ## Choose a reason for this recipient
 
-Keep each E1 body paragraph to roughly three lines at the standard desktop Gmail compose width. Aim for at most 30 words in the product paragraph, with a brief introduction and one concrete reason to use Constants for the role. Preserve the evidence and benefit when shortening. Cut a repeated search example before cutting what makes the result useful.
+Keep paragraph two within three lines at the standard desktop Gmail compose width. Aim for about 25 to 30 words. In every email, explain the specific problem Constants helps solve and why that matters for this search. Name the evidence Constants can surface and how the recruiter can use it. Drop the example query first if the paragraph runs long. Use “by what they’ve posted about building, not by title” when the role calls for verified hands-on experience.
 
 Before drafting each email, ask what the recipient is trying to accomplish and what evidence would make Constants worth trying. Pick the strongest reason for that person: find specialized candidates through work they have publicly described, discover candidates through relevant posts across platforms, or use a recent post or project to write an opener candidates have a reason to answer. Explain the concrete link between their problem, what Constants surfaces, and what they can do next. Avoid unsupported claims about higher reply rates or complete coverage. Use a natural-language example when it clarifies the benefit. Rotate the reasoning across recipients and use the title-search angle only when the role calls for it.
 

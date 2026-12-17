@@ -11,6 +11,8 @@ Before drafting each email, ask what the recipient is trying to accomplish and w
 
 ## Describe what makes People Search useful
 
+Keep paragraph two within three lines at desktop Gmail width. Lead with a reason the recruiter would choose Constants for this role. Keep the concrete evidence and the recruiting benefit when editing for length. Skip the example query if it would take the paragraph over three lines.
+
 In paragraph two explain one relevant benefit before giving a plain-English search example. Constants can search across LinkedIn, X and Reddit. Use that when it helps the reader understand where candidates can surface. Another angle is letting recruiters describe their brief in ordinary language without writing Boolean strings. Rotate these angles across drafts. Pick one that fits the recipient, or combine two when they naturally support the same example. Use experience criteria selectively and keep the language conversational. For a relevant candidate search, another example is “Software engineers who posted this month that they were laid off and are open to new roles.” Use recent self-authored posts as the availability signal. Use experience criteria when they fit the verified role, such as “Finance recruiters with 10 years of executive search experience who’ve placed CFOs.” Treat the example as a search prompt and only imply a must-have if the source brief supports it. Describe what the recruiter can evaluate from the results instead of defaulting to a line about matching profiles and contact details. Keep the selected A or B call to action.
 
 Rotate examples from Recruiter ICP according to what the recipient is trying to do:
