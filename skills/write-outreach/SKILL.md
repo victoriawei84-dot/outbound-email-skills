@@ -5,6 +5,10 @@ description: Write the cold emails for Constants mass email outbound. Builds eac
 
 # Write outreach
 
+## Rotate product paragraph formats across the batch
+
+Choose the format that best fits each recipient's verified hiring brief. Review the batch for variety and include the free-search format when a short, concrete query makes the value obvious. See the product paragraph examples in references/copy-rules.md. Keep one main benefit per email and keep paragraph two within three lines at desktop Gmail width.
+
 ## Optional search example and demo invitation
 
 For selected demo-led A or B emails, offer a concrete search the recipient can try for free and say what it will help them find. Keep paragraph two within three desktop Gmail lines. Tie the close to running the same search live. In A, ask for a reply. In B, offer the direct booking link as an option, for example “You can also book a quick demo, and I’ll run the search with you.” Vary the wording and use this format only where the example strengthens the email.

@@ -5,6 +5,16 @@ For draft generation, follow the current write-outreach two-arm rule over older 
 
 These rules came from reading 10+ published cold-email skill sets (see the README's credits) and keeping what most of them agree on. Where they disagree, the choice we made is noted. Every draft must pass the QA checklist at the end before it is sent or approved.
 
+## Product paragraph formats to rotate
+
+- **Try a search for free.** “Try ‘account executives who’ve sold investor relations software to PE or private credit firms’ for free in Constants to see who’s worth contacting.” Use a query that immediately shows the recruiter what the results can help them decide.
+- **Find specialists through their work.** Name the evidence a title search can miss, such as a data engineer's own write-up of a Snowflake migration.
+- **Give candidates a reason to reply.** Show how a public post or project gives the recruiter a relevant opening. Avoid guaranteed reply-rate claims.
+- **Find people through public posts.** Explain which relevant work or availability signals could surface across LinkedIn, X or Reddit.
+- **Describe a complex brief in plain English.** Explain how the recruiter can include the buyer, work or experience they need without writing a Boolean string.
+
+Pick one angle per draft and rotate across the batch. Keep the reply or demo CTA as a separate, short next step.
+
 ## Optional search example and demo invitation
 
 For selected demo-led A or B emails, offer a concrete search the recipient can try for free and say what it will help them find. Keep paragraph two within three desktop Gmail lines. Tie the close to running the same search live. In A, ask for a reply. In B, offer the direct booking link as an option, for example “You can also book a quick demo, and I’ll run the search with you.” Vary the wording and use this format only where the example strengthens the email.
