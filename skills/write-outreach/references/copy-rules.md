@@ -23,6 +23,10 @@ Before approving a draft, check that the opener could only plausibly go to someo
 
 When the free-search format fits, explain the specific ability first, then give the reader a search they can try. For a niche sales hire, name the buyer experience Constants can find and follow with a query that makes that distinction tangible. End with an offer to show the search in a demo. Preserve wording the user has approved and use the three-line target while drafting.
 
+### Direct search format
+
+“Search ‘[role + specific experience]’ for free in Constants to find candidates with [the relevant experience].” For John: “Search ‘AEs who’ve sold investor relations software to PE or private credit firms’ for free in Constants to find candidates with that exact sales experience.” A can close with “Interested? Just reply and I will walk you through it.” B offers the direct demo link as an option. Use this format selectively and rotate it with the other product angles.
+
 ### John’s account executive example
 
 Start from the hiring post, then explain the distinction that matters in this search: buyer experience tells the recruiter more than an account executive title alone. Give a query that demonstrates that distinction and say what the reader can expect to see. “Try searching … for free and see who comes up” makes the next step concrete and leaves the recruiter to judge the results. Close with a short first-person offer to walk through the search in a demo after they reply.

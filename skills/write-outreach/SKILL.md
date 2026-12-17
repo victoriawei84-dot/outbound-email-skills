@@ -7,7 +7,7 @@ description: Write the cold emails for Constants mass email outbound. Builds eac
 
 ## Rotate product paragraph formats across the batch
 
-Choose the format that best fits each recipient's verified hiring brief. Review the batch for variety and include the free-search format when a short, concrete query makes the value obvious. Use the signal-to-angle table and draft checks in references/copy-rules.md. Personalize from the verified source, make the benefit specific to that search, and tie the reply or demo invitation to what the recruiter can try. Keep one main benefit per email and keep paragraph two within three lines at desktop Gmail width.
+Choose the format that best fits each recipient's verified hiring brief. Review the batch for variety and include the free-search format when a short, concrete query makes the value obvious. Use the signal-to-angle table and draft checks in references/copy-rules.md. Rotate the direct “Search … for free” format when a short query captures the brief and shows what candidates it helps find. Personalize from the verified source, make the benefit specific to that search, and tie the reply or demo invitation to what the recruiter can try. Keep one main benefit per email and keep paragraph two within three lines at desktop Gmail width.
 
 ## Optional search example and demo invitation
 
