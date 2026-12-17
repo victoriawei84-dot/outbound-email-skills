@@ -78,7 +78,7 @@ Use exactly two recruiter E1 subject styles: a short question about a broad role
 - **Buzzwords:** leverage, synergy, seamless, robust, cutting-edge, revolutionary, game-changer, best-in-class, innovative, unlock, empower, supercharge, streamline, holistic, solutions.
 - **AI tells:** em or en dashes (use a period or a comma), "It's not X, it's Y", colon reveals ("The result: …"), a question the email then answers itself, three-item lists in sentences, "In today's fast-paced world".
 - **Sign-offs:** "Best regards", "Warm regards", "Cheers!". Use the signature: `Best,` / `Artur Filipowicz` / `Co-founder & CPO, Constants`.
-- **Spam-tier words:** never in a subject: free, guarantee, risk-free, act now, limited time, urgent, winner, $, 100%, no cost, credit card. In selected A drafts, “It’s free to try.” may appear once in paragraph two. Keep the existing People Search link and the reply invitation.
+- **Spam-tier words:** never in a subject: free, guarantee, risk-free, act now, limited time, urgent, winner, $, 100%, no cost, credit card. Use a demo-led first email. A invites a reply for a walkthrough and B offers a direct demo booking. Save self-serve trial messaging for campaigns with a trial CTA.
 
 ## Variation (so no two sends are identical)
 - **Formats:** F1, F2 and F3 rotate across the day's sends (`templates.md`), so every format is tested and no two emails match.
@@ -112,5 +112,3 @@ Use exactly two recruiter E1 subject styles: a short question about a broad role
 | Passes the swap, deletion and claim tests | 10 |
 
 Finally, run it through the `humanize-writing` (or `humanizer`) skill and re-check the score. Humanizing must not add claims.
-
-For selected A drafts, connect any free-to-try mention to the specific search or brief just described in paragraph two. Use it once when that connection is clear.

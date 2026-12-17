@@ -29,7 +29,6 @@ Style the tracked Website anchor as a visible blue, underlined link. Render the 
 Standardize the signature with Artur’s name and title, a “Website: www.constants.io” line on the next line, with the visible domain linked to People Search and tagged with the contact’s r parameter, then the configured postal address. The pre-send compliance check verifies the opt-out mechanism. Use the same signature in both arms. Track tagged People Search visits separately from replies and confirmed bookings.
 
 
-For selected A drafts, mention that Constants is free to try only after the product paragraph gives the recipient a concrete search or brief they could try. Tie the offer to that use case, for example “It’s free to try with your brief.” Omit the offer if it interrupts the paragraph or has no clear connection to the recipient’s search. Keep the existing People Search link. Use “Interested?” as a short lead-in when it fits the reply invitation.
 
 Close A with a direct invitation to reply and an offer to show how it works. Write the reply invitation in Artur’s first-person singular voice (I, me, my). Keep the close short and vary the phrasing across drafts. Leave role details and the product name in the preceding paragraphs.
 Close B with “Interested?” followed by a direct Cal.com booking invitation. Use Artur’s first-person singular voice and vary the short demo offer.
