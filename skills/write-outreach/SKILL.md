@@ -34,7 +34,7 @@ Close B with “Interested?” followed by a direct Cal.com booking invitation. 
 
 For A use the direct People Search URL with ?r=<tracker contact ID>. Verify visits in PostHog project 604824 under Pageview → Current URL by exact r parameter and landing path. Exclude internal test IDs and deduplicate by contact. Keep B on the direct Cal.com booking URL.
 
-Open paragraph two by explaining what Constants does in language that fits the recipient’s search, then give an example if it makes the benefit clearer. Vary that opening across both groups. Put the People Search link beneath Artur’s title in both groups.
+Open paragraph two by explicitly introducing Constants as a candidate search tool in language that fits the recipient’s search. Tie the introduction to the hiring problem before describing the benefit, then give an example if it makes the benefit clearer. Vary that opening across both groups. Put the People Search link beneath Artur’s title in both groups.
 
 For a two-inbox draft batch, take eligible contacts in sheet order, skip missing work emails, and alternate senders until each has its requested count. Use exactly two recruiter E1 subject styles: a short question about a broad role (Hiring a data engineer?) or a short question about making sourcing easier (Spend less time sourcing?). Use plain sentence case and end with a question mark. Keep cities, tool stacks, paired skills, industry experience and other search criteria in the body. Choose the sourcing question when the opening is unverified. Keep verified alumni context in the greeting.
 
