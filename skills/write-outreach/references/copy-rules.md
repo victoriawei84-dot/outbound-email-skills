@@ -5,6 +5,10 @@ For draft generation, follow the current write-outreach two-arm rule over older 
 
 These rules came from reading 10+ published cold-email skill sets (see the README's credits) and keeping what most of them agree on. Where they disagree, the choice we made is noted. Every draft must pass the QA checklist at the end before it is sent or approved.
 
+## Optional search example and demo invitation
+
+For selected demo-led A or B emails, offer a concrete search the recipient can try for free and say what it will help them find. Keep paragraph two within three desktop Gmail lines. Tie the close to running the same search live. In A, ask for a reply. In B, offer the direct booking link as an option, for example “You can also book a quick demo, and I’ll run the search with you.” Vary the wording and use this format only where the example strengthens the email.
+
 ## Choose a reason for this recipient
 
 Before drafting each email, ask what the recipient is trying to accomplish and what evidence would make Constants worth trying. Pick the strongest reason for that person: find specialized candidates through work they have publicly described, discover candidates through relevant posts across platforms, or use a recent post or project to write an opener candidates have a reason to answer. Explain the concrete link between their problem, what Constants surfaces, and what they can do next. Avoid unsupported claims about higher reply rates or complete coverage. Use a natural-language example when it clarifies the benefit. Rotate the reasoning across recipients and use the title-search angle only when the role calls for it.
@@ -78,7 +82,7 @@ Use exactly two recruiter E1 subject styles: a short question about a broad role
 - **Buzzwords:** leverage, synergy, seamless, robust, cutting-edge, revolutionary, game-changer, best-in-class, innovative, unlock, empower, supercharge, streamline, holistic, solutions.
 - **AI tells:** em or en dashes (use a period or a comma), "It's not X, it's Y", colon reveals ("The result: …"), a question the email then answers itself, three-item lists in sentences, "In today's fast-paced world".
 - **Sign-offs:** "Best regards", "Warm regards", "Cheers!". Use the signature: `Best,` / `Artur Filipowicz` / `Co-founder & CPO, Constants`.
-- **Spam-tier words:** never in a subject: free, guarantee, risk-free, act now, limited time, urgent, winner, $, 100%, no cost, credit card. Use a demo-led first email. A invites a reply for a walkthrough and B offers a direct demo booking. Save self-serve trial messaging for campaigns with a trial CTA.
+- **Spam-tier words:** never in a subject: free, guarantee, risk-free, act now, limited time, urgent, winner, $, 100%, no cost, credit card. Use a demo-led first email. A invites a reply for a walkthrough and B offers a direct demo booking. A short free-to-try mention is optional when tied to the role and the same search offered in the demo.
 
 ## Variation (so no two sends are identical)
 - **Formats:** F1, F2 and F3 rotate across the day's sends (`templates.md`), so every format is tested and no two emails match.

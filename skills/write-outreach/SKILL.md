@@ -5,6 +5,10 @@ description: Write the cold emails for Constants mass email outbound. Builds eac
 
 # Write outreach
 
+## Optional search example and demo invitation
+
+For selected demo-led A or B emails, offer a concrete search the recipient can try for free and say what it will help them find. Keep paragraph two within three desktop Gmail lines. Tie the close to running the same search live. In A, ask for a reply. In B, offer the direct booking link as an option, for example “You can also book a quick demo, and I’ll run the search with you.” Vary the wording and use this format only where the example strengthens the email.
+
 ## Choose a reason for this recipient
 
 Keep paragraph two within three lines at the standard desktop Gmail compose width. Aim for about 25 to 30 words. In every email, explain the specific problem Constants helps solve and why that matters for this search. Name the evidence Constants can surface and how the recruiter can use it. Drop the example query first if the paragraph runs long. Use “by what they’ve posted about building, not by title” when the role calls for verified hands-on experience.
