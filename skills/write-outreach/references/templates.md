@@ -200,13 +200,12 @@ A sequence stops **the moment** any of these happens: a reply (any kind), a decl
 | Step | When | Who gets it | What it says |
 |---|---|---|---|
 | **E1** | Day 0, 9 AM to 2 PM their time | Everyone | Template × format (above) |
-| **E2a · Clicked, no signup** | +3 business days, same thread | Opened the tracked link, didn't sign up | Offer a sample: "Saw you had a look. Happy to run a quick search for your {{open_role\|current role}} and send you 2 or 3 people, so you can judge the results." T1 only, and only with your OK (it spends credits) |
-| **E2b · No click** | +3 business days, same thread | Everyone else | A new angle, no link (it's already in the thread): a short question or the other format's paragraph 3 |
+| **E2 · No reply** | +3 business days, same thread | No reply or recorded stop | Share one or two verified search matches for the actual role, with a specific reason each fits. If no suitable sample is available, ask a short question about the brief. |
 | **E3 · Breakup** | +7 business days after E2, new thread, subject `Last note` | No reply yet | "Last note from me. Is this a no, a not-now, or is someone else the right person for sourcing / lists?" Then the demo link once, for a late yes |
 | **Welcome** | Next business day after a signup | Signed up | "Saw you signed up. If you want, send me the role and I'll run it with you live." No pitch, no more emails after |
 | **Demo booked** | — | Booked | Stop. The calendar tool sends the reminder |
 
-E2b wording:
+E2 fallback wording when a verified sample is unavailable:
 - Recruiter: "One more thought: it works best for roles where good people show their work online, like engineering, ML, GTM or founders. Is that the kind you hire for?"
 - BD: "One more thought: it works best when your buyers post about the problem you solve. Is that true in your market?"
 

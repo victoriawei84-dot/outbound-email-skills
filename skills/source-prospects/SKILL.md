@@ -64,4 +64,4 @@ Flag: an audience with under 50% relevant results (retune the query), credits ru
 - Don't search or message on LinkedIn by hand or through a browser; Constants only.
 - Don't pull personal data we don't need (home address, personal phone, family). Work contacts only.
 - Don't claim someone went to Princeton, posted a role or is hiring unless the row shows it with a link.
-- Don't run a person's own search before emailing them (credits). The live search happens on the call, or as a sample after they ask.
+- Don't run a person's own search before emailing them (credits). A small sample search can be run for the approved E2 follow-up after no reply, within the existing credit limits.

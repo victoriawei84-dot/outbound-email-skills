@@ -11,7 +11,7 @@ In paragraph two explain one relevant benefit before giving a plain-English sear
 
 ## Current operating rule
 
-Lead with the verified hiring post and explain what the recruiter gains. Use one relevant example of work, a public project or a recent self-authored post that can surface specialized candidates a title search might miss. For response relevance, explain how that evidence gives the recruiter a concrete opener. Avoid promising higher reply rates. Use a result list or one or two examples only if a search was run and the results were verified. For a clean A/B test, use comparable openings and product paragraphs in each arm and vary the closing CTA.
+Lead with the verified hiring post and give every E1 one concrete reason to choose Constants over manual LinkedIn sourcing. For a specialist vacancy, explain how looking for evidence of the work uncovers candidates a title filter can miss. For candidate outreach, explain how recent relevant posts can identify people open to a conversation or give the recruiter a stronger opening line. Use one relevant example of work, a public project or a recent self-authored post that can surface specialized candidates a title search might miss. For response relevance, explain how that evidence gives the recruiter a concrete opener. Avoid promising higher reply rates. Use a result list or one or two examples only if a search was run and the results were verified. For a clean A/B test, use comparable openings and product paragraphs in each arm and vary the closing CTA.
 
 Standardize the signature with Artur’s name and title, a “Constants People Search” link on the next line, then the configured postal address and a clear reply-to-opt-out line. Use the same signature in both arms. Track tagged People Search visits separately from replies and confirmed bookings.
 
@@ -83,7 +83,7 @@ Both groups place “Constants People Search” under Artur’s title with the d
 8. **Hand off for approval:**
    - **T1** (Princeton or posted a role): show each draft with its reason and the signal link. The user approves or edits each; Status `Approved`.
    - **T2:** one batch summary (count, audiences, templates × formats, 5 sample emails, the send dates the ramp allows). One approval covers the batch; then the sending tool sends automatically within the window. Status `Approved` for every row.
-9. **Follow-ups** are loaded with E1 as the sequence (E2b, E3). E2a (sample search after a click) is drafted only when the tracker shows a click and no signup, and only for T1, with the user's OK.
+9. **Follow-ups:** If E1 gets no reply after three business days, draft E2 in the same thread. For a verified open role, run a small approved search against the actual brief and share one or two verified matches, each with one concrete reason it fits. Use public professional evidence and omit private contact details. A click is optional. If the role is unverified, the search is unavailable, or the matches are weak, write a short follow-up with a useful question instead. Reconcile replies, opt-outs and bookings before queueing or sending. Use the existing credit limits and Gmail approval rules.
 
 Claude never sends anything without the user's approval for that specific batch or that T1 email.
 

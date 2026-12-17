@@ -56,7 +56,6 @@ Then the signature (`Best,` / `Artur Filipowicz` / `Co-founder & CPO, Constants`
 | Ask | Example | Where |
 |---|---|---|
 | Demo / live run + link | "Or grab 20 minutes and we'll run your search live together: {{booking_link}}" | E1 B, and E3 |
-| Sample after a click | "Happy to run a quick search for your {{open_role}} and send you 2 or 3 people." | E2a only, T1, with the user's OK |
 | Two times + demo link | "{{time_1}} or {{time_2}}, 20 minutes? Or grab any time: {{booking_link}}" | Replies to a positive |
 
 Artur's voice (his account): "we're building Constants". **Live search yes, promised results no**: "I'll find your next {{open_role}}", "I'll build that list", "you keep the shortlist" and result counts are banned.
@@ -83,7 +82,7 @@ Use exactly two recruiter E1 subject styles: a short question about a broad role
 
 ## Follow-ups (E2 and the E3 breakup)
 - Each one **stands alone** (a new reader should understand it) and adds something new: a different angle, a proof point, a resource or a question. Never repeat the E1 argument.
-- E2 goes in the same thread, 3 business days after E1, with no link (it's already in the thread). After a click with no signup, E2 offers a sample instead (`templates.md`).
+- E2 goes in the same thread three business days after E1 when there is no reply or stop. Lead with what came back from a real search. Give one or two verified matches and a short reason each fits. Use a short question about the brief when no verified sample is available. See `templates.md`.
 - E3 is the **breakup**: a new thread, subject `Last note`, 7 business days after E2. It says plainly it's the last note, offers one-word replies (no / not now / someone else), and has the tracked link once for a late yes. No guilt, no fake deadline.
 - Any reply, decline, signup or booked demo stops the sequence. "Not now": ask when, set `Next send` to that date.
 
