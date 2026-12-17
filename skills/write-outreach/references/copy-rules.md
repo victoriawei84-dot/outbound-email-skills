@@ -5,6 +5,14 @@ For draft generation, follow the current write-outreach two-arm rule over older 
 
 These rules came from reading 10+ published cold-email skill sets (see the README's credits) and keeping what most of them agree on. Where they disagree, the choice we made is noted. Every draft must pass the QA checklist at the end before it is sent or approved.
 
+## Golden rule for outreach copy
+
+Every first email must give the recipient a concrete reason to use Constants for their current search. Name what Constants helps them find or do, what makes that useful for this role, and why it is worth a reply, a search, or a demo. For example, explain how a candidate’s public work can reveal specific experience a title does not show. Tie the reason to a detail supported by the hiring post or brief.
+
+When shortening a draft, preserve the selling point. Cut a repeated example or extra wording first. A search prompt supports the selling point. It cannot carry it on its own.
+
+Before saving each draft, check that the recipient can tell what Constants does, why it matters for their search, and what they would be curious to see next. If the paragraph could apply to almost any recruiting tool or gives the reader no reason to act, revise it.
+
 ## Choose the angle from the recipient’s search
 
 Read the source post and identify one detail that changes who belongs on the shortlist or how the recruiter would approach them. Open with that detail and where it came from. Let the subject name the role or sourcing goal. The product paragraph should answer the curiosity raised by the opening.

@@ -5,6 +5,14 @@ description: Write the cold emails for Constants mass email outbound. Builds eac
 
 # Write outreach
 
+## Golden rule for outreach copy
+
+Every first email must give the recipient a concrete reason to use Constants for their current search. Name what Constants helps them find or do, what makes that useful for this role, and why it is worth a reply, a search, or a demo. For example, explain how a candidate’s public work can reveal specific experience a title does not show. Tie the reason to a detail supported by the hiring post or brief.
+
+When shortening a draft, preserve the selling point. Cut a repeated example or extra wording first. A search prompt supports the selling point. It cannot carry it on its own.
+
+Before saving each draft, check that the recipient can tell what Constants does, why it matters for their search, and what they would be curious to see next. If the paragraph could apply to almost any recruiting tool or gives the reader no reason to act, revise it.
+
 ## Rotate product paragraph formats across the batch
 
 Choose the format that best fits each recipient's verified hiring brief. Review the batch for variety and include the free-search format when a short, concrete query makes the value obvious. Use the signal-to-angle table and draft checks in references/copy-rules.md. For the direct “Search … for free” format, state the concrete benefit of Constants first, then give the short query. The example supports the benefit sentence. Personalize from the verified source, make the benefit specific to that search, and tie the reply or demo invitation to what the recruiter can try. Keep one main benefit per email and keep paragraph two within three lines at desktop Gmail width.
