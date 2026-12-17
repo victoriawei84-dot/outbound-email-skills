@@ -43,6 +43,8 @@ For this angle, “based on who they’ve sold to” is a natural way to describ
 
 Use a result claim such as “find candidates with that exact experience” only after running the query and checking that relevant candidates actually came back. If the search has not been run or the results do not support the claim, omit the result sentence. A clearly illustrative query can remain when useful.
 
+For a public-work angle, connect the evidence to the hiring decision in one sentence. Geoffrey’s example moves from engineers’ posts about tools they shipped to identifying contractors with hands-on rollout experience. When it helps, add that the recruiter decides who to contact. In the close, name what the live session offers in a short sentence such as “Reply if you’d like to see it live and I’ll run a search with you.” Leave the detailed brief in the body.
+
 ## Optional search example and demo invitation
 
 Lead with the benefit, then use a short search query as an illustration when it makes the benefit clearer. The only invitation is to see the demo. A asks the reader to reply. B uses the direct Cal.com booking link. Keep the product paragraph within three desktop Gmail lines and omit the example if it runs long.
