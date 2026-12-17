@@ -15,13 +15,13 @@ Before saving each draft, check that the recipient can tell what Constants does,
 
 ## Rotate product paragraph formats across the batch
 
-Choose the format that best fits each recipient's verified hiring brief. Review the batch for variety and include the free-search format when a short, concrete query makes the value obvious. Use the signal-to-angle table and draft checks in references/copy-rules.md. For the direct “Search … for free” format, state the concrete benefit of Constants first, then give the short query. The example supports the benefit sentence. Personalize from the verified source, make the benefit specific to that search, and tie the reply or demo invitation to what the recruiter can try. Keep one main benefit per email and keep paragraph two within three lines at desktop Gmail width.
+Choose the angle that fits the verified hiring brief. Lead with a concrete benefit and optionally illustrate it with a short search query. Vary the angle across recipients and keep paragraph two within three desktop Gmail lines.
 
 Use a result claim such as “find candidates with that exact experience” only after running the query and checking that relevant candidates actually came back. If the search has not been run or the results do not support the claim, omit the result sentence. A clearly illustrative query can remain when useful.
 
 ## Optional search example and demo invitation
 
-For a small minority of demo-led A or B emails (around 20% when it fits), offer a concrete search the recipient can try for free and say what it will help them find. Keep paragraph two within three desktop Gmail lines. Offer the live walkthrough as an optional next step after the self-serve example. Use one sentence and skip repeating the query. A can say “If you’d like to see how to run it live, just reply and I’d be happy to show you.” B can say “If you’d like to see how to run it live, you can also book a quick demo.” When mentioning candidate posts or portfolios, name the specialized skill or real work that evidence reveals. In A, ask for a reply. In B, offer the direct booking link as an option, for example “You can also book a quick demo, and I’ll run the search with you.” Vary the wording and use this format only where the example strengthens the email.
+Lead with the benefit, then use a short search query as an illustration when it makes the benefit clearer. The only invitation is to see the demo. A asks the reader to reply. B uses the direct Cal.com booking link. Keep the product paragraph within three desktop Gmail lines and omit the example if it runs long.
 
 ## Choose a reason for this recipient
 
@@ -101,7 +101,7 @@ Read first, every time:
 1. **It's mass email, so it has to read like one person wrote to one person.** A personal first line on every email: their signal, or a true line about their job.
 2. **Artur's voice, from his account.** "We're building Constants." Never Artur in the third person. Signed `Best,` / `Artur Filipowicz` / `Co-founder & CPO, Constants`.
 3. **A tool they run themselves.** Say so plainly; they still do the outreach.
-4. **Give before asking.** The offer is a live run on their real search ("we can run it live together and find some hidden gems"), and a free account with the tracked link. Never a promised result.
+4. **Give before asking.** The offer is a live run on their real search ("we can run it live together and find some hidden gems"). Never a promised result.
 5. **Every email of the day is different** (rotated format + rotated wording), and each format is measured by replies.
 
 ## Steps (per batch)

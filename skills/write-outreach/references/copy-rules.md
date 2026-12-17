@@ -19,7 +19,7 @@ Read the source post and identify one detail that changes who belongs on the sho
 
 | What you can verify | Angle to use | Short product paragraph |
 |---|---|---|
-| The brief has a specific customer, product or background requirement | Give them a search worth trying | Try “account executives who’ve sold investor relations software to private equity firms” for free in Constants to see who’s worth contacting. |
+| The brief has a specific customer, product or background requirement | Illustrate the benefit with a query | Constants helps you find sales talent based on who they’ve sold to. Search “AEs who’ve sold investor relations software to private equity firms” to look for that experience. |
 | The role needs hands-on work that a title can obscure | Find specialists through evidence of the work | Constants finds data engineers by what they’ve posted about building, so you can see who’s used Snowflake and dbt together on real pipelines. |
 | The recruiter describes unanswered outreach, or relevant candidates publicly say they are open to work | Give them a reason to start a conversation | Constants can surface engineers who’ve recently posted that they’re looking for a new role. Their posts give you something specific to open with. |
 | The work leaves a public trail outside a profile, such as a portfolio, launch or campaign | Find people through what they’ve shared | Constants can surface designers through work they’ve posted, so you can see whose patterns have actually appeared on dinnerware. |
@@ -29,15 +29,15 @@ Use the closest supported angle. When multiple fit, choose the one tied to the m
 
 Before approving a draft, check that the opener could only plausibly go to someone with this brief, paragraph two explains what Constants helps them find or do, and the close gives them one clear next step. In A, invite a reply. In B, offer the direct demo link. If there is a suggested query, offer to run that search live.
 
-When the free-search format fits, explain the specific ability first, then give the reader a search they can try. For a niche sales hire, name the buyer experience Constants can find and follow with a query that makes that distinction tangible. End with an offer to show the search in a demo. Preserve wording the user has approved and use the three-line target while drafting.
+When a query clarifies the benefit, name the relevant experience Constants helps uncover and give a short example. Close with a demo invitation.
 
 ### Direct search format
 
-Lead with what Constants does for this hire, then offer the free query. For John: “Constants helps you find specialized sales talent based on who they’ve sold to, beyond their job titles. Search ‘AEs who’ve sold investor relations software to PE or private credit firms’ for free.” A can close with “Interested? Just reply and I will walk you through it.” B offers the direct demo link as an option. Use this format selectively and rotate it with the other product angles.
+Lead with the hiring benefit. For John: “Constants helps you find specialized sales talent based on who they’ve sold to, beyond their job titles. Search ‘AEs who’ve sold investor relations software to PE or private credit firms’ to find candidates with that exact sales experience.” A closes with “Interested? Just reply and I will walk you through it.” Use exact-match language only when verified.
 
 ### John’s account executive example
 
-Start from the hiring post, then explain the distinction that matters in this search: buyer experience tells the recruiter more than an account executive title alone. Give a query that demonstrates that distinction and say what the reader can expect to see. “Try searching … for free and see who comes up” makes the next step concrete and leaves the recruiter to judge the results. Close with a short first-person offer to walk through the search in a demo after they reply.
+Start from the hiring post and explain why buyer experience matters for this account executive role. Use a query to illustrate what the search looks for. Close with one short invitation to see it live.
 
 For this angle, “based on who they’ve sold to” is a natural way to describe the matching criterion. Use “reply here and I’ll walk you through it in a quick demo” when a demo is the next step. Keep the product benefit, search example and close connected. Use this format when the brief supports it and preserve user-approved wording.
 
@@ -45,7 +45,7 @@ Use a result claim such as “find candidates with that exact experience” only
 
 ## Optional search example and demo invitation
 
-For selected demo-led A or B emails, offer a concrete search the recipient can try for free and say what it will help them find. Keep paragraph two within three desktop Gmail lines. Tie the close to running the same search live. In A, ask for a reply. In B, offer the direct booking link as an option, for example “You can also book a quick demo, and I’ll run the search with you.” Vary the wording and use this format only where the example strengthens the email.
+Lead with the benefit, then use a short search query as an illustration when it makes the benefit clearer. The only invitation is to see the demo. A asks the reader to reply. B uses the direct Cal.com booking link. Keep the product paragraph within three desktop Gmail lines and omit the example if it runs long.
 
 ## Choose a reason for this recipient
 
@@ -68,7 +68,7 @@ Rotate examples from Recruiter ICP according to what the recipient is trying to 
 
 ## What moves replies, in order
 1. **List and signal (~40%)**: the right person, at a moment when the problem is live (`segment-and-prioritize`). For recruiters, naming the role they posted this week converts best (Artur's LinkedIn data, Nov 30 to Dec 14, 2026: 3 signups within hours; a list-based batch with no named search brought none).
-2. **Offer (~40%)**: something for them, not a pitch. Ours: a live run on their real search, and a free account (1,000 credits, no card).
+2. **Offer (~40%)**: something for them, not a pitch. Ours: a live run on their real search.
 3. **Copy (~20%)**: the rules below.
 
 ## Structure of a first email: greeting + 3 short paragraphs + signature
@@ -120,7 +120,7 @@ Use exactly two recruiter E1 subject styles: a short question about a broad role
 - **Buzzwords:** leverage, synergy, seamless, robust, cutting-edge, revolutionary, game-changer, best-in-class, innovative, unlock, empower, supercharge, streamline, holistic, solutions.
 - **AI tells:** em or en dashes (use a period or a comma), "It's not X, it's Y", colon reveals ("The result: …"), a question the email then answers itself, three-item lists in sentences, "In today's fast-paced world".
 - **Sign-offs:** "Best regards", "Warm regards", "Cheers!". Use the signature: `Best,` / `Artur Filipowicz` / `Co-founder & CPO, Constants`.
-- **Spam-tier words:** never in a subject: free, guarantee, risk-free, act now, limited time, urgent, winner, $, 100%, no cost, credit card. Use a demo-led first email. A invites a reply for a walkthrough and B offers a direct demo booking. A short free-to-try mention is optional when tied to the role and the same search offered in the demo.
+- **Spam-tier words:** never in a subject: free, guarantee, risk-free, act now, limited time, urgent, winner, $, 100%, no cost, credit card. Use a demo-led first email. A invites a reply for a walkthrough and B offers a direct demo booking.
 
 ## Variation (so no two sends are identical)
 - **Formats:** F1, F2 and F3 rotate across the day's sends (`templates.md`), so every format is tested and no two emails match.
