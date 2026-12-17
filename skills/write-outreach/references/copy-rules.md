@@ -5,15 +5,21 @@ For draft generation, follow the current write-outreach two-arm rule over older 
 
 These rules came from reading 10+ published cold-email skill sets (see the README's credits) and keeping what most of them agree on. Where they disagree, the choice we made is noted. Every draft must pass the QA checklist at the end before it is sent or approved.
 
-## Product paragraph formats to rotate
+## Choose the angle from the recipient’s search
 
-- **Try a search for free.** “Try ‘account executives who’ve sold investor relations software to PE or private credit firms’ for free in Constants to see who’s worth contacting.” Use a query that immediately shows the recruiter what the results can help them decide.
-- **Find specialists through their work.** Name the evidence a title search can miss, such as a data engineer's own write-up of a Snowflake migration.
-- **Give candidates a reason to reply.** Show how a public post or project gives the recruiter a relevant opening. Avoid guaranteed reply-rate claims.
-- **Find people through public posts.** Explain which relevant work or availability signals could surface across LinkedIn, X or Reddit.
-- **Describe a complex brief in plain English.** Explain how the recruiter can include the buyer, work or experience they need without writing a Boolean string.
+Read the source post and identify one detail that changes who belongs on the shortlist or how the recruiter would approach them. Open with that detail and where it came from. Let the subject name the role or sourcing goal. The product paragraph should answer the curiosity raised by the opening.
 
-Pick one angle per draft and rotate across the batch. Keep the reply or demo CTA as a separate, short next step.
+| What you can verify | Angle to use | Short product paragraph |
+|---|---|---|
+| The brief has a specific customer, product or background requirement | Give them a search worth trying | Try “account executives who’ve sold investor relations software to private equity firms” for free in Constants to see who’s worth contacting. |
+| The role needs hands-on work that a title can obscure | Find specialists through evidence of the work | Constants finds data engineers by what they’ve posted about building, so you can see who’s used Snowflake and dbt together on real pipelines. |
+| The recruiter describes unanswered outreach, or relevant candidates publicly say they are open to work | Give them a reason to start a conversation | Constants can surface engineers who’ve recently posted that they’re looking for a new role. Their posts give you something specific to open with. |
+| The work leaves a public trail outside a profile, such as a portfolio, launch or campaign | Find people through what they’ve shared | Constants can surface designers through work they’ve posted, so you can see whose patterns have actually appeared on dinnerware. |
+| The brief combines several requirements that are hard to express in filters | Describe the search in plain English | With Constants, you can describe the roles a recruiter has filled and the market they know in one sentence, without writing a Boolean string. |
+
+Use the closest supported angle. When multiple fit, choose the one tied to the most meaningful detail in the source. Rotate across the batch where the briefs support different angles. Keep paragraph two within three desktop Gmail lines. Drop a query example first when it repeats the benefit or runs long.
+
+Before approving a draft, check that the opener could only plausibly go to someone with this brief, paragraph two explains what Constants helps them find or do, and the close gives them one clear next step. In A, invite a reply. In B, offer the direct demo link. If there is a suggested query, offer to run that search live.
 
 ## Optional search example and demo invitation
 
