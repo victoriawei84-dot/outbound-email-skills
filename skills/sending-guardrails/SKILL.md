@@ -1,6 +1,6 @@
 ---
 name: sending-guardrails
-description: The deliverability, volume and compliance rules every send must pass. Two inboxes, 9 AM to 2 PM in the recipient's time zone on weekdays, a ramp of at most 10 emails a day for the first two weeks up to the safe ceiling, auto-stop on reply, decline, signup or booked demo, pause triggers, content rules and the legal footer. Use before approving or scaling any batch, when planning daily volume, when emails land in spam, or when someone asks how many emails we can safely send.
+description: The deliverability, volume and compliance rules every send must pass. Two inboxes, 9 AM to 3 PM in the recipient's time zone on weekdays, a ramp of at most 10 emails a day for the first two weeks up to the safe ceiling, auto-stop on reply, decline, signup or booked demo, pause triggers, content rules and the legal footer. Use before approving or scaling any batch, when planning daily volume, when emails land in spam, or when someone asks how many emails we can safely send.
 ---
 
 # Sending guardrails
@@ -15,7 +15,7 @@ Only when an approved daily batch is ready to send or schedule, immediately befo
 
 ## Current operating rule
 
-Before assigning times, read queued sends in both Gmail Scheduled folders and the shared email contact tab. Build one timeline across both inboxes, converting every time to UTC for collision checks. For each message choose a different minute, distribute sends over each recipient’s local weekday 09:00–14:00 window, and keep at least the configured minimum gap (3 minutes) from every reserved send in either direction across both inboxes. Vary the intervals. Reserve each slot before assigning the next; on retry reuse a verified existing reservation. If the window is full, use the next eligible weekday. Store the exact timezone-aware time per contact and confirm it in Gmail Scheduled.
+Before assigning times, read queued sends in both Gmail Scheduled folders and the shared email contact tab. Build one timeline across both inboxes, converting every time to UTC for collision checks. For each message choose a different minute, distribute sends over each recipient’s local weekday 09:00–15:00 window, and keep at least the configured minimum gap (3 minutes) from every reserved send in either direction across both inboxes. Vary the intervals. Reserve each slot before assigning the next; on retry reuse a verified existing reservation. If the window is full, use the next eligible weekday. Store the exact timezone-aware time per contact and confirm it in Gmail Scheduled.
 
 For approved messages use Gmail Schedule send within the existing recipient-local weekday window, converting to the timezone displayed by Gmail. Reconcile replies, opt-outs and bookings across both inboxes first. Check the Scheduled folder for an existing copy before scheduling; verify recipient, date/time and mailbox there afterward, then record Scheduled and the timestamp in Email contact list. Mark Sent only after the message appears in Sent. Cancel any queued follow-up for a reply, opt-out or booking. If scheduling is unavailable, retain the draft and report it.
 
@@ -60,7 +60,7 @@ Run `python3 scripts/send_plan.py inboxes.csv --first-send YYYY-MM-DD --leads N`
 - **At most 2 people per company** in active sequences; a reply from anyone stops the whole company.
 
 ## 3. When emails go out
-- **Weekdays, 9:00 AM to 2:00 PM in the recipient's time zone** (config `sending.window`; the tracker's `Timezone` column). Unknown time zone: ET.
+- **Weekdays, 9:00 AM to 3:00 PM in the recipient's time zone** (config `sending.window`; the tracker's `Timezone` column). Unknown time zone: ET.
 - Random gaps of at least 3 minutes between two sends from one inbox.
 - **T1** (Princeton or posted a role) goes out only after the user approved that email. **T2** goes out only after the user approved the batch; then the sending tool sends automatically inside the window and the ramp.
 - Claude never presses send outside an approval the user gave in chat for that specific batch or email.
@@ -101,7 +101,7 @@ Both groups place “Constants People Search” under Artur’s title with the d
 
 ## 8. Pre-flight (before every batch)
 - [ ] DNS passes; no blacklist hits; both inboxes 14+ days warm
-- [ ] Today's ramp limit from `send_plan.py`; window 9–2 recipient time, weekdays
+- [ ] Today's ramp limit from `send_plan.py`; window 9–3 recipient time, weekdays
 - [ ] Emails verified within 30 days; no Invalid; catch-alls in their own small batch
 - [ ] Deduped against the email tracker, Artur's tracker, the CRM sheet, users and do-not-contact
 - [ ] Formats rotated; no identical bodies; Both have a signature People Search link, and B has a direct Cal.com booking CTA; signature has Artur's full name and title

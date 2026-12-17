@@ -1,6 +1,6 @@
 ---
 name: outbound-run
-description: Start here. Runs the Constants email outbound end to end (source with Constants: recruiters who recently posted a hiring post first, then Princeton alumni, either one qualifies; dedupe; rank into T1 and T2; write template × format emails; send inside the ramp and the 9 AM to 2 PM window; handle replies; sync the Google Sheet tracker; weekly review) and tells you which step is next. Use when someone says "run outbound", "start a new batch", "what should I do today in email", or invokes /outbound-run.
+description: Start here. Runs the Constants email outbound end to end (source with Constants: recruiters who recently posted a hiring post first, then Princeton alumni, either one qualifies; dedupe; rank into T1 and T2; write template × format emails; send inside the ramp and the 9 AM to 3 PM window; handle replies; sync the Google Sheet tracker; weekly review) and tells you which step is next. Use when someone says "run outbound", "start a new batch", "what should I do today in email", or invokes /outbound-run.
 ---
 
 # Outbound run (orchestrator)

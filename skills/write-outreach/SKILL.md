@@ -48,7 +48,7 @@ Lead with the verified hiring post and give every E1 one concrete reason to choo
 
 After explaining the benefit, say briefly that Constants finds candidates and the recruiter chooses whom to contact and sends the outreach. Vary that wording.
 
-Style the tracked Website anchor as a visible blue, underlined link. Render the postal address as one gray text line with no anchor. In HTML drafts use the Gmail-tested address markup: Address: 653 Mag&#173;nolia Dr, San Ma&#173;teo, CA 94402. Keep the configured postal address intact as plain text in config.
+Style the tracked Website anchor as a visible black, underlined link. Render the postal address as one black text line with no anchor. Leave one blank line before the small gray footer: “P.S. If you’d prefer not to receive any more emails from me, just reply ‘stop.’” In HTML drafts use the Gmail-tested address markup: Address: 653 Mag&#173;nolia Dr, San Ma&#173;teo, CA 94402. Keep the configured postal address intact as plain text in config.
 
 Standardize the signature with Artur’s name and title, a “Website: www.constants.io” line on the next line, with the visible domain linked to People Search and tagged with the contact’s r parameter, then the configured postal address. The pre-send compliance check verifies the opt-out mechanism. Use the same signature in both arms. Track tagged People Search visits separately from replies and confirmed bookings.
 

@@ -89,7 +89,7 @@ sending:
   tool: gmail                  # decided 2026-12-15: we send from Google Workspace Gmail
   gmail_addon: null
   inboxes: 2
-  window: {start: "09:00", end: "14:00", timezone: recipient, days: weekdays}
+  window: {start: "09:00", end: "15:00", timezone: recipient, days: weekdays}
   min_gap_minutes: 3           # between two sends from one inbox, randomized
   ramp:                        # total new + follow-up sends per day across both inboxes, by week since the first send
     - {weeks: "1-2", max_per_day: 10}
