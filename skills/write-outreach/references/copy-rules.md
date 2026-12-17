@@ -110,3 +110,5 @@ Use exactly two recruiter E1 subject styles: a short question about a broad role
 | Passes the swap, deletion and claim tests | 10 |
 
 Finally, run it through the `humanize-writing` (or `humanizer`) skill and re-check the score. Humanizing must not add claims.
+
+For selected A drafts, connect any free-to-try mention to the specific search or brief just described in paragraph two. Use it once when that connection is clear.
