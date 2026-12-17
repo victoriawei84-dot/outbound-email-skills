@@ -33,6 +33,8 @@ Start from the hiring post, then explain the distinction that matters in this se
 
 For this angle, “based on who they’ve sold to” is a natural way to describe the matching criterion. Use “reply here and I’ll walk you through it in a quick demo” when a demo is the next step. Keep the product benefit, search example and close connected. Use this format when the brief supports it and preserve user-approved wording.
 
+Use a result claim such as “find candidates with that exact experience” only after running the query and checking that relevant candidates actually came back. If the search has not been run or the results do not support the claim, omit the result sentence. A clearly illustrative query can remain when useful.
+
 ## Optional search example and demo invitation
 
 For selected demo-led A or B emails, offer a concrete search the recipient can try for free and say what it will help them find. Keep paragraph two within three desktop Gmail lines. Tie the close to running the same search live. In A, ask for a reply. In B, offer the direct booking link as an option, for example “You can also book a quick demo, and I’ll run the search with you.” Vary the wording and use this format only where the example strengthens the email.
