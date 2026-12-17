@@ -15,9 +15,9 @@ Lead with the verified hiring post and give every E1 one concrete reason to choo
 
 After explaining the benefit, say briefly that Constants finds candidates and the recruiter chooses whom to contact and sends the outreach. Vary that wording.
 
-Style the Website and Address lines in plain gray. Keep the tagged Website anchor gray with no underline and render the postal address as plain text. Put the referral question and explicit reply-to-opt-out option together in one small, readable P.S. below the signature. Use a short line such as “P.S. Who should I contact instead? Reply ‘stop’ to opt out.”
+Style the Website and Address lines in plain gray. Keep the tagged Website anchor gray with no underline and render the postal address as plain text.
 
-Standardize the signature with Artur’s name and title, a “Website: www.constants.io” line on the next line, with the visible domain linked to People Search and tagged with the contact’s r parameter, then the configured postal address and a clear reply-to-opt-out line. Use the same signature in both arms. Track tagged People Search visits separately from replies and confirmed bookings.
+Standardize the signature with Artur’s name and title, a “Website: www.constants.io” line on the next line, with the visible domain linked to People Search and tagged with the contact’s r parameter, then the configured postal address. The pre-send compliance check verifies the opt-out mechanism. Use the same signature in both arms. Track tagged People Search visits separately from replies and confirmed bookings.
 
 
 For selected A drafts, add “It’s free to try.” in the product paragraph when it fits naturally. Keep the existing People Search link. Use “Interested?” as a short lead-in when it fits the reply invitation.
