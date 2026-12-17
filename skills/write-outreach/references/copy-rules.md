@@ -23,6 +23,12 @@ Before approving a draft, check that the opener could only plausibly go to someo
 
 When the free-search format fits, explain the specific ability first, then give the reader a search they can try. For a niche sales hire, name the buyer experience Constants can find and follow with a query that makes that distinction tangible. End with an offer to show the search in a demo. Preserve wording the user has approved and use the three-line target while drafting.
 
+### John’s account executive example
+
+Start from the hiring post, then explain the distinction that matters in this search: buyer experience tells the recruiter more than an account executive title alone. Give a query that demonstrates that distinction and say what the reader can expect to see. “Try searching … for free and see who comes up” makes the next step concrete and leaves the recruiter to judge the results. Close with a short first-person offer to walk through the search in a demo after they reply.
+
+For this angle, “based on who they’ve sold to” is a natural way to describe the matching criterion. Use “reply here and I’ll walk you through it in a quick demo” when a demo is the next step. Keep the product benefit, search example and close connected. Use this format when the brief supports it and preserve user-approved wording.
+
 ## Optional search example and demo invitation
 
 For selected demo-led A or B emails, offer a concrete search the recipient can try for free and say what it will help them find. Keep paragraph two within three desktop Gmail lines. Tie the close to running the same search live. In A, ask for a reply. In B, offer the direct booking link as an option, for example “You can also book a quick demo, and I’ll run the search with you.” Vary the wording and use this format only where the example strengthens the email.
