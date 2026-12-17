@@ -11,6 +11,8 @@ Rotate role questions with plain-English sourcing-efficiency questions. Use “W
 
 ## Golden rule for outreach copy
 
+Write the way one person would explain the search to another. Start with the recipient’s verified hiring situation. Explain what is hard to tell from the usual search, why that matters for their shortlist or outreach, and how Constants helps them get a more useful signal. Use one concrete example where it makes the benefit easier to picture. If an example is illustrative rather than a confirmed requirement, introduce it with “like” and keep the distinction clear. End with a short invitation that makes the reader want to see the search live.
+
 Every first email must give the recipient a concrete reason to use Constants for their current search. Name what Constants helps them find or do, what makes that useful for this role, and why it is worth a reply, a search, or a demo. For example, explain how a candidate’s public work can reveal specific experience a title does not show. Tie the reason to a detail supported by the hiring post or brief.
 
 When shortening a draft, preserve the selling point. Cut a repeated example or extra wording first. A search prompt supports the selling point. It cannot carry it on its own.

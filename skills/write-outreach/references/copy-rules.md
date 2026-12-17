@@ -5,6 +5,12 @@ For draft generation, follow the current write-outreach two-arm rule over older 
 
 These rules came from reading 10+ published cold-email skill sets (see the README's credits) and keeping what most of them agree on. Where they disagree, the choice we made is noted. Every draft must pass the QA checklist at the end before it is sent or approved.
 
+## Write the benefit in human terms
+
+Write the way one person would explain the search to another. Start with the recipient’s verified hiring situation. Explain what is hard to tell from the usual search, why that matters for their shortlist or outreach, and how Constants helps them get a more useful signal. Use one concrete example where it makes the benefit easier to picture. If an example is illustrative rather than a confirmed requirement, introduce it with “like” and keep the distinction clear. End with a short invitation that makes the reader want to see the search live.
+
+For a controls engineer search, explain that Constants looks for people by the systems they’ve worked on. A phrase like “engineers who’ve commissioned systems your clients use, like PLC-controlled assembly lines” makes the benefit concrete without turning the example into a claim about the client’s requirements.
+
 ## Vary sourcing subjects and openings
 
 Rotate role questions with plain-English sourcing-efficiency questions. Use “Want to find controls engineers faster?” or “Spend less time sourcing auditors?” when the body shows how Constants can help narrow that search. A broader efficiency question can fit when a role-specific subject would feel forced. Vary the opening naturally: “I saw your post,” “I came across your opening,” or “Your search caught my eye.” Preserve the verified source and the detail that makes the message personal.
