@@ -7,6 +7,9 @@ description: Read and write the Constants Email Tracker (a Google Sheet with Con
 
 ## Follow-up and breakup email tracking
 
+Maintain Proposed follow-up date separately from the actual E2 schedule. Calculate it three business days after confirmed E1 Sent at in the recipient’s local timezone. If a manually proposed date falls on a weekend or a known local holiday, move it to the first following business day. Leave the date blank while E1 has no confirmed sent date or the contact has replied, booked, opted out, or already had E2 sent/cancelled. Keep the proposal separate from any Gmail scheduling action.
+
+
 In Email contact list use Follow-up time (with timezone) and Follow-up status for E2, and Breakup email time (with timezone) and Breakup email status for E3. After verifying the Gmail queue, record Scheduled and the scheduled time. Once Gmail confirms the send, record Sent and the actual send time. On a reply or confirmed booking, cancel affected pending emails and record Cancelled — reply or Cancelled — booked with the cancellation time after checking that the queued message was removed. For a planned email that was never queued, record cancellation when the step is suppressed. Leave sent steps intact. If Gmail cancellation fails, keep the scheduled state and log the issue. Use timezone-aware timestamps and update the matching step only.
 
 ## Current operating rule

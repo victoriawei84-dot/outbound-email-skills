@@ -45,6 +45,8 @@ Use a result claim such as “find candidates with that exact experience” only
 
 For a public-work angle, connect the evidence to the hiring decision in one sentence. Geoffrey’s example moves from engineers’ posts about tools they shipped to identifying contractors with hands-on rollout experience. When it helps, add that the recruiter decides who to contact. In the close, name what the live session offers in a short sentence such as “Reply if you’d like to see it live and I’ll run a search with you.” Leave the detailed brief in the body.
 
+For product engineering, use public evidence that fits the role. A shipped product, launch note, portfolio, or acknowledged contribution can show hands-on experience. Attribute work to a person only when a public source supports their contribution. Use self-authored posts where they are the relevant signal, as in the AI deployment example, and vary the evidence angle with the recipient’s brief.
+
 ## Optional search example and demo invitation
 
 Lead with the benefit, then use a short search query as an illustration when it makes the benefit clearer. The only invitation is to see the demo. A asks the reader to reply. B uses the direct Cal.com booking link. Keep the product paragraph within three desktop Gmail lines and omit the example if it runs long.
