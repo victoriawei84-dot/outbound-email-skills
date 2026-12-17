@@ -1,6 +1,6 @@
 # Email templates, formats and follow-ups
 
-Current first email: three short paragraphs. First personalize from the verified hiring post or alumni background. Second explain Constants with one plain-English example relevant to the role. A links the product name in paragraph two to https://www.constants.io/people-search and invites a reply without a demo link. B uses one direct Cal.com booking link without a tracking redirect or parameters. Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
+Current first email: three short paragraphs. First personalize from the verified hiring post or alumni background. Second explain Constants with one plain-English example relevant to the role. Both groups place “Constants People Search” under Artur’s title with the direct People Search URL tagged with the tracker contact ID. A invites a reply. B adds a direct Cal.com link in its CTA. Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
 
 
 Every first email (E1) is built from three choices on the row:
@@ -16,7 +16,7 @@ Use first-person plural for the team (we, our, us), with Artur's individual sign
 - **Greeting on its own line**, then **3 short paragraphs**, then the signature. 60–100 words before the signature.
 - **Artur's voice.** He sends from his own account: "we're building Constants", "happy to run it with you". Never Artur in the third person.
 - **Say plainly it's a tool they run themselves.** They still do the outreach. Several early declines read our notes as a service that supplies people.
-A links the product name in paragraph two to https://www.constants.io/people-search and invites a reply without a demo link. B uses one direct Cal.com booking link without a tracking redirect or parameters. Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
+Both groups place “Constants People Search” under Artur’s title with the direct People Search URL tagged with the tracker contact ID. A invites a reply. B adds a direct Cal.com link in its CTA. Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
 - **Name the role, nothing more.** The opening says only the role title, lowercase: "Saw you're looking for an account executive." No seniority details, stack, client type, city, "urgent" or what the post said about it.
 - **Live search yes, promised results no.** "We can run it live together and find some hidden gems" is fine. "I'll find your next {{open_role}}", "I'll build your list" and result counts are not.
 - **No em dashes.** Plain text.
@@ -24,7 +24,7 @@ A links the product name in paragraph two to https://www.constants.io/people-sea
 ## The 3 paragraphs
 1. **Personal:** their signal (posted role, post, competitor, new role, funding) or, with no signal, a line about their job.
 2. **What Constants is and why it's better:** we're building Constants; you describe who you need in one sentence of plain English, for example "{{example_query}}", and get the people with contact info, found by what they post and build, not just their title.
-A links the product name in paragraph two to https://www.constants.io/people-search and invites a reply without a demo link. B uses one direct Cal.com booking link without a tracking redirect or parameters. Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
+Both groups place “Constants People Search” under Artur’s title with the direct People Search URL tagged with the tracker contact ID. A invites a reply. B adds a direct Cal.com link in its CTA. Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
 
 ## Signature and footer
 ```

@@ -11,6 +11,11 @@ In paragraph two explain one relevant benefit before giving a plain-English sear
 
 ## Current operating rule
 
+Lead with the verified hiring post and explain what the recruiter gains. Use one relevant example of work, a public project or a recent self-authored post that can surface specialized candidates a title search might miss. For response relevance, explain how that evidence gives the recruiter a concrete opener. Avoid promising higher reply rates. Use a result list or one or two examples only if a search was run and the results were verified. For a clean A/B test, use comparable openings and product paragraphs in each arm and vary the closing CTA.
+
+Standardize the signature with Artur’s name and title, a “Constants People Search” link on the next line, then the configured postal address and a clear reply-to-opt-out line. Use the same signature in both arms. Track tagged People Search visits separately from replies and confirmed bookings.
+
+
 For selected A drafts, add “It’s free to try.” in the product paragraph when it fits naturally. Keep the existing People Search link. Use “Interested?” as a short lead-in when it fits the reply invitation.
 
 Close A with a direct invitation to reply and an offer to show how it works. Write the reply invitation in Artur’s first-person singular voice (I, me, my). Keep the close short and vary the phrasing across drafts. Leave role details and the product name in the preceding paragraphs.
@@ -18,7 +23,7 @@ Close B with “Interested?” followed by a direct Cal.com booking invitation. 
 
 For A use the direct People Search URL with ?r=<tracker contact ID>. Verify visits in PostHog project 604824 under Pageview → Current URL by exact r parameter and landing path. Exclude internal test IDs and deduplicate by contact. Keep B on the direct Cal.com booking URL.
 
-Open paragraph two by explaining what Constants does in language that fits the recipient’s search, then give the example. Vary that opening across both groups. Link the product name to People Search only in A.
+Open paragraph two by explaining what Constants does in language that fits the recipient’s search, then give the example. Vary that opening across both groups. Put the People Search link beneath Artur’s title in both groups.
 
 For a two-inbox draft batch, take eligible contacts in sheet order, skip missing work emails, and alternate senders until each has its requested count. Use exactly two recruiter E1 subject styles: a short question about a broad role (Hiring a data engineer?) or a short question about making sourcing easier (Spend less time sourcing?). Use plain sentence case and end with a question mark. Keep cities, tool stacks, paired skills, industry experience and other search criteria in the body. Choose the sourcing question when the opening is unverified. Keep verified alumni context in the greeting.
 
@@ -38,10 +43,10 @@ Artur’s five retained angles were the job brief, unanswered outreach, seat com
 Use Recruiter ICP language only when supported by the recipient’s evidence. For a repeated vacancy, open with the role and ask what requirement has been difficult to find. For irrelevant applicants, show how a brief returns a shortlist with a reason for each match. For low replies, show how a candidate’s work gives the recruiter a specific opening line. Mention seat costs only if raised by the prospect. Never attribute sample quotes, costs or response rates to someone else. Avoid leading with Boolean strings, Claude, or unverified claims of superior data. Preserve assigned A/B ending, team voice and three paragraphs.
 
 
-Use dedicated Contacts columns Planned E1 CTA and Sent E1 CTA. A links the product name in paragraph two to https://www.constants.io/people-search and invites a reply without a demo link. B uses one direct Cal.com booking link without a tracking redirect or parameters. Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry. Leave unassigned contacts blank until drafting. When a draft changes, update its plan and remove unused draft links. On confirmed send, record the actual variant from the sent message and preserve it. Leave inapplicable visit metrics blank; report N/A rather than zero. Track confirmed signups and bookings for all variants, including bookings arranged by reply.
+Use dedicated Contacts columns Planned E1 CTA and Sent E1 CTA. Both groups place “Constants People Search” under Artur’s title with the direct People Search URL tagged with the tracker contact ID. A invites a reply. B adds a direct Cal.com link in its CTA. Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry. Leave unassigned contacts blank until drafting. When a draft changes, update its plan and remove unused draft links. On confirmed send, record the actual variant from the sent message and preserve it. Leave inapplicable visit metrics blank; report N/A rather than zero. Track confirmed signups and bookings for all variants, including bookings arranged by reply.
 
 
-Current first email: three short paragraphs. First personalize from the verified hiring post or alumni background. Second explain Constants with one plain-English example relevant to the role. A links the product name in paragraph two to https://www.constants.io/people-search and invites a reply without a demo link. B uses one direct Cal.com booking link without a tracking redirect or parameters. Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
+Current first email: three short paragraphs. First personalize from the verified hiring post or alumni background. Second explain Constants with one plain-English example relevant to the role. Both groups place “Constants People Search” under Artur’s title with the direct People Search URL tagged with the tracker contact ID. A invites a reply. B adds a direct Cal.com link in its CTA. Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
 
 
 Use first-person plural for the team (we, our, us), with Artur's individual signature. Follow the greeting with three short paragraphs: the recipient's sourcing situation, a plain-English example tailored to their search and what they get back, then the assigned CTA. Use clickable anchor text in B. Use the alumni greeting only with verified education. Check the previous sending day's drafts and vary the opening, question and search example while preserving factual claims and the assigned CTA across days.
@@ -69,7 +74,7 @@ Read first, every time:
 
 ## Steps (per batch)
 1. **Read the rows** with Status `Qualified`: Tier, Template, Format, Princeton, Signal, Persona, ID.
-A links the product name in paragraph two to https://www.constants.io/people-search and invites a reply without a demo link. B uses one direct Cal.com booking link without a tracking redirect or parameters. Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
+Both groups place “Constants People Search” under Artur’s title with the direct People Search URL tagged with the tracker contact ID. A invites a reply. B adds a direct Cal.com link in its CTA. Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
 3. **Draft E1** from template × format, with the Princeton overlay if the row says Princeton. Fill every slot from the row; use the fallbacks; skip a row with a missing required slot.
 4. **Write the subject** (`copy-rules.md`, Subject lines): sentence case; says what the email is about (their role, or finding candidates faster); passes the self-check (clear? want to open? human? no promise?); never a bare company name; unique across the day; use the two recruiter E1 question styles above.
 5. **Run the tests** in `copy-rules.md` (swap, phone, claim, banned words, no em dashes). Then a humanize pass (`humanize-writing` or `humanizer`) that adds nothing.

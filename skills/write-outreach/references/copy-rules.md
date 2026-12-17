@@ -1,6 +1,6 @@
 # Copy rules
 
-For draft generation, follow the current write-outreach two-arm rule over older examples. End drafts at Artur’s signature. Check A/B link counts (0/1).
+For draft generation, follow the current write-outreach two-arm rule over older examples. After Artur’s signature include the product link, configured postal address and a reply-to-opt-out line. Check A/B product and booking links.
 
 
 These rules came from reading 10+ published cold-email skill sets (see the README's credits) and keeping what most of them agree on. Where they disagree, the choice we made is noted. Every draft must pass the QA checklist at the end before it is sent or approved.
@@ -27,7 +27,7 @@ Rotate examples from Recruiter ICP according to what the recipient is trying to 
 Greeting on its own line (`Hi {{first_name}},`, or `Hi {{first_name}}, fellow Princeton alum here.` for Princeton alumni). Then:
 1. **Personal:** their signal, or a true line about their job. It doubles as the inbox preview text.
 2. **What Constants is and why it's better:** we're building Constants; you describe who you need in one sentence of plain English (with an example) and get the people with contact info, found by what they post and build. A tool they run themselves.
-A links the product name in paragraph two to https://www.constants.io/people-search and invites a reply without a demo link. B uses one direct Cal.com booking link without a tracking redirect or parameters. Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
+Both groups place “Constants People Search” under Artur’s title with the direct People Search URL tagged with the tracker contact ID. A invites a reply. B adds a direct Cal.com link in its CTA. Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
 
 Then the signature (`Best,` / `Artur Filipowicz` / `Co-founder & CPO, Constants`) and the footer (the physical address). Formats F1 to F3 (`templates.md`) arrange these three paragraphs differently.
 
@@ -61,7 +61,7 @@ Then the signature (`Best,` / `Artur Filipowicz` / `Co-founder & CPO, Constants`
 
 Artur's voice (his account): "we're building Constants". **Live search yes, promised results no**: "I'll find your next {{open_role}}", "I'll build that list", "you keep the shortlist" and result counts are banned.
 
-A links the product name in paragraph two to https://www.constants.io/people-search and invites a reply without a demo link. B uses one direct Cal.com booking link without a tracking redirect or parameters. Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
+Both groups place “Constants People Search” under Artur’s title with the direct People Search URL tagged with the tracker contact ID. A invites a reply. B adds a direct Cal.com link in its CTA. Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
 
 ## Subject lines
 
@@ -102,7 +102,7 @@ Use exactly two recruiter E1 subject styles: a short question about a broad role
 | Proof is specific and real (from config) | 10 |
 | One clear ask (link and/or live run) | 15 |
 | Within the length limit; reads on a phone | 10 |
-| No banned words, no em dashes, one People Search link in paragraph 2 for A or one direct demo link in paragraph 3 for B | 10 |
+| No banned words, no em dashes, a signature People Search link in both groups and a direct booking CTA in B | 10 |
 | Subject: sentence case, clear at a glance, worth opening, passes the self-check, unique today, paid off by line 1 | 10 |
 | Passes the swap, deletion and claim tests | 10 |
 

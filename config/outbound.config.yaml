@@ -43,7 +43,7 @@ sender:
     Artur Filipowicz
     Co-founder & CPO, Constants
   school: Princeton            # "fellow Princeton alum here" only for real Princeton alumni
-  physical_address: TODO       # required in every email footer (CAN-SPAM); a PO box or virtual mailbox works
+  physical_address: "653 Magnolia Dr, San Mateo, CA 94402"
   opt_out_line: "Not a fit? Just say so and I won't email again."
 
 audiences:                     # who we source, in this order (source-prospects/references/audiences.md)

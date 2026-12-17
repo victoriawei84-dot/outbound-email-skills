@@ -20,7 +20,7 @@ Before assigning times, read queued sends in both Gmail Scheduled folders and th
 For approved messages use Gmail Schedule send within the existing recipient-local weekday window, converting to the timezone displayed by Gmail. Reconcile replies, opt-outs and bookings across both inboxes first. Check the Scheduled folder for an existing copy before scheduling; verify recipient, date/time and mailbox there afterward, then record Scheduled and the timestamp in Email contact list. Mark Sent only after the message appears in Sent. Cancel any queued follow-up for a reply, opt-out or booking. If scheduling is unavailable, retain the draft and report it.
 
 
-For draft generation, follow the current write-outreach two-arm rule over older examples. End drafts at Artur’s signature. Check A/B link counts (0/1).
+For draft generation, follow the current write-outreach two-arm rule over older examples. After Artur’s signature include the product link, configured postal address and a reply-to-opt-out line. Check A/B product and booking links.
 
 
 ## Constants workspace
@@ -88,7 +88,7 @@ Log each pause in the tracker's Runs tab with the date and reason.
 
 ## 6. Content rules
 - Plain text. No images, attachments or HTML templates.
-A links the product name in paragraph two to https://www.constants.io/people-search and invites a reply without a demo link. B uses one direct Cal.com booking link without a tracking redirect or parameters. Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
+Both groups place “Constants People Search” under Artur’s title with the direct People Search URL tagged with the tracker contact ID. A invites a reply. B adds a direct Cal.com link in its CTA. Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
 - **No identical bodies:** formats rotate, wordings rotate, and every E1 has a personal first line. No single body text more than once a day.
 - **Subjects:** sentence case, clear about what the email is, never the same subject twice in a day, never a bare company name; no "free", `$ % !`, numbers, first names, fake "re:" (rules in `write-outreach/references/copy-rules.md`). "Free to try" appears once in the body only.
 - No unfilled merge fields: a row with a missing required variable is skipped.
@@ -104,7 +104,7 @@ A links the product name in paragraph two to https://www.constants.io/people-sea
 - [ ] Today's ramp limit from `send_plan.py`; window 9–2 recipient time, weekdays
 - [ ] Emails verified within 30 days; no Invalid; catch-alls in their own small batch
 - [ ] Deduped against the email tracker, Artur's tracker, the CRM sheet, users and do-not-contact
-- [ ] Formats rotated; no identical bodies; A has one People Search link in paragraph two; B has one direct Cal.com booking link; signature has Artur's full name and title
+- [ ] Formats rotated; no identical bodies; Both have a signature People Search link, and B has a direct Cal.com booking CTA; signature has Artur's full name and title
 - [ ] Stop on reply on; demo-booked and signup stops wired (or the daily check scheduled)
 - [ ] Verify the footer (physical address) and shared suppression check.
 - [ ] The user approved this batch (T2) or each email (T1) in chat
