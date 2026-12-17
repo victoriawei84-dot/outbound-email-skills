@@ -5,6 +5,10 @@ description: Write the cold emails for Constants mass email outbound. Builds eac
 
 # Write outreach
 
+## Vary sourcing subjects and openings
+
+Rotate role questions with plain-English sourcing-efficiency questions. Use “Want to find controls engineers faster?” or “Spend less time sourcing auditors?” when the body shows how Constants can help narrow that search. A broader efficiency question can fit when a role-specific subject would feel forced. Vary the opening naturally: “I saw your post,” “I came across your opening,” or “Your search caught my eye.” Preserve the verified source and the detail that makes the message personal.
+
 ## Golden rule for outreach copy
 
 Every first email must give the recipient a concrete reason to use Constants for their current search. Name what Constants helps them find or do, what makes that useful for this role, and why it is worth a reply, a search, or a demo. For example, explain how a candidate’s public work can reveal specific experience a title does not show. Tie the reason to a detail supported by the hiring post or brief.
