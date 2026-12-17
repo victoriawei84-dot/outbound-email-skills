@@ -21,6 +21,8 @@ Use the closest supported angle. When multiple fit, choose the one tied to the m
 
 Before approving a draft, check that the opener could only plausibly go to someone with this brief, paragraph two explains what Constants helps them find or do, and the close gives them one clear next step. In A, invite a reply. In B, offer the direct demo link. If there is a suggested query, offer to run that search live.
 
+When the free-search format fits, explain the specific ability first, then give the reader a search they can try. For a niche sales hire, name the buyer experience Constants can find and follow with a query that makes that distinction tangible. End with an offer to show the search in a demo. Preserve wording the user has approved and use the three-line target while drafting.
+
 ## Optional search example and demo invitation
 
 For selected demo-led A or B emails, offer a concrete search the recipient can try for free and say what it will help them find. Keep paragraph two within three desktop Gmail lines. Tie the close to running the same search live. In A, ask for a reply. In B, offer the direct booking link as an option, for example “You can also book a quick demo, and I’ll run the search with you.” Vary the wording and use this format only where the example strengthens the email.
