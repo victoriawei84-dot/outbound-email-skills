@@ -38,6 +38,8 @@ Standardize the signature with Artur’s name and title, a “Website: www.const
 
 
 
+Rotate short first-person closes. For A, try “Just reply and I’ll show you how it works,” “Reply and I’ll help you find the right people,” or “Reply and I’ll show you around.” For B, pair the direct booking link with a short offer such as “I’ll walk you through it” or “I can help you find the right people.” Keep the reply or booking action clear and leave candidate specifics in the body.
+
 Close A with a direct invitation to reply and an offer to show how it works. Write the reply invitation in Artur’s first-person singular voice (I, me, my). Keep the close short and vary the phrasing across drafts. Leave role details and the product name in the preceding paragraphs.
 Close B with “Interested?” followed by a direct Cal.com booking invitation. Use Artur’s first-person singular voice and vary the short demo offer.
 
