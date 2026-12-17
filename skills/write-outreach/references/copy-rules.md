@@ -25,7 +25,7 @@ When the free-search format fits, explain the specific ability first, then give 
 
 ### Direct search format
 
-“Search ‘[role + specific experience]’ for free in Constants to find candidates with [the relevant experience].” For John: “Search ‘AEs who’ve sold investor relations software to PE or private credit firms’ for free in Constants to find candidates with that exact sales experience.” A can close with “Interested? Just reply and I will walk you through it.” B offers the direct demo link as an option. Use this format selectively and rotate it with the other product angles.
+Lead with what Constants does for this hire, then offer the free query. For John: “Constants helps you find specialized sales talent based on who they’ve sold to, beyond their job titles. Search ‘AEs who’ve sold investor relations software to PE or private credit firms’ for free.” A can close with “Interested? Just reply and I will walk you through it.” B offers the direct demo link as an option. Use this format selectively and rotate it with the other product angles.
 
 ### John’s account executive example
 
