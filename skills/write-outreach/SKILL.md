@@ -11,6 +11,9 @@ In paragraph two explain one relevant benefit before giving a plain-English sear
 
 ## Current operating rule
 
+Open by naming where the hiring signal came from and what the person posted. When the tracker has the recipient’s hiring post, use a natural attribution such as “I saw your post about the Boston HRBP contract.” Describe the specific sourcing obstacle and the public evidence that would help resolve it, such as a candidate’s own post describing a migration they completed. Mention LinkedIn, X or Reddit when the platform explains where useful evidence can surface. Add a short plain-English query only when it makes the benefit easier to picture. Use the Boolean-search angle when a detailed brief makes it relevant. Vary the approach by role and evidence.
+
+
 Lead with the verified hiring post and give every E1 one concrete reason to choose Constants over manual LinkedIn sourcing. For a specialist vacancy, explain how looking for evidence of the work uncovers candidates a title filter can miss. For candidate outreach, explain how recent relevant posts can identify people open to a conversation or give the recruiter a stronger opening line. Use one relevant example of work, a public project or a recent self-authored post that can surface specialized candidates a title search might miss. For response relevance, explain how that evidence gives the recruiter a concrete opener. Avoid promising higher reply rates. Use a result list or one or two examples only if a search was run and the results were verified. For a clean A/B test, use comparable openings and product paragraphs in each arm and vary the closing CTA.
 
 After explaining the benefit, say briefly that Constants finds candidates and the recruiter chooses whom to contact and sends the outreach. Vary that wording.
@@ -27,7 +30,7 @@ Close B with “Interested?” followed by a direct Cal.com booking invitation. 
 
 For A use the direct People Search URL with ?r=<tracker contact ID>. Verify visits in PostHog project 604824 under Pageview → Current URL by exact r parameter and landing path. Exclude internal test IDs and deduplicate by contact. Keep B on the direct Cal.com booking URL.
 
-Open paragraph two by explaining what Constants does in language that fits the recipient’s search, then give the example. Vary that opening across both groups. Put the People Search link beneath Artur’s title in both groups.
+Open paragraph two by explaining what Constants does in language that fits the recipient’s search, then give an example if it makes the benefit clearer. Vary that opening across both groups. Put the People Search link beneath Artur’s title in both groups.
 
 For a two-inbox draft batch, take eligible contacts in sheet order, skip missing work emails, and alternate senders until each has its requested count. Use exactly two recruiter E1 subject styles: a short question about a broad role (Hiring a data engineer?) or a short question about making sourcing easier (Spend less time sourcing?). Use plain sentence case and end with a question mark. Keep cities, tool stacks, paired skills, industry experience and other search criteria in the body. Choose the sourcing question when the opening is unverified. Keep verified alumni context in the greeting.
 
