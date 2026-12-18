@@ -21,6 +21,23 @@ Before saving each draft, check that the recipient can tell what Constants does,
 
 ## Rotate product paragraph formats across the batch
 
+Keep the three-paragraph structure: a verified hiring signal and optional question, what People Search helps with and why it matters, and one short A or B close. Choose one primary benefit per recipient and combine it with an optional example or practical payoff. Rotate leads, evidence, and payoffs across the batch. Use beyond-title language when job titles hide relevant experience. Keep the CTA independent of the benefit so both arms have comparable copy.
+
+| Format | When to use it | Example |
+| --- | --- | --- |
+| Role plus a natural question | A verified opening, team build, repeat posting, or difficult requirement | I saw your post about the mobile hydraulics search. How’s it going? |
+| Specialist experience | Product, buyer, sector, or years of experience matter | Constants People Search can help you find salespeople by what they’ve sold and who they’ve sold to, so you can spend more time speaking with people who know the market. |
+| Public work, projects, or portfolios | An engineer’s shipped product or a designer’s portfolio helps assess fit | Constants People Search helps you find engineers through products they’ve publicly shared, so you can assess hands-on experience before reaching out. |
+| Cross-platform evidence | Useful evidence may appear on LinkedIn, X, or Reddit | Constants People Search can surface relevant public posts across LinkedIn, X, and Reddit, so you can see what people have shared about their work. |
+| Availability signal | Recent self-authored posts are relevant to the search | Constants People Search can help you find engineers who posted this month that they’re open to a new role. |
+| Plain-English brief | Several must-haves are cumbersome to express as Boolean | Describe the role in plain English in Constants People Search and review why each candidate fits the brief. |
+| Short search example | A concrete query makes the benefit easier to picture | For example, search for “AEs who’ve sold investor relations software to private credit firms.” |
+| More relevant outreach | A project or post gives the recruiter a specific opener | Constants People Search can give you a project to mention when you reach out, so your opener has something concrete to build on. |
+| Recruiter controls outreach | It’s useful to clarify who chooses and contacts candidates | Constants People Search helps build the shortlist. You decide who to contact. |
+| Seat renewal or tool evaluation | The recipient publicly raised the issue | Saw your post about the renewal. Would it help to compare results on one client search? |
+| A, reply | Assigned reply CTA | Interested? Just reply and I’ll walk you through it. |
+| B, direct demo | Assigned booking CTA | Interested? Book a quick demo and I’ll show you how it works. |
+
 Choose the angle that fits the verified hiring brief. Lead with a concrete benefit and optionally illustrate it with a short search query. Vary the angle across recipients and keep paragraph two within three desktop Gmail lines.
 
 Use a result claim such as “find candidates with that exact experience” only after running the query and checking that relevant candidates actually came back. If the search has not been run or the results do not support the claim, omit the result sentence. A clearly illustrative query can remain when useful.
@@ -33,7 +50,7 @@ Lead with the benefit, then use a short search query as an illustration when it 
 
 Keep paragraph two within three lines at the standard desktop Gmail compose width. Aim for about 25 to 30 words. In every email, explain the specific problem Constants helps solve and why that matters for this search. Name the evidence Constants can surface and how the recruiter can use it. Drop the example query first if the paragraph runs long. Use “by what they’ve posted about building, not by title” when the role calls for verified hands-on experience.
 
-Before drafting each email, ask what the recipient is trying to accomplish and what evidence would make Constants worth trying. Pick the strongest reason for that person: find specialized candidates through work they have publicly described, discover candidates through relevant posts across platforms, or use a recent post or project to write an opener candidates have a reason to answer. Explain the concrete link between their problem, what Constants surfaces, and what they can do next. Avoid unsupported claims about higher reply rates or complete coverage. Use a natural-language example when it clarifies the benefit. Rotate the reasoning across recipients and use the title-search angle only when the role calls for it.
+Before drafting each email, ask what the recipient is trying to accomplish and what evidence would make Constants worth trying. Pick the strongest reason for that person: find specialized candidates through work they have publicly described, discover candidates through relevant posts across platforms, or use a recent post or project to write an opener candidates have a reason to answer. Explain the concrete link between their problem, what Constants surfaces, and what they can do next. Avoid unsupported claims about higher reply rates or complete coverage. Use a natural-language example when it clarifies the benefit. Rotate the reasoning across recipients and choose the sourcing benefit that best fits their brief.
 
 ## Describe what makes People Search useful
 
