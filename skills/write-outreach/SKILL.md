@@ -155,3 +155,8 @@ For T1: each draft, its subject, its reason, its signal link. For T2: the batch 
 | [copy-rules.md](references/copy-rules.md) | Structure, subjects, banned words, tests, QA |
 | [personalization.md](references/personalization.md) | Where the first line comes from, and what never to use |
 | [results.md](references/results.md) | What we count and how to call a winner |
+
+
+## Industry, experience and contact details
+
+Choose a benefit the recipient can picture using. Show how industry and hands-on experience narrow a broad title to specialized candidates. When useful, explain that enriched profiles bring work history and a work email, when available, into the same search so the recruiter can decide whom to contact without a second lookup. Use everyday language and skip API jargon. Ground requirements in the hiring post. Without one, use the recipient’s business and make any example conditional. Choose only the details that earn their space in three lines. A invites a reply; B offers a direct demo.
