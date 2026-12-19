@@ -21,7 +21,7 @@ Take Qualified rows in sheet order. Check the signal, persona, tier, template, f
 
 ## Choose an angle
 
-Before each draft, consider F1 (a documented sourcing pain), F2 (one natural question grounded in their work) and F3 (a concrete example supported by the brief). Pick the strongest fit; use F2 when only their business is known. Then choose one benefit from the table and apply the assigned CTA. Cover F1 pain, F2 question and F3 example roughly evenly within each template when the evidence allows. Compare with the previous sending day. Keep every subject and body distinct.
+Before each draft, consider F1 (a documented sourcing pain), F2 (one natural question grounded in their work) and F3 (a concrete example supported by the brief). Choose F3 when the hiring post clearly states the experience required. Invite the reader to try a search using the post’s own criteria. Skip questions the post already answers and check every qualifier against the source before saving. Use F2 when only the recipient’s business is known. Then choose one benefit from the table and apply the assigned CTA. Cover F1 pain, F2 question and F3 example roughly evenly within each template when the evidence allows. Compare with the previous sending day. Keep every subject and body distinct.
 
 | Format | When to use it | Example |
 | --- | --- | --- |
@@ -31,14 +31,14 @@ Before each draft, consider F1 (a documented sourcing pain), F2 (one natural que
 | Cross-platform evidence | Useful evidence may appear on LinkedIn, X, or Reddit | Constants People Search can surface relevant public posts across LinkedIn, X, and Reddit, so you can see what people have shared about their work. |
 | Availability signal | Recent self-authored posts are relevant to the search | Constants People Search can help you find engineers who posted this month that they’re open to a new role. |
 | Plain-English brief | Several must-haves are cumbersome to express as Boolean | Describe the role in plain English in Constants People Search and review why each candidate fits the brief. |
-| Short search example | A concrete query makes the benefit easier to picture | For example, search for “AEs who’ve sold investor relations software to private credit firms.” |
+| F3 search example (John) | His post asks for an AE who has sold investor relations software. It specifies no buyer segment. | With Constants, you can narrow your search by what someone’s actually sold. Try “account executives who’ve sold investor relations software” for free to find people with that sales experience. |
 | More relevant outreach | A project or post gives the recruiter a specific opener | Constants People Search can give you a project to mention when you reach out, so your opener has something concrete to build on. |
 | Recruiter controls outreach | It’s useful to clarify who chooses and contacts candidates | Constants People Search helps build the shortlist. You decide who to contact. |
 | Seat renewal or tool evaluation | The recipient publicly raised the issue | Saw your post about the renewal. Would it help to compare results on one client search? |
 | A, reply | Assigned reply CTA | Interested? Just reply and I’ll walk you through it. |
 | B, direct demo | Assigned booking CTA | Interested? Book a quick demo and I’ll show you how it works. |
 
-Use a recent self-authored post for availability, a public project for hands-on experience, or enriched work history and a work email **when available** to save a second lookup. Mention a seat renewal, persistent vacancy, applicant overload or unanswered outreach only when documented. Avoid promises about reply rates, savings, coverage or exact matches. Claim particular results only after running the search and verifying them. An illustrative query explains the product; the close invites the demo.
+Use a recent self-authored post for availability, a public project for hands-on experience, or enriched work history and a work email **when available** to save a second lookup. Mention a seat renewal, persistent vacancy, applicant overload or unanswered outreach only when documented. Avoid promises about reply rates, savings, coverage or exact matches. Claim particular results only after running the search and verifying them. For F3, keep the trial invitation in the product paragraph and offer a live walkthrough as an optional next step in the assigned A/B close.
 
 ## Signature and review
 
