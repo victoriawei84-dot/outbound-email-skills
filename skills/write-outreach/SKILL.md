@@ -5,6 +5,13 @@ description: Draft and review personalized Constants recruiter outreach, rotate 
 
 # Write outreach
 
+## First-touch candidate evidence and CTA (current)
+
+For each verified vacancy, attempt a candidate search against the author's stated requirements within the sourcing and credit limits. Include one to five distinct real candidates when supported. Link each name to a public profile and give one short, evidence-based reason for fit. Partial matches may be described accurately. Never pad a list or imply an unverified qualification. Use an Arabic numeral equal to the actual count and alternate profiles/candidates by sender. If no defensible candidate is found, use the existing personalized benefit-led format without a list or count.
+
+This CTA assignment overrides earlier reply-first examples throughout the skill. A invites the reader to sign up for free using https://www.constants.io/signup?next=/people-search/app&r=CONTACT_ID with that recipient's exact tracker ID. B uses the direct https://cal.com/artur-filipowicz-v5qdgn/meet booking link. Keep one closing action, the Constants signature and opt-out. Apply either assigned arm even when the search yields no candidate. Record the planned CTA and draft in the tracker. Leave sent fields empty until confirmed sent.
+
+
 ## Before drafting
 
 Use the verified Constants Outbound workspace under victoria@constants.io. Follow the workspace identity checks in AGENTS.md on first access and after any connection change. Read `config/outbound.config.yaml` for approved facts, sender and destinations. If the physical address, landing pages or tracker URL is TODO, flag it and keep the batch in draft.
