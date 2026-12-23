@@ -7,9 +7,11 @@ description: Build the email list with Constants. Recruiters who posted a hiring
 
 ## Yesterday-first outreach sequence
 
+Within each posting-date cohort, search and queue North America–based recipients first, then cover the remaining eligible posters. Use the recipient’s verified work location; a vacancy or client location alone is insufficient. Apply the same preference to inventory backfill. This geographic priority supersedes older US-only wording below.
+
 On each requested recruiter outreach run, search the full previous UTC calendar day for recruiters and headhunters who personally published a relevant English LinkedIn hiring post. Prioritize agencies and independent recruiters and exclude very large employers. This pass takes precedence over inventory-first and gap-only sourcing below. Page through the available results even when inventory or the batch target is already full. Verify the author, opening and post date, keep the original URL, and deduplicate against both trackers before enriching work emails. If a credit limit or provider limit interrupts the search, record the cursor and mark coverage incomplete.
 
-Assign every discovered eligible poster to the first-touch queue once. For approved sending, use yesterday’s queue first. Only if it falls short, fill the remaining slots from eligible unsent tracker contacts or earlier posting dates, newest first. Carry overflow ahead of older inventory. Record sent, queued, missing-email and excluded outcomes so every discovered poster is accounted for. Reconcile actual sends before marking Sent. Existing suppression, approval and mailbox limits apply. This sequence runs on request and does not create a scheduled task.
+Assign every discovered eligible poster to the first-touch queue once. For approved sending, use yesterday’s queue first. Only if it falls short, fill the remaining slots from eligible unsent tracker contacts or earlier posting dates, newest first. Carry overflow ahead of older inventory. Record sent, queued, missing-email and excluded outcomes so every discovered poster is accounted for. Reconcile actual sends before marking Sent. Existing suppression, approval and mailbox limits apply. Run this sequence for daily draft preparation and on request.
 
 
 ## Current operating rule

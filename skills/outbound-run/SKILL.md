@@ -5,11 +5,15 @@ description: Start here. Runs the Constants email outbound end to end (source wi
 
 # Outbound run (orchestrator)
 
+## Daily draft preparation
+
+Daily draft preparation (18:00 Asia/Shanghai). Run outbound-run, source-prospects and write-outreach. Verify victoria@constants.io / Constants Outbound on the search route. Search yesterday's English LinkedIn hiring posts, prioritizing North America, then backfill from eligible inventory. Deduplicate against both trackers and both mailboxes' Sent and Drafts. December 24–27, 2026: only source, deduplicate, enrich and add prospects to the outreach list. Pause all drafting, including follow-ups. Resume on December 28. Per-mailbox first-touch draft caps by Shanghai date: 15 on December 28–29, 20 on December 30–31, and 25 from January 1, 2027. Count drafts already prepared that day. Seek 1–5 real candidates per brief. Describe Constants as an AI people search tool. Separately review due or overdue proposed follow-up dates, rolling non-working dates forward to the next business day. Draft once in the original sent thread only after checking replies, opt-outs, bounces, existing follow-ups and recorded bookings. If eligibility is uncertain, hold. Include 1–2 verified matches or ask which role to test. Use Gmail API. Save drafts only; never send or schedule. Update the tracker and round record with Shanghai timestamp, draft/thread IDs, status and shortfalls. Resume partial runs without duplicates.
+
 ## Yesterday-first outreach sequence
 
 On each requested recruiter outreach run, search the full previous UTC calendar day for recruiters and headhunters who personally published a relevant English LinkedIn hiring post. Prioritize agencies and independent recruiters and exclude very large employers. This pass takes precedence over inventory-first and gap-only sourcing below. Page through the available results even when inventory or the batch target is already full. Verify the author, opening and post date, keep the original URL, and deduplicate against both trackers before enriching work emails. If a credit limit or provider limit interrupts the search, record the cursor and mark coverage incomplete.
 
-Assign every discovered eligible poster to the first-touch queue once. For approved sending, use yesterday’s queue first. Only if it falls short, fill the remaining slots from eligible unsent tracker contacts or earlier posting dates, newest first. Carry overflow ahead of older inventory. Record sent, queued, missing-email and excluded outcomes so every discovered poster is accounted for. Reconcile actual sends before marking Sent. Existing suppression, approval and mailbox limits apply. This sequence runs on request and does not create a scheduled task.
+Assign every discovered eligible poster to the first-touch queue once. For approved sending, use yesterday’s queue first. Only if it falls short, fill the remaining slots from eligible unsent tracker contacts or earlier posting dates, newest first. Carry overflow ahead of older inventory. Record sent, queued, missing-email and excluded outcomes so every discovered poster is accounted for. Reconcile actual sends before marking Sent. Existing suppression, approval and mailbox limits apply. Run this sequence for daily draft preparation and on request.
 
 
 ## Pre-send demo check
