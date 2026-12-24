@@ -5,6 +5,16 @@ description: Build the email list with Constants. Recruiters who posted a hiring
 
 # Source prospects (Constants → email tracker)
 
+## Six-week boutique agency pilot
+
+Use this campaign-specific search ahead of the broader recruiter, alumni and BD cohorts below. Start with yesterday's posts, then cover the preceding 14 days total, newest first. Apply the same gates to inventory.
+
+Search prompt: Find North America-based boutique search firms with 2–15 people specializing in AI and software engineering. Find an original English LinkedIn post from the past 14 days by a named team member actively recruiting for a client's senior, staff or founding AI engineering role. Quote one hard-to-screen requirement from the brief (for example production LLM evaluations, agent infrastructure or inference optimization). Find separate evidence of multiple technical mandates or sustained recruiting for AI startups. Return the original dated post, author, agency domain, location and headcount evidence, repeat-demand evidence and one founder or owner. Prefer owners who personally source. Distinguish the poster from the buyer.
+
+Verify all gates before enrichment. A broad 11–50 employee band alone cannot establish 15 or fewer. Hold uncertain firms for verification. Deduplicate by agency domain and aliases, then person across both trackers and both mailboxes. One decision-maker per agency initially. If short, report the shortfall; never fill the pilot with unrelated inventory.
+
+Week one: separate eligible reactivations from the cumulative goal of 30 new qualified firms. Test five distinct real briefs internally. For each, aim for three sample candidates, one source-backed fit sentence and an explicit remaining hard condition to confirm per person. Record match quality, duplicates, elapsed time and credits. Do not promise two more profiles unless already verified. Track which candidates recruiters would contact and whether the agency returns with a second real brief. Price and delivery terms remain hypotheses, not standing offers.
+
 ## Yesterday-first outreach sequence
 
 From December 28, 2026, within each date and geography tier, prioritize authors who explicitly say a role is still open, invite candidate referrals for it, or have posted the same vacancy again. Record the dated post and the words supporting the signal; for a repeat, verify both dated posts refer to the same opening. A generic hiring announcement alone does not establish ongoing need.
