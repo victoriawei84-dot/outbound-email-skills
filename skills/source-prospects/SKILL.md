@@ -7,6 +7,8 @@ description: Build the email list with Constants. Recruiters who posted a hiring
 
 ## Yesterday-first outreach sequence
 
+From December 28, 2026, within each date and geography tier, prioritize authors who explicitly say a role is still open, invite candidate referrals for it, or have posted the same vacancy again. Record the dated post and the words supporting the signal; for a repeat, verify both dated posts refer to the same opening. A generic hiring announcement alone does not establish ongoing need.
+
 Within each posting-date cohort, search and queue North America–based recipients first, then cover the remaining eligible posters. Use the recipient’s verified work location; a vacancy or client location alone is insufficient. Apply the same preference to inventory backfill. This geographic priority supersedes older US-only wording below.
 
 On each requested recruiter outreach run, search the full previous UTC calendar day for recruiters and headhunters who personally published a relevant English LinkedIn hiring post. Prioritize agencies and independent recruiters and exclude very large employers. This pass takes precedence over inventory-first and gap-only sourcing below. Page through the available results even when inventory or the batch target is already full. Verify the author, opening and post date, keep the original URL, and deduplicate against both trackers before enriching work emails. If a credit limit or provider limit interrupts the search, record the cursor and mark coverage incomplete.
