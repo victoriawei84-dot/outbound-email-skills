@@ -17,7 +17,7 @@ I saw that [Agency] recruits for [verified specialty]. I know how much time it c
 
 We built Constants, an AI people search tool, to help you find candidates with the specific experience or credentials your role requires. It surfaces relevant projects and recent posts they’ve shared on LinkedIn or X. You can also enrich candidate profiles with work email addresses when available.
 
-Choose one closing. Signup: “Sign up for free to find dozens of candidates for your next shortlist. Let me know if you have any questions.” Reply: “Interested? Reply with a role you’re working on, and I’ll run a live search with you.” Vary the wording naturally. The reply arm has no signup or booking link in the body; retain the tagged recruiting signature.
+Choose one closing. Signup: “Sign up for free to find dozens of candidates for your next shortlist. Let me know if you have any questions.” Reply: “Reply to this email and I can run a live search with you for any role you’re currently working on.” Vary the wording naturally. The reply arm has no signup or booking link in the body; retain the tagged recruiting signature.
 
 **Recent hiring post.** Subject: [N] candidates for your [role] search
 
