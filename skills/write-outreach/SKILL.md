@@ -15,7 +15,7 @@ Hi [Name],
 
 I saw that [Agency] recruits for [verified specialty]. I know how much time it can take to figure out whether someone has the hands-on experience your client needs.
 
-We built Constants, an AI people search tool, to make that part easier. You can search for people with the experience your client needs and look up their work emails in the same place.
+We built Constants, an AI people search tool, to help you find candidates with the specific experience or credentials your role requires. It surfaces relevant projects and recent posts they’ve shared on LinkedIn or X. You can also enrich candidate profiles with work email addresses when available.
 
 Sign up for free to find dozens of candidates for your next shortlist. Let me know if you have any questions.
 
