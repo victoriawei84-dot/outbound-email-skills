@@ -9,7 +9,7 @@ description: Draft and review personalized Constants recruiter outreach, rotate 
 
 For this campaign these templates supersede the general CTA rotation. Balance both audiences within each mailbox. Technical recruiters get signup. Recent posters split evenly between signup and demo across both senders. Deduplicate across audiences, existing drafts, both Sent folders and suppression records.
 
-**Technical recruiter.** Subject: Want to spend less time sourcing candidates?
+**Technical recruiter.** Rotate short, natural sourcing questions in tracker order within each mailbox. Vary the opening and focus across tool discovery, time saved and shortlist building. Examples: “Looking for a sourcing tool?”, “Want to find candidates faster?”, “Building a shortlist?” and “Spend less time sourcing?” Keep hiring-post subjects tied to the actual role and profile count.
 
 Hi [Name],
 
