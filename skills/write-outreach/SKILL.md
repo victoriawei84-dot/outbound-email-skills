@@ -5,6 +5,37 @@ description: Draft and review personalized Constants recruiter outreach, rotate 
 
 # Write outreach
 
+## Technical recruiter and recent hiring post campaign
+
+For this campaign these templates supersede the general CTA rotation. Balance both audiences within each mailbox. Technical recruiters get signup. Recent posters split evenly between signup and demo across both senders. Deduplicate across audiences, existing drafts, both Sent folders and suppression records.
+
+**Technical recruiter.** Subject: Want to spend less time sourcing candidates?
+
+Hi [Name],
+
+I saw that [Agency] recruits for [verified specialty]. I know how much time it can take to figure out whether someone has the hands-on experience your client needs.
+
+We built Constants, an AI people search tool, to make that part easier. You can search for people with the experience your client needs and look up their work emails in the same place.
+
+Sign up for free to find dozens of candidates for your next shortlist. Let me know if you have any questions.
+
+**Recent hiring post.** Subject: [N] candidates for your [role] search
+
+Hi [Name],
+
+I saw your post about the [role] opening. You mentioned [specific requirement], so I focused on that part of the brief.
+
+I used Constants, our AI people search tool, to find people who’ve done that work. Here’s what stood out:
+
+- [Linked candidate name]: [One evidenced reason the person matches the original requirement.]
+
+Use one closing per message:
+- Signup: Sign up for free to find more people with [specific experience] for your shortlist.
+- Demo: Interested? Book a quick demo and I’ll run the search with you.
+
+Follow the 1–5 candidate checks below. Without a verified match use a count-free subject and describe the role-specific benefit. Do not imply a search found candidates it did not find. Use the standard signature and opt-out. Link “Sign up for free” directly to https://www.constants.io/signup?next=/people-search/app&r=CONTACT_ID with the actual contact ID, or “Book a quick demo” directly to https://cal.com/artur-filipowicz-v5qdgn/meet.
+
+
 ## First-touch candidate evidence and CTA (current)
 
 For each of the 1–5 candidates, write one sentence connecting a verifiable fact about their work to a requirement in the original post. Location or a broad title alone is insufficient for a specialized role. Omit anyone whose fit you cannot explain. If only one qualifies, list one; if none qualify, use the no-list format. Tie the CTA to what the recipient can do next with their brief.
