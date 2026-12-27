@@ -33,7 +33,7 @@ Use one closing per message:
 - Signup: Sign up for free to find more people with [specific experience] for your shortlist.
 - Demo: Interested? Book a quick demo and I’ll run the search with you.
 
-Follow the 1–5 candidate checks below. Without a verified match use a count-free subject and describe the role-specific benefit. Do not imply a search found candidates it did not find. Use the standard signature and opt-out. Link “Sign up for free” directly to https://www.constants.io/signup?next=/people-search/app&r=CONTACT_ID with the actual contact ID, or “Book a quick demo” directly to https://cal.com/artur-filipowicz-v5qdgn/meet.
+Follow the 1–5 candidate checks below. Without a verified match use a count-free subject and describe the role-specific benefit. Do not imply a search found candidates it did not find. Use the standard signature and opt-out. For both audiences the signature website label is “Constants for Recruiters”. Link it directly to https://www.constants.io/use-cases/recruiting?r=CONTACT_ID using the recipient’s actual tracker ID. This overrides older signature website examples. Link “Sign up for free” directly to https://www.constants.io/signup?next=/people-search/app&r=CONTACT_ID with the actual contact ID, or “Book a quick demo” directly to https://cal.com/artur-filipowicz-v5qdgn/meet.
 
 
 ## First-touch candidate evidence and CTA (current)
