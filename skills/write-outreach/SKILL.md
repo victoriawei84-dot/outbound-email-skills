@@ -7,7 +7,7 @@ description: Draft and review personalized Constants recruiter outreach, rotate 
 
 ## Technical recruiter and recent hiring post campaign
 
-For this campaign these templates supersede the general CTA rotation. Balance both audiences within each mailbox. Technical recruiters get signup. Recent posters split evenly between signup and demo across both senders. Deduplicate across audiences, existing drafts, both Sent folders and suppression records.
+For this campaign these templates supersede the general CTA rotation. Balance both audiences within each mailbox. Split technical recruiters evenly between signup and reply for a live search. Alternate assignments in tracker order within each mailbox and reverse the starting arm in the second mailbox. Recent posters split evenly between signup and demo across both senders. Deduplicate across audiences, existing drafts, both Sent folders and suppression records.
 
 **Technical recruiter.** Rotate short, natural sourcing questions in tracker order within each mailbox. Vary the opening and focus across tool discovery, time saved and shortlist building. Examples: “Looking for a sourcing tool?”, “Want to find candidates faster?”, “Building a shortlist?” and “Spend less time sourcing?” Keep hiring-post subjects tied to the actual role and profile count.
 
@@ -17,7 +17,7 @@ I saw that [Agency] recruits for [verified specialty]. I know how much time it c
 
 We built Constants, an AI people search tool, to help you find candidates with the specific experience or credentials your role requires. It surfaces relevant projects and recent posts they’ve shared on LinkedIn or X. You can also enrich candidate profiles with work email addresses when available.
 
-Sign up for free to find dozens of candidates for your next shortlist. Let me know if you have any questions.
+Choose one closing. Signup: “Sign up for free to find dozens of candidates for your next shortlist. Let me know if you have any questions.” Reply: “Interested? Reply with a role you’re working on, and I’ll run a live search with you.” Vary the wording naturally. The reply arm has no signup or booking link in the body; retain the tagged recruiting signature.
 
 **Recent hiring post.** Subject: [N] candidates for your [role] search
 
