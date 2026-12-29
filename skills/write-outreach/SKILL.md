@@ -9,15 +9,7 @@ description: Draft and review personalized Constants recruiter outreach, rotate 
 
 For this campaign these templates supersede the general CTA rotation. Balance both audiences within each mailbox. Split technical recruiters evenly between signup and reply for a live search. Alternate assignments in tracker order within each mailbox and reverse the starting arm in the second mailbox. Recent posters split evenly between signup and demo across both senders. Deduplicate across audiences, existing drafts, both Sent folders and suppression records.
 
-**Technical recruiter.** Rotate short, natural sourcing questions in tracker order within each mailbox. Vary the opening and focus across tool discovery, time saved and shortlist building. Examples: “Looking for a sourcing tool?”, “Want to find candidates faster?”, “Building a shortlist?” and “Spend less time sourcing?” Keep hiring-post subjects tied to the actual role and profile count.
-
-Hi [Name],
-
-I saw that [Agency] recruits for [verified specialty]. I know how much time it can take to figure out whether someone has the hands-on experience your client needs.
-
-We built Constants, an AI people search tool, to help you find candidates with the specific experience or credentials your role requires. It surfaces relevant projects and recent posts they’ve shared on LinkedIn or X. You can also enrich candidate profiles with work email addresses when available.
-
-Choose one closing. Signup: “Sign up for free to find dozens of candidates for your next shortlist. Let me know if you have any questions.” Reply: “Reply to this email and I can run a live search with you for any role you’re currently working on.” Vary the wording naturally. The reply arm has no signup or booking link in the body; retain the tagged recruiting signature.
+**Technical recruiter.** Use the [approved technical recruiter first email](references/templates.md#technical-recruiter-first-email) verbatim. End the opening statement after the company name. Substitute the recipient fields and assigned closing, and retain the tracked recruiting signature.
 
 **Recent hiring post.** Subject: [N] candidates for your [role] search
 

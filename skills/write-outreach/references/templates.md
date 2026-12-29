@@ -1,5 +1,29 @@
 # Email templates, formats and follow-ups
 
+## Technical recruiter first email
+
+Subject: Finding engineers by project experience
+
+Hi {{first_name}},
+
+I came across your profile and saw you’re a technical recruiter at {{company}}.
+
+We built Constants, an AI-powered people search platform where you can describe who you’re looking for in plain language: the projects they’ve worked on, the skills they’ve used, or the credentials they need. Constants searches across GitHub and LinkedIn and shows you why each person fits. You can also look up work emails for the people you shortlist, right in the same platform.
+
+**Signup closing**
+
+[Sign up for free](https://www.constants.io/signup?next=/people-search/app&r={{contact_id}}) and you’ll get 1,000 credits. Used entirely for search, that’s enough to find up to 66 people. You can also use some of those credits to look up work emails for your shortlist.
+
+**Live search reply closing**
+
+Reply to this email and I can run a live search with you for any role you’re currently working on.
+
+**After either closing**
+
+Let me know if you have any questions.
+
+Use Artur’s standard signature, tracked Constants for Recruiters link, address and opt-out.
+
 Current first email: three short paragraphs. First personalize from the verified hiring post or alumni background. Second explain Constants with one plain-English example relevant to the role. Both groups place “Constants People Search” under Artur’s title with the direct People Search URL tagged with the tracker contact ID. A invites a reply. B adds a direct Cal.com link in its CTA. Neither includes a sign-in or trial link. Balance assignments within audience and sender; keep each assignment on retry.
 
 
