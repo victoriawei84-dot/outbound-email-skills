@@ -8,6 +8,8 @@ description: Build the email list with Constants. Recruiters who posted a hiring
 For daily recruiter batches, apply the current daily recruiter workflow in the installed outbound-run skill before historical guidance below.
 
 
+For the daily Smartlead run, use existing tracker tabs only for deduplication and suppression. Keep eligible overflow in Constants and pass the selected recruiters directly to Smartlead. The direct-to-Smartlead instructions in outbound-run take precedence over tracker-writing instructions below.
+
 ## High-volume recruiter discovery
 
 For a request to find as many recruiters as possible, use only Constants People Search. This mode takes precedence over yesterday-only sourcing, inventory shortfalls and audience rotation. In the verified Outbound workspace search: “Find as many agency recruiters or independent headhunters as possible who personally posted an English-language job opening on LinkedIn in the last 30 days. Return the original posts, newest first.”
