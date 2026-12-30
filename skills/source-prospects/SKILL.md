@@ -11,6 +11,8 @@ For a request to find as many recruiters as possible, use only Constants People 
 
 Keep geography, company size, industry and email availability out of the initial query. Review saved results and possible matches. Page through results and split saturated date windows to cover the month under existing credit limits. Record completed windows and cursors. A full sending queue does not stop discovery.
 
+Use a second, independent Constants query: “Find recruiters working at technical recruiting agencies or headhunting firms that currently list client openings on their own websites. Return the recruiter profile, agency, example role and official job URL.” This cohort does not require a personal LinkedIn post. Validate the current employer and the agency job, and mark role ownership only when evidenced. Apply the same person-level dedupe across both cohorts. Email is optional for both: after dedupe, enrich missing work emails in Constants within the approved caps. Record email provenance (post, professional profile or enrichment) and distinguish found from deliverability-verified.
+
 After retrieval, verify authorship and extract role, date, original post link and any direct email actually written in the post. Rank technical openings first, then legal and finance; keep other relevant openings. Keep verified posters without an email in research inventory. Never guess an address. Deduplicate against the email tracker, social history, backlog and suppression records; keep the newest qualifying post per person. Report distinct new posters and the subset with direct emails separately. Keep existing sending eligibility rules. When local downloads are prohibited, use the online results and tracker without exporting files.
 
 ## Six-week boutique agency pilot
