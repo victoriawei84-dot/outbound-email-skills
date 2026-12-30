@@ -273,7 +273,7 @@ Hey {{first_name}},
 
 I saw you work at {{company}}. When so many profiles mention AI, how do you tell who’s actually built what your client needs?
 
-I’m one of the co-founders of Constants. Our AI sourcing copilot lets you describe who you need in plain English. It finds candidates based on their skills, programming languages, project experience, and even their work on GitHub. It can also return work emails when available.
+I’m a co-founder of Constants. Our AI sourcing tool lets you describe who you’re looking for in plain English, without having to set up complex filters. It finds candidates based on their skills, programming languages, project experience, and even their work on Github. It can also return work emails when available.
 
 What’s the hardest role on your desk right now? You can [book a demo with me](https://cal.com/artur-filipowicz-v5qdgn/meet) and I’ll run that search with you live.
 
@@ -286,6 +286,13 @@ San Mateo, CA 94402
 P.S. If you’d prefer not to hear from me again, just reply “stop.”
 
 ### Recruiter E1 with a verified shortlist
+
+**Signature HTML for email.** Put this markup into the actual email body. Keep the address as two text lines, with invisible word breaks in both lines to discourage automatic map links. Inspect the received Gmail preview as mail clients can override styles.
+
+```html
+<p>Best,<br>Artur Filipowicz<br>Co-founder &amp; CPO, <a href="https://www.constants.io/">Constants</a><br><span style="color:#222;text-decoration:none">653 Mag&#8203;nolia Dr</span><br><span style="color:#222;text-decoration:none">San Ma&#8203;teo, CA 94&#8203;402</span></p>
+```
+
 
 Use the Steven format. Seek ten verified matches, show one row per actual match and use the same count throughout. Use “1 person” for a single match.
 
@@ -301,7 +308,7 @@ I saw your post about the {{role}} opening at {{company}}. I found {{count_in_wo
 
 [View the shortlist with LinkedIn profiles]({{public_shortlist_url}})
 
-I’m one of the co-founders of Constants. Our AI sourcing copilot lets you describe who you need in plain English. It finds candidates based on their skills, programming languages, project experience, and even their work on GitHub. It can also return work emails when available.
+I’m a co-founder of Constants. Our AI sourcing tool lets you describe who you’re looking for in plain English, without having to set up complex filters. It finds candidates based on their skills, programming languages, project experience, and even their work on Github. It can also return work emails when available.
 
 If you’re interested, you can [book a demo with me](https://cal.com/artur-filipowicz-v5qdgn/meet). I can run any search you’re working on live with you.
 
@@ -313,4 +320,4 @@ San Mateo, CA 94402
 
 P.S. If you’d prefer not to hear from me again, just reply “stop.”
 
-**Rendering and review.** Render the table as HTML in the email, with a dark green header, left-aligned columns, alternating white and pale green rows, and one person per row. Use plain text for names in the email. On the public result page, link each name directly to the verified individual's LinkedIn profile. Check the result page while signed out and confirm it matches the table. Use the configured Artur demo URL. Link the company name in the signature and render the two address lines as plain dark text without an address label or map link. In HTML use `653 Mag&#173;nolia Dr<br>San Ma&#173;teo, CA 94402`.
+**Rendering and review.** Render the table as HTML in the email, with a dark green header, left-aligned columns, alternating white and pale green rows, and one person per row. Use plain text for names in the email. On the public result page, link each name directly to the verified individual's LinkedIn profile. Check the result page while signed out and confirm it matches the table. Use the configured Artur demo URL. Link the company name in the signature and render the two address lines as plain dark text without an address label or map link. Use the signature HTML above.

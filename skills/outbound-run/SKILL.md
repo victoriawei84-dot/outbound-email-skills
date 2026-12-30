@@ -5,6 +5,32 @@ description: Start here. Runs the Constants email outbound end to end (source wi
 
 # Outbound run (orchestrator)
 
+## Daily recruiter outreach (current)
+
+Start with `$outbound-run` and a daily recruiter target (default 100). Resume the existing online batch and inactive Smartlead campaign if present. Apply this section ahead of older daily recruiter routines. Keep other outreach workflows and templates available.
+
+1. Find English LinkedIn hiring posts personally published by recruiters, starting with yesterday UTC, then the preceding six days, newest first. Prioritize technical roles, then legal and finance. Finish post discovery even after reaching quota and save overflow. Dedupe by LinkedIn identity, email and name/company against prior sheets and suppressions. Enrich individual work emails as needed. An email need not appear in the post. Domain differences alone do not disqualify a verified address. Fill a shortfall from agencies with official job listings, then verified technical recruiting contacts by title and company. Maintain the separate title/company inventory. Report the four counts before writing. Honor an existing approved batch and any posts-only instruction.
+2. For each personal hiring post, use the original post URL and the relevant opening. Verify victoria@constants.io / Constants Outbound on the same route before use. Reuse results for an identical brief. If the connector cannot establish workspace identity, use the verified sidebar. Use the user's current credit authorization. Record per-search returned count, charge shown, balance before and after, and any unexplained difference. Separate recruiter discovery, work email enrichment and candidate search charges. Do not treat projections as spend. Avoid duplicate searches or candidate contact lookups.
+3. Use the broad prompt: “Read [original hiring post] and find up to 12 people who could be a good fit for the [role] in [location if stated]. Search broadly across job titles, industries, and backgrounds. Consider what people have built or worked on, including GitHub projects where relevant. For each person, share a profile link and one concrete reason they could fit the role.” Use GitHub especially for LLM and post-training work. If short, expand to equivalent titles, transferable experience and nearby locations. Verify each person's own work and direct profile before including them. Do not infer availability.
+4. Allocate distinct verified profiles per recipient. With zero, use the approved cold introduction. With one, put it in E1. With two, put one in each of E1 and E2. With three or more, reserve two for E2 and use up to ten others for E1. Keep research on the online tracker. Preserve assignments on retries.
+5. E1 uses the Steven original in write-outreach/references/templates.md. Fill its slots, including the actual subject count, two-column Candidate / Relevant experience table, and a role-specific public shortlist with linked names. Verify anonymous access. Do not add a search-method paragraph. Use the approved demo, signature and opt-out. E2 uses “New candidates for your [role] search” when it introduces distinct new names, with one concrete reason per person. Without new people, ask which requirement has been hardest to find and offer to run that search. E3 uses the approved goodbye below. Keep E2 at +3 business days and E3 at +7 business days after E2; verify campaign scheduling before launch.
+6. Prepare all three steps via Smartlead MCP in a draft campaign. Check suppression, stop conditions, actual recipient-specific rendered HTML, links, subject counts, and E1/E2 overlap. Import the batch once and reuse lead IDs. Keep sends, launches and schedules separate from drafting. When requested, send internal previews only to victoria@constants.io. Log actual statuses, credits and outstanding checks. Do not download lead files.
+
+**Goodbye email**
+
+Subject: Should I stop emailing?
+
+Hi {{first_name}},
+
+I've reached out a few times about this search and haven't heard back. I'm going to assume this isn't the right fit for you right now and will close out this conversation on my end.
+
+If anything changes or you'd like to revisit this down the road, feel free to reach out. I'm happy to pick up where we left off.
+
+Wishing you and the team well,  
+Artur
+
+
+
 ## Recruiter campaign preparation in Smartlead
 
 Complete sourcing, deduplication and the batch composition report first. Wait for the user's list review before preparing copy. For approved recruiter batches, prepare the campaign directly through Smartlead MCP without creating Gmail drafts. Confirm the connected Smartlead account from an existing Constants campaign. Reuse the recorded campaign ID on retries. For a new batch use create_campaign, verify it is inactive, attach approved sender accounts, save the sequence and add deduplicated leads with their individual content. Check suppressions, preview the rendered HTML table and links per recipient, validate the campaign and check for blank variables. Record the campaign ID and prepared count in the tracker. Launch only with explicit sending authorization and within mailbox limits.
