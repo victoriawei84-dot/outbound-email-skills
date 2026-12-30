@@ -5,6 +5,14 @@ description: Build the email list with Constants. Recruiters who posted a hiring
 
 # Source prospects (Constants → email tracker)
 
+## High-volume recruiter discovery
+
+For a request to find as many recruiters as possible, use only Constants People Search. This mode takes precedence over yesterday-only sourcing, inventory shortfalls and audience rotation. In the verified Outbound workspace search: “Find as many agency recruiters or independent headhunters as possible who personally posted an English-language job opening on LinkedIn in the last 30 days. Return the original posts, newest first.”
+
+Keep geography, company size, industry and email availability out of the initial query. Review saved results and possible matches. Page through results and split saturated date windows to cover the month under existing credit limits. Record completed windows and cursors. A full sending queue does not stop discovery.
+
+After retrieval, verify authorship and extract role, date, original post link and any direct email actually written in the post. Rank technical openings first, then legal and finance; keep other relevant openings. Keep verified posters without an email in research inventory. Never guess an address. Deduplicate against the email tracker, social history, backlog and suppression records; keep the newest qualifying post per person. Report distinct new posters and the subset with direct emails separately. Keep existing sending eligibility rules. When local downloads are prohibited, use the online results and tracker without exporting files.
+
 ## Six-week boutique agency pilot
 
 Search prompt: Find boutique recruiting agencies and independent headhunters in North America that place AI or software engineers. Identify one founder, owner, or hands-on recruiting lead per firm and link the public evidence of their recruiting focus.
