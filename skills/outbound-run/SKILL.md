@@ -16,6 +16,14 @@ Start with `$outbound-run` and a daily recruiter target (default 100). Resume th
 5. E1 uses the Steven original in write-outreach/references/templates.md. Fill its slots, including the actual subject count, two-column Candidate / Relevant experience table, and a role-specific public shortlist with linked names. Verify anonymous access. Do not add a search-method paragraph. Use the approved demo, signature and opt-out. E2 uses “New candidates for your [role] search” when it introduces distinct new names, with one concrete reason per person. Without new people, ask which requirement has been hardest to find and offer to run that search. E3 uses the approved goodbye below. Keep E2 at +3 business days and E3 at +7 business days after E2; verify campaign scheduling before launch.
 6. Prepare all three steps via Smartlead MCP in a draft campaign. Check suppression, stop conditions, actual recipient-specific rendered HTML, links, subject counts, and E1/E2 overlap. Import the batch once and reuse lead IDs. Keep sends, launches and schedules separate from drafting. When requested, send internal previews only to victoria@constants.io. Log actual statuses, credits and outstanding checks. Do not download lead files.
 
+### Resume candidate research and draft as results arrive
+
+Use normal mode. Queue ten distinct original-post briefs at a time, with at most two searches in flight. Check the online receipts and any outstanding search IDs before submitting. When either finishes, record its result and actual charge, refill the open slot, and write the completed brief into its existing Smartlead draft lead immediately. A timeout leaves the search status unknown. Poll the same search ID or inspect its saved list before any retry. Never combine several openings into one search.
+
+Verify Constants Outbound on the access route used. OAuth login confirms the account connection only. Compare a distinctive list ID with the authenticated dashboard using free get_lists. If MCP identity is ambiguous, verify the account and workspace in the web sidebar. At handoff, transfer the original post, search ID or list URL, candidate assignments, charges and Smartlead write status. Use one writer per campaign.
+
+Report returned profiles, verified unique candidates, E1 and E2 counts, observed charges and saved draft status separately per brief. Count a successful lead-field update separately from a verified rendered email. Test the Steven table as campaign HTML with plain-text merge fields; check the anonymous shortlist and links. Keep the campaign in draft.
+
 **Goodbye email**
 
 Subject: Should I stop emailing?
