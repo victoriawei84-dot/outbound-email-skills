@@ -14,6 +14,8 @@ For hiring-post and agency-listing outreach, select only confirmed full-time, no
 
 For future daily recruiter batches, prioritize verified recruiter work locations in North America, then the United Arab Emirates (UAE) and Europe, then South America. Exclude recruiters whose verified work location is India or China from all new batches, including carryover and shortfall backfills. Use documented work location; do not infer nationality or ethnicity from names or profiles. Apply this to recruiter location, independent of the opening or candidate location. Skip ambiguous geography during prioritization and keep already authorized campaigns intact.
 
+Daily research target: discover at least 100 distinct eligible recruiters with their own verified English-language full-time hiring post. Count a person once across posts and prior allocations. Finish the preceding US Eastern posting date even above 100. If short, backfill newest first from the preceding six dates; report target-date and backfill counts separately. Website-only leads do not count toward the poster target. Report any remaining shortfall and distinguish discovered, work-email verified and eligible to send.
+
 ## High-volume recruiter discovery
 
 For a request to find as many recruiters as possible, use only Constants People Search. This mode takes precedence over yesterday-only sourcing, inventory shortfalls and audience rotation. In the verified Outbound workspace search: “Find as many agency recruiters or independent headhunters as possible who personally posted an English-language job opening on LinkedIn in the last 30 days. Return the original posts, newest first.”
