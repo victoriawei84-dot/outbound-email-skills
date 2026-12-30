@@ -5,6 +5,11 @@ description: Use this skill for “跑今天的新100封，只做 Smartlead 草�
 
 # Outbound run (orchestrator)
 
+## Authorized daily recruiter campaign sequence
+
+For the Dec 30 production batch 4943548 and future standing daily sends, use one campaign with three automatic EMAIL steps. Keep the E1 subject. Leave E2 and E3 subjects empty so each replies to the previous email in the original thread. Set delays to 0, 3, and 7 active days respectively, relative to the preceding actual send. Use Monday–Friday 09:00–17:00 America/New_York and respect sender capacity across all steps. Verify sequence IDs, blank follow-up subjects, delays, active days, stop-on-reply and unsubscribe suppression before launch. Any reply stops the sequence immediately regardless of sentiment. Honor unsubscribe and written opt-outs across mailboxes and campaigns. This standing authorization supersedes older first-touch-only and separate-subject rules for production batches; explicit draft-only requests still stay drafts.
+
+
 ## 跑今天的新100封，只做 Smartlead 草稿
 
 This exact request starts today's new recruiter batch. Use the user's local date for the batch label and UTC for the hiring-post discovery window. Count 100 distinct new recipients with verified work emails, one E1 each. Prepare E2 and E3 in the same sequence; neither adds to the quota. Keep unfinished earlier batches and their campaign IDs, recipients, progress and costs separate. On a same-day retry, resume today's recorded batch and inactive campaign instead of opening another. Dedupe against historical and in-flight recipients and suppressions before allocating a slot.

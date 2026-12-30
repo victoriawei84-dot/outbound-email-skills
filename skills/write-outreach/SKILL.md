@@ -5,6 +5,11 @@ description: Draft and review personalized Constants recruiter outreach, rotate 
 
 # Write outreach
 
+## Authorized daily recruiter campaign sequence
+
+For the Dec 30 production batch 4943548 and future standing daily sends, use one campaign with three automatic EMAIL steps. Keep the E1 subject. Leave E2 and E3 subjects empty so each replies to the previous email in the original thread. Set delays to 0, 3, and 7 active days respectively, relative to the preceding actual send. Use Monday–Friday 09:00–17:00 America/New_York and respect sender capacity across all steps. Verify sequence IDs, blank follow-up subjects, delays, active days, stop-on-reply and unsubscribe suppression before launch. Any reply stops the sequence immediately regardless of sentiment. Honor unsubscribe and written opt-outs across mailboxes and campaigns. This standing authorization supersedes older first-touch-only and separate-subject rules for production batches; explicit draft-only requests still stay drafts.
+
+
 For daily recruiter batches, apply the current daily recruiter workflow in the installed outbound-run skill before historical guidance below.
 
 
