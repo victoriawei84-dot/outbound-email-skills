@@ -5,6 +5,10 @@ description: Draft and review personalized Constants recruiter outreach, rotate 
 
 # Write outreach
 
+## Recruiter campaign copy after list review
+
+For a recruiter with a verified hiring post, use Constants to seek ten real candidates for that specific opening. Follow the Steven review email in [Recruiter E1 with a verified shortlist](references/templates.md#recruiter-e1-with-a-verified-shortlist). Keep the two-column Candidate / Relevant experience table, public shortlist with direct LinkedIn profiles, Artur's demo link, signature and opt-out. If fewer than ten candidates are verified, show the actual count throughout. Without a hiring post or any verified candidates, use the approved hardest-role cold introduction, tailored to the recruiter's known specialty. Prepare the approved copy in Smartlead MCP after the list review. Preserve the same subject and HTML formatting there.
+
 ## Technical recruiter and recent hiring post campaign
 
 For this campaign these templates supersede the general CTA rotation. Balance both audiences within each mailbox. Split technical recruiters evenly between signup and reply for a live search. Alternate assignments in tracker order within each mailbox and reverse the starting arm in the second mailbox. Recent posters split evenly between signup and demo across both senders. Deduplicate across audiences, existing drafts, both Sent folders and suppression records.

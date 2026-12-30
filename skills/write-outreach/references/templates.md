@@ -264,3 +264,33 @@ We send from Gmail (arturf@tryconstants.io) through a mail-merge add-on run from
 - **Open rate** = opened / sent (the add-on's pixel; plain Gmail has no open tracking). A deliverability check only; Apple Mail inflates it.
 - **Reply rate** = human replies / sent. With positive replies, signups and demos, it decides which format and template win.
 - **Clicks** = people who opened the tracked link (`?r=ID`) or the demo link.
+
+### Recruiter E1 with a verified shortlist
+
+Use the version sent to Steven for review. Personalize the recipient, company, role and opening detail from the actual hiring brief. Include only people whose identity and relevant experience you checked. Match the subject count, opening count, table rows and result page. Use “1 person” for a single match.
+
+**Subject:** {{count}} people for {{company_possessive}} {{role}} role
+
+Hey {{first_name}},
+
+I saw that {{verified_detail_from_brief}}. I found {{count_in_words}} people whose experience could be relevant to your {{search_context}} search.
+
+| Candidate | Relevant experience |
+|---|---|
+| **{{candidate_name}}**<br>{{short_specialty}} | {{one_sentence_of_verified_experience_relevant_to_the_role}} |
+
+[View the shortlist with LinkedIn profiles]({{public_shortlist_url}})
+
+I’m one of the co-founders of Constants. Our AI sourcing tool lets you describe who you need in plain English. It can find candidates by skills, experience, and GitHub repositories and return work emails when available.
+
+If you’re interested in trying Constants, you can [book a demo with me]({{booking_link}}). I can run any search you’re working on live with you.
+
+Best,<br>
+Artur Filipowicz<br>
+Co-founder & CPO, [Constants](https://www.constants.io/)<br>
+653 Magnolia Dr<br>
+San Mateo, CA 94402
+
+P.S. If you’d prefer not to receive any more emails from me, just reply “stop.”
+
+**Rendering and review.** Render the table as HTML in the email, with a dark green header, left-aligned columns, alternating white and pale green rows, and one person per row. Use plain text for names in the email. On the public result page, link each name directly to the verified individual's LinkedIn profile. Check the result page while signed out and confirm it matches the table. Use the configured Artur demo URL. Link the company name in the signature and render the two address lines as plain dark text without an address label or map link. In HTML use `653 Mag&#173;nolia Dr<br>San Ma&#173;teo, CA 94402`.
