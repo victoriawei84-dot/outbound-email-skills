@@ -5,6 +5,13 @@ description: Read and write the Constants Email Tracker (a Google Sheet with Con
 
 # Tracker sync
 
+## Shared Outbound Tracker access
+
+For this spreadsheet, the following limits take precedence over every workflow below, including deduplication, cleanup and restoration. Read and reconcile only explicitly named ranges in `Email contact list` and `Email round record`. Never access `Backlog`, `Social Media Contacts` or any other colleague-owned tab, even for read-only checks. Avoid whole-workbook reads and exports.
+
+Never delete or clear tracker content, rewrite a filtered range to drop records, or create, remove or otherwise restructure tabs. A request to clean up unsent contacts does not authorize removal. Clarify the exact tab, range and intended action before proceeding with any conflicting request. Leave Backlog restoration to its owners and do not initiate rollback of the user's intentional email cleanup.
+
+
 ## Follow-up and breakup email tracking
 
 Maintain Proposed follow-up date separately from the actual E2 schedule. Calculate it three business days after confirmed E1 Sent at in the recipient’s local timezone. If a manually proposed date falls on a weekend or a known local holiday, move it to the first following business day. Leave the date blank while E1 has no confirmed sent date or the contact has replied, booked, opted out, or already had E2 sent/cancelled. Keep the proposal separate from any Gmail scheduling action.

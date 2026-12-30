@@ -5,6 +5,13 @@ description: Use this skill for “跑今天的新100封，只做 Smartlead 草�
 
 # Outbound run (orchestrator)
 
+## Shared Outbound Tracker access
+
+For this spreadsheet, the following limits take precedence over every workflow below, including deduplication, cleanup and restoration. Read and reconcile only explicitly named ranges in `Email contact list` and `Email round record`. Never access `Backlog`, `Social Media Contacts` or any other colleague-owned tab, even for read-only checks. Avoid whole-workbook reads and exports.
+
+Never delete or clear tracker content, rewrite a filtered range to drop records, or create, remove or otherwise restructure tabs. A request to clean up unsent contacts does not authorize removal. Clarify the exact tab, range and intended action before proceeding with any conflicting request. Leave Backlog restoration to its owners and do not initiate rollback of the user's intentional email cleanup.
+
+
 ## Authorized daily recruiter campaign sequence
 
 For the Dec 30 production batch 4943548 and future standing daily sends, use one campaign with three automatic EMAIL steps. Keep the E1 subject. Leave E2 and E3 subjects empty so each replies to the previous email in the original thread. Set delays to 0, 3, and 7 active days respectively, relative to the preceding actual send. Use Monday–Friday 09:00–17:00 America/New_York and respect sender capacity across all steps. Verify sequence IDs, blank follow-up subjects, delays, active days, stop-on-reply and unsubscribe suppression before launch. Any reply stops the sequence immediately regardless of sentiment. Honor unsubscribe and written opt-outs across mailboxes and campaigns. This standing authorization supersedes older first-touch-only and separate-subject rules for production batches; explicit draft-only requests still stay drafts.
