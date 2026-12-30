@@ -265,25 +265,17 @@ We send from Gmail (arturf@tryconstants.io) through a mail-merge add-on run from
 - **Reply rate** = human replies / sent. With positive replies, signups and demos, it decides which format and template win.
 - **Clicks** = people who opened the tracked link (`?r=ID`) or the demo link.
 
-### Recruiter E1 with a verified shortlist
+### Recruiter E1 hardest-role cold introduction
 
-Use the version sent to Steven for review. Personalize the recipient, company, role and opening detail from the actual hiring brief. Include only people whose identity and relevant experience you checked. Match the subject count, opening count, table rows and result page. Use “1 person” for a single match.
-
-**Subject:** {{count}} people for {{company_possessive}} {{role}} role
+**Subject:** Can I help with your hardest AI role?
 
 Hey {{first_name}},
 
-I saw that {{verified_detail_from_brief}}. I found {{count_in_words}} people whose experience could be relevant to your {{search_context}} search.
+I saw you work at {{company}}. When so many profiles mention AI, how do you tell who’s actually built what your client needs?
 
-| Candidate | Relevant experience |
-|---|---|
-| **{{candidate_name}}**<br>{{short_specialty}} | {{one_sentence_of_verified_experience_relevant_to_the_role}} |
+I’m one of the co-founders of Constants. Our AI sourcing copilot lets you describe who you need in plain English. It finds candidates based on their skills, programming languages, project experience, and even their work on GitHub. It can also return work emails when available.
 
-[View the shortlist with LinkedIn profiles]({{public_shortlist_url}})
-
-I’m one of the co-founders of Constants. Our AI sourcing tool lets you describe who you need in plain English. It can find candidates by skills, experience, and GitHub repositories and return work emails when available.
-
-If you’re interested in trying Constants, you can [book a demo with me]({{booking_link}}). I can run any search you’re working on live with you.
+What’s the hardest role on your desk right now? You can [book a demo with me](https://cal.com/artur-filipowicz-v5qdgn/meet) and I’ll run that search with you live.
 
 Best,<br>
 Artur Filipowicz<br>
@@ -291,6 +283,34 @@ Co-founder & CPO, [Constants](https://www.constants.io/)<br>
 653 Magnolia Dr<br>
 San Mateo, CA 94402
 
-P.S. If you’d prefer not to receive any more emails from me, just reply “stop.”
+P.S. If you’d prefer not to hear from me again, just reply “stop.”
+
+### Recruiter E1 with a verified shortlist
+
+Use the Steven format. Seek ten verified matches, show one row per actual match and use the same count throughout. Use “1 person” for a single match.
+
+**Subject:** {{count}} people for your {{role}} role
+
+Hey {{first_name}},
+
+I saw your post about the {{role}} opening at {{company}}. I found {{count_in_words}} people with experience in {{verified_relevant_experience}}.
+
+| Candidate | Relevant experience |
+|---|---|
+| **{{candidate_name}}** | {{one_sentence_of_verified_experience}} |
+
+[View the shortlist with LinkedIn profiles]({{public_shortlist_url}})
+
+I’m one of the co-founders of Constants. Our AI sourcing copilot lets you describe who you need in plain English. It finds candidates based on their skills, programming languages, project experience, and even their work on GitHub. It can also return work emails when available.
+
+If you’re interested, you can [book a demo with me](https://cal.com/artur-filipowicz-v5qdgn/meet). I can run any search you’re working on live with you.
+
+Best,<br>
+Artur Filipowicz<br>
+Co-founder & CPO, [Constants](https://www.constants.io/)<br>
+653 Magnolia Dr<br>
+San Mateo, CA 94402
+
+P.S. If you’d prefer not to hear from me again, just reply “stop.”
 
 **Rendering and review.** Render the table as HTML in the email, with a dark green header, left-aligned columns, alternating white and pale green rows, and one person per row. Use plain text for names in the email. On the public result page, link each name directly to the verified individual's LinkedIn profile. Check the result page while signed out and confirm it matches the table. Use the configured Artur demo URL. Link the company name in the signature and render the two address lines as plain dark text without an address label or map link. In HTML use `653 Mag&#173;nolia Dr<br>San Ma&#173;teo, CA 94402`.
