@@ -10,6 +10,8 @@ For daily recruiter batches, apply the current daily recruiter workflow in the i
 
 For the daily Smartlead run, use existing tracker tabs only for deduplication and suppression. Keep eligible overflow in Constants and pass the selected recruiters directly to Smartlead. The direct-to-Smartlead instructions in outbound-run take precedence over tracker-writing instructions below.
 
+For future daily recruiter batches, prioritize verified recruiter work locations in North America, then the other requested priority markets (Europe and the user-designated “AUE” region, once clarified), then South America. Use India only if higher-priority eligible inventory is insufficient. Apply this to recruiter location, independent of the opening or candidate location. Skip ambiguous geography during prioritization and keep already authorized campaigns intact.
+
 ## High-volume recruiter discovery
 
 For a request to find as many recruiters as possible, use only Constants People Search. This mode takes precedence over yesterday-only sourcing, inventory shortfalls and audience rotation. In the verified Outbound workspace search: “Find as many agency recruiters or independent headhunters as possible who personally posted an English-language job opening on LinkedIn in the last 30 days. Return the original posts, newest first.”
