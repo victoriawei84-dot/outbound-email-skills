@@ -10,6 +10,8 @@ For daily recruiter batches, apply the current daily recruiter workflow in the i
 
 For daily recruiter drafts, write directly to the inactive Smartlead campaign. Use the candidate-link placement rule in references/templates.md for both emails. Verify that lead fields contain no individual GitHub URLs in the email body.
 
+For nontechnical openings keep the Steven structure and adapt the subject, opening, fit evidence, product copy and follow-up to the actual brief. For example, use practice area and jurisdiction for legal roles or reporting scope and credentials for finance when supported. Omit generic programming and GitHub pitches and omit an irrelevant GitHub column on the shortlist.
+
 ## Recruiter campaign copy after list review
 
 For a recruiter with a verified hiring post, use Constants to seek ten real candidates for that specific opening. Follow the Steven review email in [Recruiter E1 with a verified shortlist](references/templates.md#recruiter-e1-with-a-verified-shortlist). Keep the two-column Candidate / Relevant experience table, public shortlist with direct LinkedIn profiles, Artur's demo link, signature and opt-out. If fewer than ten candidates are verified, show the actual count throughout. Without a hiring post or any verified candidates, use the [approved hardest-role cold introduction](references/templates.md#recruiter-e1-hardest-role-cold-introduction), tailored to the recruiter's known specialty. Prepare the approved copy in Smartlead MCP after the list review. Preserve the same subject and HTML formatting there.

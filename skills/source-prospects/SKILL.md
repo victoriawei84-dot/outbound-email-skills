@@ -16,6 +16,8 @@ For future daily recruiter batches, prioritize verified recruiter work locations
 
 Daily research target: discover at least 100 distinct eligible recruiters with their own verified English-language full-time hiring post. Count a person once across posts and prior allocations. Finish the preceding US Eastern posting date even above 100. If short, backfill newest first from the preceding six dates; report target-date and backfill counts separately. Website-only leads do not count toward the poster target. Report any remaining shortfall and distinguish discovered, work-email verified and eligible to send.
 
+Prioritize technical openings within each posting date. If technical posters fall short, include legal, finance and other eligible full-time hiring-post authors for that date before moving to older dates. Use role-specific search evidence; do not require GitHub for nontechnical roles.
+
 ## High-volume recruiter discovery
 
 For a request to find as many recruiters as possible, use only Constants People Search. This mode takes precedence over yesterday-only sourcing, inventory shortfalls and audience rotation. In the verified Outbound workspace search: “Find as many agency recruiters or independent headhunters as possible who personally posted an English-language job opening on LinkedIn in the last 30 days. Return the original posts, newest first.”
