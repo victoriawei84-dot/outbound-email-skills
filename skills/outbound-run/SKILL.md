@@ -15,7 +15,7 @@ Use Smartlead only for drafts. Verify both integrations on the actual execution 
 
 ## Direct-to-Smartlead recruiter runs (local and cloud)
 
-For every recruiter campaign, enable and verify Smartlead stop-on-reply before launch. Any reply ends that recipient’s current outreach sequence. An unsubscribe or a written opt-out (including “stop”) suppresses future outreach across sender mailboxes and campaigns. Cancel all pending follow-ups and goodbye emails for that recipient, including separately queued steps. Before importing, scheduling or releasing a follow-up batch, reconcile replies and opt-outs across connected mailboxes and Smartlead against its recipients; exclude suppressed recipients even if drafts already exist.
+Highest-priority send gate: configure and read back REPLY_TO_AN_EMAIL on each sending campaign before activation or resumption. If this cannot be verified, keep the campaign paused. As soon as Smartlead receives a reply, stop the remaining sequence for that recipient regardless of sentiment. Do not wait for classification or the daily report. Keep separately queued follow-ups in draft unless reply suppression can be enforced at send time. Any reply ends that recipient’s current outreach sequence. An unsubscribe or a written opt-out (including “stop”) suppresses future outreach across sender mailboxes and campaigns. Cancel all pending follow-ups and goodbye emails for that recipient, including separately queued steps. Before importing, scheduling or releasing a follow-up batch, reconcile replies and opt-outs across connected mailboxes and Smartlead against its recipients; exclude suppressed recipients even if drafts already exist.
 
 ### Daily Smartlead-only engagement report
 
