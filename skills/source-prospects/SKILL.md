@@ -12,7 +12,7 @@ For the daily Smartlead run, use existing tracker tabs only for deduplication an
 
 For hiring-post and agency-listing outreach, select only confirmed full-time, non-internship openings. Verify employment type from the original post or official listing. Exclude internships (including full-time internships), part-time, freelance, and contract-only openings. Keep unconfirmed employment type out of the eligible queue. On mixed-role posts use only a qualifying opening. Apply this filter to carryover as well as new discovery.
 
-For future daily recruiter batches, prioritize verified recruiter work locations in North America, then the United Arab Emirates (UAE) and Europe, then South America. Use India and China only if higher-priority eligible inventory is insufficient. Apply this to recruiter location, independent of the opening or candidate location. Skip ambiguous geography during prioritization and keep already authorized campaigns intact.
+For future daily recruiter batches, prioritize verified recruiter work locations in North America, then the United Arab Emirates (UAE) and Europe, then South America. Exclude recruiters whose verified work location is India or China from all new batches, including carryover and shortfall backfills. Use documented work location; do not infer nationality or ethnicity from names or profiles. Apply this to recruiter location, independent of the opening or candidate location. Skip ambiguous geography during prioritization and keep already authorized campaigns intact.
 
 ## High-volume recruiter discovery
 
