@@ -10,7 +10,7 @@ For daily recruiter batches, apply the current daily recruiter workflow in the i
 
 For the daily Smartlead run, use existing tracker tabs only for deduplication and suppression. Keep eligible overflow in Constants and pass the selected recruiters directly to Smartlead. The direct-to-Smartlead instructions in outbound-run take precedence over tracker-writing instructions below.
 
-For future daily recruiter batches, prioritize verified recruiter work locations in North America, then the other requested priority markets (Europe and the user-designated “AUE” region, once clarified), then South America. Use India and China only if higher-priority eligible inventory is insufficient. Apply this to recruiter location, independent of the opening or candidate location. Skip ambiguous geography during prioritization and keep already authorized campaigns intact.
+For future daily recruiter batches, prioritize verified recruiter work locations in North America, then the United Arab Emirates (UAE) and Europe, then South America. Use India and China only if higher-priority eligible inventory is insufficient. Apply this to recruiter location, independent of the opening or candidate location. Skip ambiguous geography during prioritization and keep already authorized campaigns intact.
 
 ## High-volume recruiter discovery
 
