@@ -15,6 +15,8 @@ Use Smartlead only for drafts. Verify both integrations on the actual execution 
 
 ## Direct-to-Smartlead recruiter runs (local and cloud)
 
+For every recruiter campaign, enable and verify Smartlead stop-on-reply before launch. Any reply ends that recipient’s current outreach sequence. An unsubscribe or a written opt-out (including “stop”) suppresses future outreach across sender mailboxes and campaigns. Cancel all pending follow-ups and goodbye emails for that recipient, including separately queued steps. Before importing, scheduling or releasing a follow-up batch, reconcile replies and opt-outs across connected mailboxes and Smartlead against its recipients; exclude suppressed recipients even if drafts already exist.
+
 ### Daily carryover and dated greeting
 
 At the start of each day, count distinct previously sourced personal hiring-post recruiters still awaiting a first send. Separate ready E1 drafts, eligible undrafted overflow and already scheduled recipients. Deduplicate across prior campaigns, sent history, Constants saved lists and suppressions. Use the eligible carryover first, reusing its drafts and lead IDs. Report confirmed E1 sends independently of E2 and E3. When authorized to send, clear carryover within approved capacity and verify sends before starting discovery. A draft-only run prepares the carryover and reports the pending send gate. After carryover is cleared, discover as many new eligible posters as possible and retain overflow for the next day. This changes run order, not scheduling or sending authorization.
