@@ -15,6 +15,13 @@ Use Smartlead only for drafts. Verify both integrations on the actual execution 
 
 ## Direct-to-Smartlead recruiter runs (local and cloud)
 
+### Daily carryover and dated greeting
+
+At the start of each day, count distinct previously sourced personal hiring-post recruiters still awaiting a first send. Separate ready E1 drafts, eligible undrafted overflow and already scheduled recipients. Deduplicate across prior campaigns, sent history, Constants saved lists and suppressions. Use the eligible carryover first, reusing its drafts and lead IDs. Report confirmed E1 sends independently of E2 and E3. When authorized to send, clear carryover within approved capacity and verify sends before starting discovery. A draft-only run prepares the carryover and reports the pending send gate. After carryover is cleared, discover as many new eligible posters as possible and retain overflow for the next day. This changes run order, not scheduling or sending authorization.
+
+For batches dated 2026-12-30 and 2026-12-31 only, put “Happy New Year!” immediately after the salutation in E1 only. Keep E2 and E3 unchanged. Preserve the greeting on retries without duplicating it.
+
+
 Start with `$outbound-run 跑今天的新100封，只做 Smartlead 草稿`. Start immediately and reuse today's inactive campaign if it exists. The designated local or cloud executor owns the queue. Keep previous campaigns and stopped schedules separate.
 
 Use existing tracker tabs read-only for historical deduplication and suppression. Do not create a tracker, add tabs, rebuild deleted inventories, download lists, or stage drafts in Gmail. Use Constants saved results for overflow. Create a separate audit sheet only if the user explicitly requests it. Put the original post, brief key, search ID or list URL, observed charge and E1/E2 assignments in the existing Smartlead lead's custom fields as each becomes available. Preserve existing fields and any in-flight identifiers on retries.
