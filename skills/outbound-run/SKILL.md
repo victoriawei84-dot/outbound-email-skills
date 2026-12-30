@@ -1,9 +1,17 @@
 ---
 name: outbound-run
-description: Start here. Runs the Constants email outbound end to end (source with Constants: recruiters who recently posted a hiring post first, then Princeton alumni, either one qualifies; dedupe; rank into T1 and T2; write template × format emails; send inside the ramp and the 9 AM to 3 PM window; handle replies; sync the Google Sheet tracker; weekly review) and tells you which step is next. Use when someone says "run outbound", "start a new batch", "what should I do today in email", or invokes /outbound-run.
+description: Use this skill for “跑今天的新100封，只做 Smartlead 草稿”. Start here. Runs the Constants email outbound end to end (source with Constants: recruiters who recently posted a hiring post first, then Princeton alumni, either one qualifies; dedupe; rank into T1 and T2; write template × format emails; send inside the ramp and the 9 AM to 3 PM window; handle replies; sync the Google Sheet tracker; weekly review) and tells you which step is next. Use when someone says "run outbound", "start a new batch", "what should I do today in email", or invokes /outbound-run.
 ---
 
 # Outbound run (orchestrator)
+
+## 跑今天的新100封，只做 Smartlead 草稿
+
+This exact request starts today's new recruiter batch. Use the user's local date for the batch label and UTC for the hiring-post discovery window. Count 100 distinct new recipients with verified work emails, one E1 each. Prepare E2 and E3 in the same sequence; neither adds to the quota. Keep unfinished earlier batches and their campaign IDs, recipients, progress and costs separate. On a same-day retry, resume today's recorded batch and inactive campaign instead of opening another. Dedupe against historical and in-flight recipients and suppressions before allocating a slot.
+
+Follow the current daily steps below. Report the four sourcing-tier counts and continue directly to drafting under this standing instruction unless the user explicitly requests list review. For an agency listing use its original job URL. Source candidates through Constants in the verified Outbound workspace; GitHub is supporting evidence where relevant. Collect each completed brief while the remaining searches run. Only a genuinely zero-result search or a contact without a specific opening qualifies for cold copy. A blocked or unresolved search stays pending.
+
+Use Smartlead only for drafts. Verify both integrations on the actual execution route, including the intended workspace and inactive campaign. Reuse existing lead IDs. Never activate, schedule or send under this trigger. Report today's target, completed, pending, confirmed Smartlead saves, per-role verified candidates and E1/E2 allocations, and actual credits. Count a recipient complete after all three steps and their rendered content have been checked in Smartlead. Label unverified saves and offline drafts separately. These rules take precedence over generic batch-resume, list-review and sending instructions below.
 
 ## Daily recruiter outreach (current)
 
