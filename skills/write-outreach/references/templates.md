@@ -287,6 +287,8 @@ P.S. If you’d prefer not to hear from me again, just reply “stop.”
 
 ### Recruiter E1 with a verified shortlist
 
+For candidate rows in E1 and E2, include a clickable GitHub profile or relevant repository in the experience cell when ownership is verified. Prefer the relevant project and describe the actual contribution. Preserve the two columns. The shortlist link must open a standalone, anonymously accessible webpage. E2 may end with “Would either background be useful for your team?” followed by “If you’d like to learn more about Constants, you can [book a demo here](https://cal.com/artur-filipowicz-v5qdgn/meet).”
+
 **Signature HTML for email.** Put this markup into the actual email body. Keep the address as two text lines, with invisible word breaks in both lines to discourage automatic map links. Inspect the received Gmail preview as mail clients can override styles.
 
 ```html
